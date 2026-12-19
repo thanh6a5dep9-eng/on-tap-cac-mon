@@ -29,3 +29,12 @@ Lưu ý gói free: web ngủ sau khoảng 15 phút không ai vào, người vào
 ## Nếu lỗi
 - Chụp màn hình lỗi hoặc dòng log đỏ gửi lại để được chỉ đúng chỗ sửa.
 - Không gửi mật khẩu GitHub/Render vào chat.
+
+## Bật đăng nhập Google (tùy chọn, không đăng nhập vẫn là khách)
+1. Vào https://console.cloud.google.com, tạo hoặc chọn một project.
+2. Vào **APIs & Services → OAuth consent screen**, chọn External, điền tên ứng dụng (ví dụ: Ôn tập các môn) và email liên hệ, lưu lại.
+3. Vào **APIs & Services → Credentials → Create credentials → OAuth client ID**, Application type chọn **Web application**.
+4. Ở **Authorized JavaScript origins** thêm: `https://on-tap-cac-mon.onrender.com` và `http://localhost:3000`.
+5. Bấm Create, chép **Client ID** (dạng `xxxx.apps.googleusercontent.com`). Client ID không phải khóa bí mật.
+6. Trên Render mở dịch vụ `on-tap-cac-mon` → **Environment** → Add Environment Variable: Key `GOOGLE_CLIENT_ID`, Value dán Client ID → Save Changes, chờ triển khai lại xong là nút "Đăng nhập bằng Google" hiện ở trang chủ.
+7. Không đặt biến này thì web vẫn chạy, mọi người dùng tên khách như trước.

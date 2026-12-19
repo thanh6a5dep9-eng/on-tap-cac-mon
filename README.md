@@ -26,3 +26,17 @@ Tính năng online ở trang chủ: nhập tên hiển thị (không mật khẩ
 ## Lưu ý
 - Người dùng chỉ nhập tên hiển thị, không có mật khẩu. Ai có link cũng vào được, xem được lịch sử chung và ghi tên tùy ý; chỉ chia sẻ link cho người Huynh muốn.
 - Không chứa khóa bí mật nào trong gói này.
+
+## Đăng nhập Google (không bắt buộc, khách vẫn dùng được)
+Web hỗ trợ nút **Đăng nhập bằng Google** ở mục "Bạn bè cùng ôn online". Ai không đăng nhập vẫn dùng bình thường với tên khách tự nhập; thành tích khách hiện nhãn **Khách**, thành tích Google hiện nhãn **Google** và gom theo tài khoản Google. Web không lưu mật khẩu hay email, chỉ lưu mã tài khoản Google (sub), tên và ảnh đại diện để hiển thị/xếp hạng.
+
+Muốn bật nút Google cần một **OAuth Client ID** (không phải khóa bí mật) và đặt vào biến môi trường `GOOGLE_CLIENT_ID`:
+1. Vào https://console.cloud.google.com, tạo hoặc chọn một project.
+2. Vào **APIs & Services → OAuth consent screen**, chọn External, điền tên ứng dụng (ví dụ: Ôn tập các môn) và email liên hệ, lưu lại.
+3. Vào **APIs & Services → Credentials → Create credentials → OAuth client ID**, Application type chọn **Web application**.
+4. Ở **Authorized JavaScript origins** thêm cả hai địa chỉ: `https://on-tap-cac-mon.onrender.com` và `http://localhost:3000`.
+5. Bấm Create, chép **Client ID** (dạng `xxxx.apps.googleusercontent.com`).
+6. Trên Render: mở dịch vụ `on-tap-cac-mon` → **Environment** → Add Environment Variable, Key là `GOOGLE_CLIENT_ID`, Value dán Client ID vừa chép → Save Changes, chờ web triển khai lại.
+7. Chạy thử trên máy mình: đặt biến môi trường `GOOGLE_CLIENT_ID` bằng Client ID đó rồi chạy `node server.js`, mở `http://localhost:3000`.
+
+Chưa đặt `GOOGLE_CLIENT_ID` thì nút Google ẩn, trang ghi chú chưa cấu hình và khách vẫn ôn/nộp bài/xếp hạng bình thường.
