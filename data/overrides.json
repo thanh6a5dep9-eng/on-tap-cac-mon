@@ -44,6 +44,28 @@
         }
       ],
       "updatedAt": "2026-12-19T14:08:26.915Z"
+    },
+    "hoa|tf|vật liệu polymer||0": {
+      "stem": "Keo dán dùng để kết dính các vật liệu và được sử dụng rộng rãi trong đời sống, sản xuất.",
+      "items": [
+        {
+          "text": "Nhựa vá săm là dung dịch keo của cao su trong dung môi hữu cơ dùng để vá săm xe.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Keo dán epoxy gồm hai thành phần là hợp chất có chứa hai nhóm epoxy ở hai đầu và chất đóng rắn.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Bản chất của keo dán epoxy là tạo ra polymer có cấu trúc mạng không gian bền chắc, giúp gắn kết tốt hai vật liệu lại với nhau.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Khi sử dụng keo dán poly (urea for maldehyde) cần bổ sng chất đóng rắn đẻ tạo polymer có mạch phân nhánh",
+          "mark": "S"
+        }
+      ],
+      "updatedAt": "2026-12-19T14:15:20.903Z"
     }
   },
   "checked": {}
