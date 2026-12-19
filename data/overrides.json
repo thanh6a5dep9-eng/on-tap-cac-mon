@@ -22,6 +22,29 @@
         }
       ],
       "updatedAt": "2026-12-19T12:21:57.155Z"
+    },
+    "hoa|tf|amino acid|valine là một amino acid, valine tham gia vào nhiều chức năng của cơ thể. thiếu valine sẽ ảnh hưởng đến sự phát triển của cơ thể, gây trở ngại về thần kinh… valine có công thức cấu tạo (ch₃)₂ch–ch(nh₂)–cooh.|0": {
+      "stem": "Valine là một amino acid, valine tham gia vào nhiều chức năng của cơ thể. Thiếu valine sẽ ảnh hưởng đến sự phát triển của cơ thể, gây trở ngại về thần kinh… Valine có công thức cấu tạo (CH₃)₂CH–CH(NH₂)–COOH.",
+      "items": [
+        {
+          "text": "Công thức phân tử của valine là C₅H₁₁NO₂.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Valine thuộc loại e-amino acid.",
+          "mark": "S"
+        },
+        {
+          "text": "Khi cho valine tác dụng với acid HCl thu được muối có công thức là C₅H₁₂NO₂Cl.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Ở pH = 6, ion tồn tại chủ yếu đối với Val là cation. Vì vậy, khi đặt trong điện trường sẽ di chuyển về cực âm.",
+          "mark": "S"
+        }
+      ],
+      "updatedAt": "2026-12-19T14:08:26.915Z"
     }
-  }
+  },
+  "checked": {}
 }
