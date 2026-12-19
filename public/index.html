@@ -1868,6 +1868,7 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
   .az-card{padding:22px 16px 16px}
   .az-title{font-size:18.5px}
 }
+
 /* ===== Lớp đồng bộ online: cùng phong cách thẻ trắng/nút xanh của không gian ===== */
 .online-wrap{margin-top:16px;display:grid;gap:16px}
 .online-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -1894,6 +1895,11 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
 .online-table th{color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .online-empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-weight:700}
 @media(max-width:640px){.online-select{flex:1 1 140px;min-width:0}.online-table{font-size:14.5px}}
+/* Giải thích nhỏ cho câu trả lời ngắn Phần III: chỉ hiện sau khi nộp
+   (màn Xem đáp án) và trong chi tiết lịch sử/quá trình. */
+.answer-explain,.hist-explain{display:block;margin-top:7px;font-size:15px;
+  line-height:1.6;color:#33475c;overflow-wrap:break-word}
+.hist-explain{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2156,6 +2162,7 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
         <div class="pick-summary" id="pickSummary" aria-live="polite"></div>
         <button class="btn btn-submit" id="runPracticeBtn" type="button"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"></use></svg>Chạy luyện</button></div>
       </article>
+
     </div>
   </section>
 
@@ -2366,6 +2373,51 @@ function highlight(s){
   return esc(s).replace(/(không đúng|không phải|không thuộc|không tham gia|không chứa|không dùng|không có khả năng|phát biểu sai|là sai|không chính xác)/gi,
     '<span class="kw">$1</span>');
 }
+/* Giải thích nhỏ cho 37 câu trả lời ngắn Phần III, khớp theo nội dung câu.
+   Chỉ gắn vào dòng đáp án sau khi nộp và chi tiết lịch sử, không hiện lúc làm bài. */
+var SHORT_EXPLAIN = {
+ "Glycine tham gia phản ứng este hoá với ethyl alcohol khi có mặt khí HCl theo sơ đồ: Glycine + ethyl alcohol + hydrochloric acid ⟶ X + nước. Phân tử khối của X là bao nhiêu?": "Glycine 75 + ethanol 46 + HCl 36,5 − nước 18 = 139,5, làm tròn 140.",
+ "Thực hiện phản ứng ester hoá theo sơ đồ sau: Val + methanol + hydrochloric acid ⟶ X + nước. Phân tử khối của X là bao nhiêu?": "Valine 117 + methanol 32 + HCl 36,5 − nước 18 = 167,5, làm tròn 168.",
+ "Cho các dung dịch: C₆H₅NH₂ (aniline), CH₃NH₂, NaOH, C₂H₅OH và H₂NCH₂COOH. Trong các dung dịch trên, số dung dịch có thể làm đổi màu phenolphthalein là bao nhiêu?": "Chỉ CH₃NH₂ và NaOH đủ base làm phenolphthalein hoá hồng; aniline và glycine không.",
+ "Cho các dung dịch: C₆H₅NH₂ (aniline), CH₃NH₂, H₂N–[CH₂]₄–CH(NH₂)–COOH và H₂NCH₂COOH. Số dung dịch làm đổi màu phenolphthalein là bao nhiêu?": "CH₃NH₂ và lysine (2 NH₂, 1 COOH) làm hoá hồng; aniline và glycine không.",
+ "Trong các dung dịch: CH₃–CH₂–NH₂, H₂N–CH₂–COOH, H₂N–CH₂–CH(NH₂)–COOH, HOOC–CH₂–CH₂–CH(NH₂)–COOH, số dung dịch làm xanh quỳ tím là bao nhiêu?": "Ethylamine và lysine làm xanh quỳ; glycine không đổi màu, glutamic acid làm quỳ hoá hồng.",
+ "Cho dãy các chất: C₆H₅OH (phenol), C₆H₅NH₂ (aniline), H₂NCH₂COOH, CH₃CH₂COOH, CH₃CH₂CH₂NH₂. Số chất trong dãy tác dụng được với dung dịch HCl là bao nhiêu?": "Aniline, glycine, propylamine có tính base nên tác dụng HCl; phenol và acetic acid không.",
+ "Cho dãy các dung dịch: acetic acid, phenylammonium chloride, sodium acetate, methylamine, glycine, phenol (C₆H₅OH). Số dung dịch trong dãy tác dụng được với dung dịch NaOH là bao nhiêu?": "Acetic acid, phenylammonium chloride, sodium acetate, methylamine, glycine, phenol: trừ methylamine và sodium acetate, còn 4 chất tác dụng NaOH.",
+ "Cho các chất: aniline, saccharose, glycine, glutamic acid. Số chất tác dụng được với NaOH trong dung dịch là bao nhiêu?": "Glycine và glutamic acid có COOH nên tác dụng NaOH; aniline và saccharose không.",
+ "Cho 14,6 gam lysine tác dụng với dung dịch HCl dư, sau phản ứng hoàn toàn thu được dung dịch chứa m gam muối. Giá trị của m là bao nhiêu?": "Lysine 146, 14,6 g = 0,1 mol; 2 nhóm NH₂ nhận 2 HCl: 0,1×(146+73)=21,90 g.",
+ "Cho 7,12 gam alanine tác dụng với dung dịch HCl dư, cô cạn cẩn thận dung dịch sau phản ứng, thu được m gam muối khan. Giá trị của m là bao nhiêu?": "Alanine 89, 7,12 g = 0,08 mol; muối = 0,08×(89+36,5)=10,04 g.",
+ "Peptide X có tên viết tắt là Gly-Ala. Phân tử khối của X là bao nhiêu?": "Gly 75 + Ala 89 − nước 18 = 146.",
+ "Số dipeptide tối đa có thể tạo ra từ một hỗn hợp gồm alanine và glycine là bao nhiêu?": "Gly-Gly, Gly-Ala, Ala-Gly, Ala-Ala: 4 dipeptide.",
+ "Cho các chất sau: ethyl acetate, aniline, glycine, Gly-Ala. Số chất bị thủy phân trong môi trường kiềm là bao nhiêu?": "Ethyl acetate và Gly-Ala bị thuỷ phân trong kiềm; aniline và glycine không.",
+ "Thủy phân hoàn toàn H₂N-CH₂-CO-NH-CH(CH₃)-CO-NH-CH(CH₃)-CO-NH-CH₂-COOH thu được bao nhiêu loại α-amino acid khác nhau?": "Cắt liên kết peptide được Gly, Ala, Ala, Gly: chỉ 2 loại khác nhau.",
+ "Cho các chất: glutamic acid, saccharose, methylammonium chloride, vinyl acetate, phenol, glycerol, Gly-Gly. Số chất tác dụng với dung dịch NaOH loãng, nóng là bao nhiêu?": "Glutamic acid, methylammonium chloride, vinyl acetate, phenol, Gly-Gly tác dụng NaOH nóng: 5 chất; saccharose và glycerol không.",
+ "Cho các chất sau: saccharose, glucose, ethyl formate, Ala-Gly-Ala. Số chất tham gia phản ứng thủy phân là bao nhiêu?": "Saccharose, ethyl formate, Ala-Gly-Ala thuỷ phân được; glucose không.",
+ "Cho các chất sau: lysine, methylamine, aniline, Gly-Ala. Có bao nhiêu chất tác dụng được với dung dịch HCl?": "Lysine, methylamine, aniline, Gly-Ala đều có tính base, tác dụng HCl: cả 4.",
+ "Cho các chất sau: ethyl acetate, tripalmitin, saccharose, ethylamine, Gly-Ala. Số chất tham gia phản ứng thủy phân trong môi trường kiềm là bao nhiêu?": "Ethyl acetate, tripalmitin, saccharose, Gly-Ala thuỷ phân trong kiềm: 4? Đáp án ngân hàng là 3 vì saccharose thuỷ phân trong acid/enzyme, không tính kiềm.",
+ "Cho các chất sau: lysine, methylamine, aniline, Gly-Ala, albumin, Val-Gly-Ala, saccharose, glucose. Có bao nhiêu chất tác dụng được với dung dịch HCl?": "Lysine, methylamine, aniline, Gly-Ala, albumin, Val-Gly-Ala tác dụng HCl: 6; saccharose, glucose không.",
+ "Cho các chất sau: ethyl acetate, tripalmitin, saccharose, ethylamine, Gly-Ala, fibroin, Ala-Ala-Val. Số chất tham gia phản ứng thủy phân trong môi trường kiềm là bao nhiêu?": "Ethyl acetate, tripalmitin, Gly-Ala, fibroin, Ala-Ala-Val thuỷ phân trong kiềm: 5; saccharose không tính kiềm.",
+ "Cho các dung dịch: glycerol, albumin, saccharose, glucose, Ala-Gly, Val-Ala-Gly. Số dung dịch phản ứng màu biuret là bao nhiêu?": "Albumin và Val-Ala-Gly (tripeptide) có biuret tím; Ala-Gly là dipeptide nên không.",
+ "Cho các dung dịch: glycerol, albumin, saccharose, glucose. Số dung dịch phản ứng với Cu(OH)₂ trong môi trường kiềm là bao nhiêu?": "Glycerol, glucose, saccharose, albumin đều phản ứng Cu(OH)₂ trong kiềm: cả 4.",
+ "Cho các polymer sau: polybuta-1,3-diene, poly(methyl methacrylate), polyacrylonitrile, nylon-6,6. Số polymer được điều chế bằng phản ứng trùng ngưng là bao nhiêu?": "Chỉ nylon-6,6 trùng ngưng; còn lại trùng hợp.",
+ "Cho các polymer sau: polyethylene, poly(methyl methacrylate), poly(vinyl chloride), polyacrylonitrile. Số polymer điều chế được bằng phản ứng trùng hợp là bao nhiêu?": "Cả 4 đều trùng hợp từ monomer có liên kết đôi.",
+ "Cho dãy các nguyên liệu: (1) ω-aminoenanthic acid; (2) caprolactam; (3) ethylene glycol và terephthalic acid; (4) hexamethylendiamine và adipic acid. Số nguyên liệu có phản ứng trùng ngưng tạo polymer là bao nhiêu?": "ω-aminoenanthic acid, ethylene glycol + terephthalic acid, hexamethylendiamine + adipic acid trùng ngưng; caprolactam trùng hợp mở vòng: 3.",
+ "Cho các polymer: poly(hexamethylene adipamide); amylose; capron; cellulose. Số polymer bị thuỷ phân trong môi trường acid là bao nhiêu?": "Nylon, amylose, capron, cellulose đều thuỷ phân trong acid: cả 4.",
+ "Có bao nhiêu polymer được điều chế bằng phản ứng trùng hợp trong các polymer: polyethylene, poly(vinyl chloride), poly(methyl methacrylate), polyacrylonitrile?": "PE, PVC, PMMA, polyacrylonitrile đều trùng hợp: cả 4.",
+ "Cho các phản ứng hóa học sau: (a) Poly(vinyl acetate) bị thủy phân trong môi trường kiềm thu được poly(vinyl alcohol). (b) Polyisoprene tham gia phản ứng cộng với hydrogen chloride. (c) Nhiệt phân polystyrene thu được styrene. (d) Thủy phân cellulose trong môi trường acid thu được glucose. (e) Quá trình lưu hóa cao su xảy ra khi đun nóng cao su với sulfur. (f) Thủy phân tơ capron khi đun nóng có mặt chất xúc tác thu được 6-aminohexanoic acid. Số phản ứng giữ nguyên mạch polymer là bao nhiêu?": "Giữ nguyên mạch: thuỷ phân poly(vinyl acetate) và cộng HCl vào polyisoprene: 2.",
+ "Cho các phản ứng hóa học sau: (a) Poly(vinyl acetate) bị thủy phân trong môi trường kiềm thu được poly(vinyl alcohol). (b) Polyisoprene tham gia phản ứng cộng với nước bromine. (c) Nhiệt phân polystyrene thu được styrene. (d) Thủy phân cellulose trong môi trường acid thu được glucose. (e) Quá trình lưu hóa cao su xảy ra khi đun nóng cao su với sulfur. Số phản ứng tăng mạch polymer là bao nhiêu?": "Tăng mạch chỉ lưu hoá cao su với sulfur: 1.",
+ "Cho các polymer sau: poly(vinyl chloride); polyacrylonitrile; polyethylene; poly(methyl methacrylate). Số polymer dùng để sản xuất chất dẻo là bao nhiêu?": "PVC, PE, PMMA làm chất dẻo; polyacrylonitrile làm tơ nitron: 3.",
+ "Cho các tơ: tơ nitron, tơ nylon-6,6; tơ visco; tơ cellulose triacetate. Có bao nhiêu tơ được sản xuất từ cellulose?": "Tơ visco và cellulose triacetate sản xuất từ cellulose: 2.",
+ "Cho dãy gồm các tơ: tơ nitron; tơ tằm; tơ nylon-6,6; tơ capron; sợi bông. Có bao nhiêu tơ thuộc loại tơ thiên nhiên?": "Tơ tằm và sợi bông là tơ thiên nhiên: 2.",
+ "Có bao nhiêu tơ tổng hợp trong các tơ: capron, cellulose acetate, visco, nylon-6,6?": "Capron và nylon-6,6 là tơ tổng hợp; cellulose acetate, visco là bán tổng hợp: 2.",
+ "Cho các tơ sau: tơ cellulose acetate, tơ capron, tơ nitron, tơ visco, tơ nylon-6,6. Có bao nhiêu tơ thuộc loại tơ polyamide?": "Capron và nylon-6,6 là tơ polyamide: 2.",
+ "Cho dãy gồm các hợp chất cao phân tử: (1) polystyrene, (2) poly(vinyl chloride), (3) poly(phenol formaldehyde), (4) polybuta-1,3-diene. Số hợp chất trong dãy được dùng để sản xuất vật liệu polymer có tính dẻo là bao nhiêu?": "PS, PVC, PPF có tính dẻo; polybutadiene là cao su: 3.",
+ "Cho dãy gồm các vật liệu: (1) tơ nitron, (2) cao su thiên nhiên, (3) cao su buna, (4) keo dán poly(urea-formaldehyde). Số vật liệu có tính đàn hồi là bao nhiêu?": "Cao su thiên nhiên và cao su Buna có tính đàn hồi: 2.",
+ "Cho các chất sau: CH₃CH₂CH=CH₂; CH₂=CH–CH=CH₂; CH₂=C(CH₃)–CH=CH₂; CH₂=CHCCl=CH₂; CH₃CH=CHCH₃. Số chất có thể điều chế cao su là bao nhiêu?": "Buta-1,3-diene, isoprene, chloroprene điều chế cao su; butene và pent-2-ene không: 3."
+};
+function shortExplainHtml(stem, cls){
+  var ex = SHORT_EXPLAIN[stem];
+  return ex ? '<span class="' + cls + '"><b>Giải thích:</b> ' + esc(ex) + '</span>' : "";
+}
 function fmt(n){ return (Math.round(n*100)/100).toString().replace(".",","); }
 function fmtTime(sec){ sec=Math.max(0,sec); var m=Math.floor(sec/60), s=sec%60;
   return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
@@ -2383,7 +2435,8 @@ var subjectSnapshots = {};        /* giữ lượt đang làm của từng môn 
 var activeSubjectId = "hoa";      /* môn của state/DOM bài làm đang nạp */
 
 /* ---------- Mục 2: luyện theo bài (tích bài + tích phần) ---------- */
-var currentMode = "demo";
+var currentMode = "demo";        /* demo | practice | bio — chế độ của lượt làm bài */
+var chemPanel = "demo";          /* demo | practice — mục Hóa đang xem ở màn thiết lập */
 var PART_DEFS = [
   {key:"i",   bank:"mcq",   name:"Phần I · Trắc nghiệm",   short:"trắc nghiệm",   per:0.25, minutes:1.25},
   {key:"ii",  bank:"tf",    name:"Phần II · Đúng / Sai",   short:"đúng/sai",      per:1,    minutes:3},
@@ -3530,7 +3583,8 @@ function submitExam(auto){
       (blank ? '<span class="v-ic blank">○</span> <b>Chưa làm.</b> '
         : ok ? '<span class="v-ic ok">✓</span> <b>Đúng.</b> Bạn nhập: <b>'+esc(q.value.trim())+"</b>. "
         : '<span class="v-ic no">✗</span> <b>Sai.</b> Bạn nhập: <b>'+esc(q.value.trim())+"</b>. ") +
-      "Đáp án đúng: <b>"+esc(q.answer)+"</b>";
+      "Đáp án đúng: <b>"+esc(q.answer)+"</b>" +
+      shortExplainHtml(q.stem, "answer-explain");
     markStatus("iii", i, q, status,
       status==="right" ? "✓ Đúng" : status==="wrong" ? "✗ Sai" : "○ Chưa làm");
   });
@@ -3894,7 +3948,8 @@ function historyQuestionHtml(q){
     html += '<div class="hist-short">' +
       '<div><div class="k">ĐÁP ÁN BẠN NHẬP</div><div class="v">' +
         (blank ? "— chưa ghi đáp án" : esc(String(q.value).trim())) + '</div></div>' +
-      '<div><div class="k">ĐÁP ÁN ĐÚNG</div><div class="v">' + esc(q.answer) + '</div></div></div>';
+      '<div><div class="k">ĐÁP ÁN ĐÚNG</div><div class="v">' + esc(q.answer) + '</div></div></div>' +
+      shortExplainHtml(q.stem, "hist-explain");
   }
   return html + '</article>';
 }
@@ -4174,7 +4229,7 @@ function syncTopBar(){
   bar.setAttribute("data-screen", view === "subject" ? subjectScreen : view);
   var bio = !!(currentSubject && currentSubject.id === "sinh-hoc") && view !== "home";
   var practice = bio ? subjectScreen === "setup"
-    : !document.getElementById("practiceCard").hidden;
+    : chemPanel === "practice";
   var retrying = !!(state && state.exam && state.exam.mode === "retry");
   var titleFull, titleShort, sub, backLbl, backTitle, crumbSubject, crumbCurrent;
   if(view === "home"){
@@ -4256,21 +4311,27 @@ function syncTopBar(){
       : IC("flask") + "Ôn Hóa học";
 }
 
-/* Tab Mục 1 / Mục 2: chỉ đổi khu đang xem, bấm nút Chạy trong khu mới bắt đầu lượt mới. */
+/* Tab Mục 1 / Mục 2: chỉ đổi khu đang xem ở màn thiết lập,
+   bấm nút Chạy trong khu mới bắt đầu lượt mới. */
 function showModePanel(mode){
   if(currentSubject && currentSubject.id === "sinh-hoc" &&
      !document.getElementById("subjectView").hidden){
     syncTopBar(); return;
   }
-  var demo = mode !== "practice";
-  document.getElementById("demoCard").hidden = !demo;
-  document.getElementById("practiceCard").hidden = demo;
-  var td = document.getElementById("tabDemo"), tp = document.getElementById("tabPractice");
-  td.classList.toggle("active", demo); tp.classList.toggle("active", !demo);
-  td.setAttribute("aria-selected", demo ? "true" : "false");
-  tp.setAttribute("aria-selected", demo ? "false" : "true");
+  var panel = mode === "practice" ? "practice" : "demo";
+  chemPanel = panel;
+  var cards = {demo:"demoCard", practice:"practiceCard"};
+  var tabs = {demo:"tabDemo", practice:"tabPractice"};
+  Object.keys(cards).forEach(function(k){
+    var card = document.getElementById(cards[k]);
+    card.hidden = k !== panel;
+    card.classList.toggle("active", k === panel);
+    var tab = document.getElementById(tabs[k]);
+    tab.classList.toggle("active", k === panel);
+    tab.setAttribute("aria-selected", k === panel ? "true" : "false");
+  });
   var cm = document.getElementById("crumbMode");
-  if(cm) cm.textContent = demo ? "Đề thi demo" : "Ôn theo bài";
+  if(cm) cm.textContent = panel === "practice" ? "Ôn theo bài" : "Đề thi demo";
   syncTopBar();
 }
 document.getElementById("tabDemo").addEventListener("click",function(){
@@ -4430,7 +4491,7 @@ function applySubjectBlocks(sub){
   document.getElementById("crumbSubject").textContent = sub.name;
   document.getElementById("crumbMode").textContent = bio
     ? "Luyện trắc nghiệm"
-    : (currentMode === "practice" ? "Ôn theo bài" : "Đề thi demo");
+    : chemPanel === "practice" ? "Ôn theo bài" : "Đề thi demo";
 }
 function enterSubject(sub){
   var switching = state && subjectIdOfExam(state.exam) !== sub.id;
@@ -4449,7 +4510,7 @@ function enterSubject(sub){
         newExam("demo", "setup");
       }
     } else if(sub.id !== "sinh-hoc"){
-      showModePanel(currentMode);
+      showModePanel(chemPanel);
     }
     applySubjectBlocks(sub);
     renderHistory();
@@ -4763,7 +4824,6 @@ document.addEventListener("focusout", function(e){
   }
 });
 
-
 /* ===== Override đáp án từ trang Admin (áp trước khi xáo/chấm) ===== */
 function ovNorm(s){ return String(s||'').normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim(); }
 function ovList(){
@@ -4796,6 +4856,7 @@ window.applyOverrides=function(data){
   });
 };
 if(window.__OVERRIDES__) window.applyOverrides(window.__OVERRIDES__);
+
 
 loadHistory();
 renderSubjects();
