@@ -6,7 +6,7 @@ Giao diện giống hệt không gian **Ôn tập các môn** (trắng–xanh ph
 - **Hóa học** cuối kì 1, 6 bài: Mục 1 đề thi demo theo ma trận 18 trắc nghiệm / 4 đúng sai / 6 trả lời ngắn, 45 phút, thang 10; Mục 2 ôn theo bài tích chọn bài/phần.
 - **Sinh học** cuối kì I, 40 câu trắc nghiệm: chọn làm 10 câu/15 phút, 20 câu/30 phút hoặc cả 40 câu/45 phút (câu 3 đáp án C theo cô dặn, câu 37 đáp án B).
 
-Tính năng online ở trang chủ: nhập tên hiển thị (không mật khẩu), danh sách đang online, bảng thành tích chung top 1/2/3 (lọc theo môn/mục), lịch sử làm bài chung của mọi người (lọc theo người/môn/mục), bấm tên để xem lịch sử của người đó, bấm **Xem quá trình** để xem chi tiết từng câu và dòng thời gian chọn/đổi đáp án. Nộp bài xong điểm tự đồng bộ lên máy chủ.
+Tính năng online ở trang chủ: nhập tên hiển thị (không mật khẩu), danh sách đang online, bảng thành tích chung top 1/2/3 (lọc theo môn/mục), **Lịch sử của bạn** (chỉ của riêng từng người, lọc theo môn/mục), bấm **Xem quá trình** để xem chi tiết từng câu và dòng thời gian chọn/đổi đáp án của chính mình. Nộp bài xong điểm tự đồng bộ lên máy chủ.
 
 ## Chạy thử trên Windows
 1. Cài Node.js từ https://nodejs.org (nếu chưa có).
@@ -50,3 +50,10 @@ Cấu hình một lần trên Render (dịch vụ `on-tap-cac-mon` → **Environ
 3. Đã có sẵn `GOOGLE_CLIENT_ID` từ phần đăng nhập Google. Save Changes, chờ triển khai lại, mở `/admin.html` đăng nhập thử.
 
 Chưa đặt đủ 3 biến trên thì trang admin báo chưa cấu hình, web học sinh vẫn chạy bình thường.
+
+
+## Riêng tư lịch sử làm bài
+
+- Lịch sử chỉ hiện của riêng từng người, chặn ở máy chủ: Google theo phiên đăng nhập máy chủ cấp, khách theo mã thiết bị ngẫu nhiên lưu trên trình duyệt.
+- Xếp hạng chung và danh sách online vẫn công khai tên + điểm cao nhất; không bấm tên người khác để xem lịch sử được nữa.
+- Lần làm cũ không có mã thiết bị/tài khoản Google không hiện trong lịch sử của ai, vẫn tính xếp hạng.
