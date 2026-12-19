@@ -38,3 +38,11 @@ Lưu ý gói free: web ngủ sau khoảng 15 phút không ai vào, người vào
 5. Bấm Create, chép **Client ID** (dạng `xxxx.apps.googleusercontent.com`). Client ID không phải khóa bí mật.
 6. Trên Render mở dịch vụ `on-tap-cac-mon` → **Environment** → Add Environment Variable: Key `GOOGLE_CLIENT_ID`, Value dán Client ID → Save Changes, chờ triển khai lại xong là nút "Đăng nhập bằng Google" hiện ở trang chủ.
 7. Không đặt biến này thì web vẫn chạy, mọi người dùng tên khách như trước.
+
+## Bật Admin sửa đáp án (lưu bền)
+1. Mở trang admin: https://on-tap-cac-mon.onrender.com/admin.html — chỉ email Google trong `ADMIN_EMAILS` mới vào được.
+2. Trên Render → dịch vụ `on-tap-cac-mon` → **Environment**, thêm:
+   - `ADMIN_EMAILS`: email Google của Huynh (nhiều email cách nhau dấu phẩy).
+   - `GITHUB_TOKEN`: token GitHub fine-grained chỉ cho kho `on-tap-cac-mon`, quyền **Contents: Read and write** (GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token → Only select repositories → `on-tap-cac-mon`).
+3. Dán token thẳng vào Render, **không gửi token vào chat**. Save Changes, chờ Live rồi mở `/admin.html` đăng nhập.
+4. Từ nay sửa đáp án ngay trong admin: tìm câu → sửa → Lưu cập nhật. Bản sửa tự commit vào `data/overrides.json` trên GitHub, Render khởi động lại không mất.

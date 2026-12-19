@@ -1,5 +1,77 @@
 const http=require('http'),fs=require('fs'),path=require('path'),os=require('os'),crypto=require('crypto');
 const PORT=process.env.PORT||3000,GOOGLE_CLIENT_ID=String(process.env.GOOGLE_CLIENT_ID||'').trim(),ROOT=__dirname,PUB=path.join(ROOT,'public'),DBF=path.join(ROOT,'data','db.json');
+const ADMIN_EMAILS=String(process.env.ADMIN_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+const GITHUB_TOKEN=String(process.env.GITHUB_TOKEN||'').trim();
+const GITHUB_REPO=String(process.env.GITHUB_REPO||'thanh6a5dep9-eng/on-tap-cac-mon').trim();
+const GITHUB_API=String(process.env.GITHUB_API_URL||'https://api.github.com').replace(/\/$/,'');
+const TOKENINFO_URL=String(process.env.GOOGLE_TOKENINFO_URL||'https://oauth2.googleapis.com/tokeninfo');
+const OVF=path.join(ROOT,'data','overrides.json');
+let overrides={version:1,overrides:{}};
+try{const o=JSON.parse(fs.readFileSync(OVF,'utf8'));if(o&&o.overrides&&typeof o.overrides==='object')overrides={version:1,overrides:o.overrides}}catch(e){}
+function adminConfigured(){return !!(GOOGLE_CLIENT_ID&&ADMIN_EMAILS.length&&GITHUB_TOKEN)}
+async function githubOverrides(method,bodyObj){
+  const r=await fetch(GITHUB_API+'/repos/'+GITHUB_REPO+'/contents/data/overrides.json',{
+    method,headers:{'Authorization':'Bearer '+GITHUB_TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
+    body:bodyObj?JSON.stringify(bodyObj):undefined});
+  const d=await r.json().catch(()=>null);
+  return {status:r.status,ok:r.ok,data:d};
+}
+async function loadOverridesFromGitHub(){
+  if(!GITHUB_TOKEN)return;
+  try{const r=await githubOverrides('GET');
+    if(r.ok&&r.data&&r.data.content){
+      const o=JSON.parse(Buffer.from(String(r.data.content).replace(/\n/g,''),'base64').toString('utf8'));
+      if(o&&o.overrides&&typeof o.overrides==='object')overrides={version:1,overrides:o.overrides};
+    }else if(r.status!==404)console.log('Không tải được overrides từ GitHub (mã '+r.status+'), dùng bản trong gói.');
+  }catch(e){console.log('Không tải được overrides từ GitHub, dùng bản trong gói.')}
+}
+async function commitOverrides(){
+  const cur=await githubOverrides('GET');
+  const payload={message:'Admin cập nhật đáp án',content:Buffer.from(JSON.stringify(overrides,null,2)+'\n','utf8').toString('base64')};
+  if(cur.ok&&cur.data&&cur.data.sha)payload.sha=cur.data.sha;
+  else if(cur.status!==404)throw new Error('GitHub trả mã '+cur.status);
+  const r=await githubOverrides('PUT',payload);
+  if(!r.ok)throw new Error('GitHub trả mã '+r.status+((r.data&&r.data.message)?': '+r.data.message:''));
+}
+async function verifyGoogle(credential){
+  if(!GOOGLE_CLIENT_ID)throw Object.assign(new Error('Đăng nhập Google chưa được cấu hình trên máy chủ'),{code:503});
+  if(!credential)throw Object.assign(new Error('Thiếu mã đăng nhập Google'),{code:400});
+  let info;
+  try{const r=await fetch(TOKENINFO_URL+'?id_token='+encodeURIComponent(credential));
+    info=await r.json().catch(()=>null);
+    if(!r.ok||!info)throw new Error('tokeninfo');
+  }catch(e){throw Object.assign(new Error('Không xác minh được đăng nhập Google, thử lại sau'),{code:401});}
+  const issOk=info.iss==='accounts.google.com'||info.iss==='https://accounts.google.com';
+  if(info.aud!==GOOGLE_CLIENT_ID||!issOk||!info.sub||!(+info.exp*1000>Date.now()))
+    throw Object.assign(new Error('Mã đăng nhập Google không hợp lệ hoặc đã hết hạn'),{code:401});
+  return info;
+}
+async function requireAdmin(credential){
+  if(!adminConfigured())throw Object.assign(new Error('Admin chưa được cấu hình (thiếu GOOGLE_CLIENT_ID, ADMIN_EMAILS hoặc GITHUB_TOKEN)'),{code:503});
+  const info=await verifyGoogle(credential);
+  const email=String(info.email||'').toLowerCase();
+  const verified=info.email_verified===true||info.email_verified==='true';
+  if(!email||!verified||!ADMIN_EMAILS.includes(email))
+    throw Object.assign(new Error('Tài khoản Google này không phải admin'),{code:403});
+  return info;
+}
+function cleanOverride(o){
+  if(!o||typeof o!=='object')return null;
+  const out={};
+  if(typeof o.stem==='string'&&o.stem.trim())out.stem=o.stem.trim().slice(0,4000);
+  if(Array.isArray(o.options)){
+    if(o.options.length!==4||o.options.some(x=>typeof x!=='string'||!x.trim()))return null;
+    out.options=o.options.map(x=>x.trim().slice(0,2000));
+  }
+  if(typeof o.answer==='string'&&o.answer.trim())out.answer=o.answer.trim().slice(0,200);
+  if(Array.isArray(o.items)){
+    if(o.items.length>8)return null;
+    out.items=o.items.map(it=>({text:String(it&&it.text||'').trim().slice(0,2000),mark:it&&it.mark==='Đ'?'Đ':'S'}));
+    if(out.items.some(it=>!it.text))return null;
+  }
+  out.updatedAt=new Date().toISOString();
+  return out;
+}
 let db={attempts:[]};
 try{db=JSON.parse(fs.readFileSync(DBF,'utf8'))}catch(e){}
 if(!Array.isArray(db.attempts))db.attempts=[];
@@ -21,20 +93,27 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const server=http.createServer(async(req,res)=>{
   try{
     const u=new URL(req.url,'http://x'),p=decodeURIComponent(u.pathname);
-    if(p==='/api/config'&&req.method==='GET')return json(res,200,{googleClientId:GOOGLE_CLIENT_ID});
+    if(p==='/api/config'&&req.method==='GET')return json(res,200,{googleClientId:GOOGLE_CLIENT_ID,adminConfigured:adminConfigured()});
     if(p==='/api/auth/google'&&req.method==='POST'){const b=await body(req);
-      if(!GOOGLE_CLIENT_ID)return json(res,503,{error:'Đăng nhập Google chưa được cấu hình trên máy chủ'});
-      const credential=String(b.credential||'');
-      if(!credential)return json(res,400,{error:'Thiếu mã đăng nhập Google'});
-      let info;
-      try{const r=await fetch('https://oauth2.googleapis.com/tokeninfo?id_token='+encodeURIComponent(credential));
-        info=await r.json().catch(()=>null);
-        if(!r.ok||!info)throw new Error('tokeninfo');
-      }catch(e){return json(res,401,{error:'Không xác minh được đăng nhập Google, thử lại sau'});}
-      const issOk=info.iss==='accounts.google.com'||info.iss==='https://accounts.google.com';
-      if(info.aud!==GOOGLE_CLIENT_ID||!issOk||!info.sub||!(+info.exp*1000>Date.now()))
-        return json(res,401,{error:'Mã đăng nhập Google không hợp lệ hoặc đã hết hạn'});
-      return json(res,200,{profile:{sub:String(info.sub),name:String(info.name||'Bạn học').slice(0,60),picture:String(info.picture||'')}});}
+      try{const info=await verifyGoogle(String(b.credential||''));
+        return json(res,200,{profile:{sub:String(info.sub),name:String(info.name||'Bạn học').slice(0,60),picture:String(info.picture||'')}});
+      }catch(e){return json(res,e.code||401,{error:e.message});}}
+    if(p==='/api/overrides'&&req.method==='GET')return json(res,200,overrides);
+    if(p==='/api/admin/login'&&req.method==='POST'){const b=await body(req);
+      try{const info=await requireAdmin(String(b.credential||''));
+        return json(res,200,{ok:true,name:String(info.name||'Admin').slice(0,60),picture:String(info.picture||'')});
+      }catch(e){return json(res,e.code||401,{error:e.message});}}
+    if((p==='/api/admin/save'||p==='/api/admin/delete')&&req.method==='POST'){const b=await body(req);
+      try{await requireAdmin(String(b.credential||''));
+        const key=String(b.key||'');
+        if(!key||key.length>3000)return json(res,400,{error:'Thiếu khóa câu hỏi'});
+        const prev=JSON.stringify(overrides);
+        if(p.endsWith('/delete'))delete overrides.overrides[key];
+        else{const o=cleanOverride(b.override);if(!o)return json(res,400,{error:'Dữ liệu sửa chưa hợp lệ'});overrides.overrides[key]=o;}
+        try{await commitOverrides();}
+        catch(e){overrides=JSON.parse(prev);return json(res,502,{error:'Chưa lưu bền được lên GitHub: '+e.message});}
+        return json(res,200,{ok:true,overrides});
+      }catch(e){return json(res,e.code||401,{error:e.message});}}
     if(p==='/api/presence'&&req.method==='POST'){const b=await body(req);
       const id=String(b.id||'').slice(0,80),name=String(b.name||'Bạn học').trim().slice(0,40)||'Bạn học';
       if(!id)return json(res,400,{error:'Thiếu mã người dùng'});
@@ -69,12 +148,18 @@ const server=http.createServer(async(req,res)=>{
     let file=p==='/'?path.join(PUB,'index.html'):path.join(PUB,p);
     if(p==='/questions.json')file=path.join(ROOT,'data','questions.json');
     if(!file.startsWith(ROOT)||!fs.existsSync(file)||fs.statSync(file).isDirectory())return send(res,404,'text/plain; charset=utf-8','Không tìm thấy trang');
+    if(file===path.join(PUB,'index.html')){
+      let html=fs.readFileSync(file,'utf8');
+      const embedded='<script>window.__OVERRIDES__='+JSON.stringify(overrides).replace(/</g,'\\u003c')+';</'+'script>\n';
+      html=html.replace('<script>\n"use strict";',embedded+'<script>\n"use strict";');
+      return send(res,200,MIME['.html'],html);
+    }
     send(res,200,MIME[path.extname(file)]||'application/octet-stream',fs.readFileSync(file));
   }catch(e){json(res,500,{error:'Lỗi máy chủ: '+e.message})}
 });
-server.listen(PORT,'0.0.0.0',()=>{
+loadOverridesFromGitHub().finally(()=>server.listen(PORT,'0.0.0.0',()=>{
   console.log('Ôn tập các môn đang chạy tại http://localhost:'+PORT);
   for(const list of Object.values(os.networkInterfaces()))for(const n of list||[])
     if(n.family==='IPv4'&&!n.internal)console.log('Chia sẻ trong mạng LAN: http://'+n.address+':'+PORT);
   console.log('Muốn bạn bè ngoài mạng vào được: triển khai thư mục này lên host Node công khai (xem README.md).');
-});
+}));

@@ -40,3 +40,13 @@ Muốn bật nút Google cần một **OAuth Client ID** (không phải khóa b�
 7. Chạy thử trên máy mình: đặt biến môi trường `GOOGLE_CLIENT_ID` bằng Client ID đó rồi chạy `node server.js`, mở `http://localhost:3000`.
 
 Chưa đặt `GOOGLE_CLIENT_ID` thì nút Google ẩn, trang ghi chú chưa cấu hình và khách vẫn ôn/nộp bài/xếp hạng bình thường.
+
+## Admin sửa đáp án (lưu bền trên GitHub)
+Trang admin ở `/admin.html` (ví dụ https://on-tap-cac-mon.onrender.com/admin.html): chỉ tài khoản Google có email trong `ADMIN_EMAILS` mới vào được. Admin tìm câu theo chữ/môn/phần, sửa nội dung câu, phương án/ý và đáp án, bấm **Lưu cập nhật** là web học sinh tải lại trang sẽ thấy bản mới; bản sửa được commit vào `data/overrides.json` trong kho GitHub `thanh6a5dep9-eng/on-tap-cac-mon` nên không mất khi Render khởi động lại. Bấm **Bỏ bản sửa** để về đáp án gốc.
+
+Cấu hình một lần trên Render (dịch vụ `on-tap-cac-mon` → **Environment**):
+1. `ADMIN_EMAILS`: email Google của admin, nhiều email cách nhau dấu phẩy.
+2. `GITHUB_TOKEN`: fine-grained personal access token của GitHub — vào GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token; Repository access chọn **Only select repositories** → `on-tap-cac-mon`; Permissions → Repository permissions → **Contents: Read and write**; tạo token rồi dán thẳng vào Render Environment. **Không gửi token vào chat**, không ghi token vào code.
+3. Đã có sẵn `GOOGLE_CLIENT_ID` từ phần đăng nhập Google. Save Changes, chờ triển khai lại, mở `/admin.html` đăng nhập thử.
+
+Chưa đặt đủ 3 biến trên thì trang admin báo chưa cấu hình, web học sinh vẫn chạy bình thường.
