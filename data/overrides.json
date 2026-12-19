@@ -1,4 +1,27 @@
 {
   "version": 1,
-  "overrides": {}
+  "overrides": {
+    "hoa|tf|amino acid|glutamic acid được sử dụng bởi hầu hết các sinh vật sống trong quá trình sinh tổng hợp ra protein, được mã hoá trong dna bằng mã di truyền gaa hay gag. nó không phải là hoạt chất thiết yếu trong cơ thể người, cơ thể có thể tự tổng hợp nó. glutamic acid có công thức cấu tạo như sau:|0": {
+      "stem": "Glutamic acid được sử dụng bởi hầu hết các sinh vật sống trong quá trình sinh tổng hợp ra protein, được mã hoá trong DNA bằng mã di truyền GAA hay GAG. Nó không phải là hoạt chất thiết yếu trong cơ thể người, cơ thể có thể tự tổng hợp nó. Glutamic acid có công thức cấu tạo như sau:",
+      "items": [
+        {
+          "text": "Glutamic acid là một α-amino acid.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Glutamic acid là một hợp chất hữu cơ đa chức có công thức phân tử là C₄H₉O₄N.",
+          "mark": "S"
+        },
+        {
+          "text": "Một trong những ứng dụng của glutamic acid là được dùng để làm bột ngọt (mì chính).",
+          "mark": "Đ"
+        },
+        {
+          "text": "Đặt glutamic acid ở pH = 6,0 vào một điện trường, glutamic acid dịch chuyển về phía điện cực dương.",
+          "mark": "Đ"
+        }
+      ],
+      "updatedAt": "2026-12-19T12:20:13.434Z"
+    }
+  }
 }
