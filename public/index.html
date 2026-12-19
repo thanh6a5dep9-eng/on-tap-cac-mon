@@ -2033,15 +2033,14 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
             <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="retry">Làm lại câu sai</option>
           </select>
         </div>
-        <p class="panel-note">Điểm tốt nhất mỗi người. Bấm tên để xem lịch sử.</p>
+        <p class="panel-note">Điểm tốt nhất mỗi người.</p>
         <div id="onlinePodium"></div>
         <div id="onlineLeaderboard"><p class="panel-note">Đang tải bảng xếp hạng…</p></div>
       </div>
       <div class="history-panel" id="sharedHistoryCard">
         <div class="online-row">
-          <h2 style="margin:0"><span class="sec-ic"><svg class="ic" aria-hidden="true"><use href="#i-history"></use></svg></span>Lịch sử làm bài chung</h2>
+          <h2 style="margin:0"><span class="sec-ic"><svg class="ic" aria-hidden="true"><use href="#i-history"></use></svg></span>Lịch sử của bạn</h2>
           <span class="spacer"></span>
-          <select class="online-select" id="histUser" aria-label="Lọc lịch sử theo người"><option value="">Tất cả mọi người</option></select>
           <select class="online-select" id="histSubject" aria-label="Lọc lịch sử theo môn">
             <option value="">Tất cả các môn</option><option value="Hóa học">Hóa học</option><option value="Sinh học">Sinh học</option>
           </select>
@@ -2049,8 +2048,8 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
             <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="retry">Làm lại câu sai</option>
           </select>
         </div>
-        <p class="panel-note">Bấm <b>Xem quá trình</b> để xem chi tiết.</p>
-        <div id="sharedHistory"><p class="panel-note">Đang tải lịch sử chung…</p></div>
+        <p class="panel-note">Chỉ bạn xem được lịch sử của mình.</p>
+        <div id="sharedHistory"><p class="panel-note">Đang tải lịch sử của bạn…</p></div>
       </div>
     </div>
     <div class="subject-notice" id="subjectNotice" role="status" aria-live="polite"></div>
@@ -4816,6 +4815,14 @@ newExam("demo", "setup");
   var googleProfile = null;
   try{ googleProfile = JSON.parse(localStorage.getItem('googleProfile') || 'null'); }catch(e){ googleProfile = null; }
   if(!googleProfile || !googleProfile.sub) googleProfile = null;
+  var sessionToken = localStorage.getItem('sessionToken') || '';
+  if(googleProfile && !sessionToken){ googleProfile = null; localStorage.removeItem('googleProfile'); }
+  function authHeaders(extra){
+    var h = {'Content-Type':'application/json','X-Device-Id':uid};
+    if(googleProfile && sessionToken) h['Authorization'] = 'Bearer ' + sessionToken;
+    if(extra) for(var k in extra) h[k] = extra[k];
+    return h;
+  }
   function authType(){ return googleProfile ? 'google' : 'guest'; }
   function effectiveId(){ return googleProfile ? 'google:' + googleProfile.sub : uid; }
   function displayName(){ return googleProfile ? (googleProfile.name || 'Bạn học') : (myName || 'Bạn học'); }
@@ -4844,14 +4851,14 @@ newExam("demo", "setup");
     $('onlineList').innerHTML = list.length ? list.map(function(u){
       return '<div class="online-person"><span class="online-dot"></span>' +
         (u.picture ? '<img class="google-avatar-sm" src="' + escO(u.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
-        '<button type="button" class="online-name" data-online-user="' + escO(u.id) + '" title="Xem lịch sử của người này">' + escO(u.name) + '</button>' + authBadge(u.authType) +
-        '<span style="color:var(--muted)">· ' + escO(u.page || '') + (u.id === effectiveId() ? ' · bạn' : '') + '</span></div>';
+        '<b>' + escO(u.name) + '</b>' + authBadge(u.authType) +
+        '<span style="color:var(--muted)">· ' + escO(u.page || '') + (u.mine ? ' · bạn' : '') + '</span></div>';
     }).join('') : '<p class="panel-note">Chưa có ai online.</p>';
     bindOnline();
   }
   function heartbeat(){
-    fetch('/api/presence', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({id:effectiveId(), name:displayName(), page:pageName(), authType:authType(), googleSub:googleProfile ? googleProfile.sub : '', picture:googleProfile ? (googleProfile.picture || '') : ''})})
+    fetch('/api/presence', {method:'POST', headers:authHeaders(),
+      body: JSON.stringify({id:effectiveId(), name:displayName(), page:pageName()})})
       .then(function(r){ return r.json(); }).then(function(d){ renderOnline(d.online); }).catch(function(){});
   }
   function renderLeaderboard(list){
@@ -4864,64 +4871,54 @@ newExam("demo", "setup");
     var top = list.slice(0,3);
     $('onlinePodium').innerHTML = '<div class="top3-grid">' + [1,0,2].filter(function(i){ return top[i]; }).map(function(i){
       var a = top[i];
-      return '<button type="button" class="top3-card rank-' + (i+1) + '" data-online-user="' + escO(a.userId) + '" title="Xem lịch sử của người này">' +
+      return '<div class="top3-card rank-' + (i+1) + '">' +
         '<span class="top3-medal">' + (i+1) + '</span>' +
         '<span class="top3-rank">Top ' + (i+1) + ' · ' + escO(a.subject) + '</span>' +
         '<span class="top3-score" style="display:block">' + fmtScore(a.score) + '<small>/10 điểm</small></span>' +
         '<span class="hist-title" style="display:block">' + escO(a.name) + authBadge(a.authType) + '</span>' +
         '<span class="top3-meta" style="display:block">' + escO(a.modeLabel) + '<br>Làm trong ' + fmtDur(a.durationSec) + ' · ' +
           a.correct + ' ✓ · ' + a.wrong + ' ✗ · ' + a.blank + ' ○</span>' +
-        '<span class="top3-view" style="display:block">Bấm để xem lịch sử ›</span></button>';
+        '</div>';
     }).join('') + '</div>';
     $('onlineLeaderboard').innerHTML = '<div class="online-table-wrap"><table class="online-table">' +
-      '<tr><th>Hạng</th><th>Tên</th><th>Điểm</th><th>Môn / Mục</th><th>Đúng/Sai/Chưa làm</th><th>Thời gian</th><th></th></tr>' +
+      '<tr><th>Hạng</th><th>Tên</th><th>Điểm</th><th>Môn / Mục</th><th>Đúng/Sai/Chưa làm</th><th>Thời gian</th></tr>' +
       list.map(function(a,i){
         return '<tr><td><b>' + (i+1) + '</b></td>' +
-          '<td><button type="button" class="online-name" data-online-user="' + escO(a.userId) + '">' + escO(a.name) + '</button>' + authBadge(a.authType) + '</td>' +
+          '<td><b>' + escO(a.name) + '</b>' + authBadge(a.authType) + '</td>' +
           '<td><b>' + fmtScore(a.score) + '</b></td><td>' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</td>' +
-          '<td>' + a.correct + '/' + a.wrong + '/' + a.blank + '</td><td>' + fmtDur(a.durationSec) + '</td>' +
-          '<td><button type="button" class="btn btn-ghost" data-online-attempt="' + escO(a.id) + '">Xem quá trình</button></td></tr>';
+          '<td>' + a.correct + '/' + a.wrong + '/' + a.blank + '</td><td>' + fmtDur(a.durationSec) + '</td></tr>';
       }).join('') + '</table></div>';
     bindOnline();
   }
   function renderSharedHistory(){
-    var sel = $('histUser'), cur = sel.value, people = {};
-    allAttempts.forEach(function(a){ if(!people[a.userId]) people[a.userId] = a.name; });
-    sel.innerHTML = '<option value="">Tất cả mọi người</option>' + Object.keys(people).map(function(id){
-      return '<option value="' + escO(id) + '">' + escO(people[id]) + '</option>'; }).join('');
-    if(people[cur]) sel.value = cur;
-    var u = sel.value, sub = $('histSubject').value, m = $('histMode').value;
+    var sub = $('histSubject').value, m = $('histMode').value;
     var list = allAttempts.filter(function(a){
-      return (!u || a.userId === u) && (!sub || a.subject === sub) && (!m || a.mode === m); });
+      return (!sub || a.subject === sub) && (!m || a.mode === m); });
     $('sharedHistory').innerHTML = list.length ? list.map(function(a){
       return '<button type="button" class="hist-row" data-online-attempt="' + escO(a.id) + '">' +
         '<span><span class="hist-score">' + fmtScore(a.score) + '<small>/10</small></span></span>' +
-        '<span class="hist-main"><span class="hist-title">' + escO(a.name) + authBadge(a.authType) + ' · ' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</span>' +
+        '<span class="hist-main"><span class="hist-title">' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</span>' +
         '<span class="hist-meta" style="display:block">Nộp lúc ' + new Date(a.at).toLocaleString('vi-VN') +
           ' · Làm trong ' + fmtDur(a.durationSec) + '</span>' +
         '<span class="hist-counts"><span class="hist-count right">✓ ' + a.correct + ' đúng</span>' +
         '<span class="hist-count wrong">✗ ' + a.wrong + ' sai</span>' +
         '<span class="hist-count blank">○ ' + a.blank + ' chưa làm</span></span></span>' +
         '<span class="hist-open">Xem quá trình</span></button>';
-    }).join('') : '<div class="online-empty">Chưa có lần làm nào khớp bộ lọc.</div>';
+    }).join('') : '<div class="online-empty">Chưa có lần làm nào của bạn khớp bộ lọc.</div>';
     bindOnline();
+  }
+  function loadMyHistory(){
+    fetch('/api/attempts?limit=100', {headers:authHeaders()})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ allAttempts = d.attempts || []; renderSharedHistory(); })
+      .catch(function(){});
   }
   function loadState(){
     var q = '?subject=' + encodeURIComponent($('lbSubject').value) + '&mode=' + encodeURIComponent($('lbMode').value);
     fetch('/api/state' + q).then(function(r){ return r.json(); }).then(function(d){
       renderOnline(d.online); renderLeaderboard(d.leaderboard);
-      allAttempts = d.recentAttempts || []; renderSharedHistory();
     }).catch(function(){});
-  }
-  function filterByUser(id){
-    var sel = $('histUser');
-    if(!Array.prototype.some.call(sel.options, function(o){ return o.value === id; })){
-      var a = allAttempts.filter(function(x){ return x.userId === id; })[0];
-      var o = document.createElement('option'); o.value = id; o.textContent = a ? a.name : 'Người dùng';
-      sel.appendChild(o);
-    }
-    sel.value = id; renderSharedHistory();
-    $('sharedHistoryCard').scrollIntoView({behavior:'smooth', block:'start'});
+    loadMyHistory();
   }
   function legacyRecord(a){
     var detail = Array.isArray(a.detail) ? a.detail : [];
@@ -4954,7 +4951,7 @@ newExam("demo", "setup");
       questions:questions};
   }
   function viewAttempt(id){
-    fetch('/api/attempts/' + encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(d){
+    fetch('/api/attempts/' + encodeURIComponent(id), {headers:authHeaders()}).then(function(r){ return r.json(); }).then(function(d){
       if(!d.attempt) return;
       var a = d.attempt;
       var rec = (a.detail && !Array.isArray(a.detail) && Array.isArray(a.detail.questions))
@@ -4969,9 +4966,6 @@ newExam("demo", "setup");
     }).catch(function(){});
   }
   function bindOnline(){
-    Array.prototype.forEach.call(document.querySelectorAll('[data-online-user]'), function(el){
-      el.onclick = function(){ filterByUser(el.getAttribute('data-online-user')); };
-    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-online-attempt]'), function(el){
       el.onclick = function(){ viewAttempt(el.getAttribute('data-online-attempt')); };
     });
@@ -4989,8 +4983,8 @@ newExam("demo", "setup");
     postedIds[rec.id] = 1;
     localStorage.setItem('onlinePosted', JSON.stringify(postedIds));
     var c = rec.counts || {};
-    fetch('/api/attempts', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
-      userId:effectiveId(), name:ensureName(), authType:authType(), googleSub:googleProfile ? googleProfile.sub : '', picture:googleProfile ? (googleProfile.picture || '') : '', subject:rec.subject || 'Hóa học', mode:rec.mode || 'demo',
+    fetch('/api/attempts', {method:'POST', headers:authHeaders(), body: JSON.stringify({
+      deviceId:uid, name:ensureName(), authType:authType(), subject:rec.subject || 'Hóa học', mode:rec.mode || 'demo',
       modeLabel:rec.modeLabel || rec.label || 'Luyện tập', score:rec.total,
       correct:c.right || 0, wrong:c.wrong || 0, blank:c.blank || 0, total:c.total || 0,
       durationSec:rec.usedSec || 0,
@@ -5013,7 +5007,6 @@ newExam("demo", "setup");
   });
   $('lbSubject').addEventListener('change', loadState);
   $('lbMode').addEventListener('change', loadState);
-  $('histUser').addEventListener('change', renderSharedHistory);
   $('histSubject').addEventListener('change', renderSharedHistory);
   $('histMode').addEventListener('change', renderSharedHistory);
   function renderAuth(){
@@ -5035,8 +5028,9 @@ newExam("demo", "setup");
     }
   }
   $('googleLogout').addEventListener('click', function(){
-    googleProfile = null;
+    googleProfile = null; sessionToken = '';
     localStorage.removeItem('googleProfile');
+    localStorage.removeItem('sessionToken');
     if(window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
     renderAuth(); heartbeat(); loadState();
   });
@@ -5048,7 +5042,9 @@ newExam("demo", "setup");
       .then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error(d.error || 'Đăng nhập thất bại'); return d; }); })
       .then(function(d){
         googleProfile = d.profile;
+        sessionToken = d.sessionToken || '';
         localStorage.setItem('googleProfile', JSON.stringify(googleProfile));
+        localStorage.setItem('sessionToken', sessionToken);
         renderAuth(); heartbeat(); loadState();
       })
       .catch(function(e){ $('googleAuthNote').textContent = e.message + '. Cứ dùng tên khách.'; });
