@@ -1879,6 +1879,13 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
 .online-person:first-of-type{border-top:none}
 .online-name{background:none;border:none;padding:2px 2px;font:inherit;font-weight:800;color:var(--teal-dark);cursor:pointer;text-align:left}
 .online-name:hover{text-decoration:underline}
+.auth-badge{display:inline-flex;align-items:center;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--teal-dark);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;vertical-align:middle;margin-left:6px}
+.auth-badge.guest{background:#f1f5f9;border-color:var(--line);color:var(--muted)}
+.google-auth{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.google-profile{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.google-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-line)}
+.google-avatar-sm{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle}
+
 .online-table-wrap{overflow-x:auto}
 .online-table{width:100%;border-collapse:collapse;font-size:15.5px}
 .online-table th,.online-table td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
@@ -1994,11 +2001,20 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
     <div class="online-wrap" id="onlineWrap" aria-label="Đồng bộ online với bạn bè">
       <div class="history-panel">
         <h2><span class="sec-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg></span>Bạn bè cùng ôn online</h2>
-        <p class="panel-note">Nhập tên hiển thị (không cần mật khẩu) để lưu thành tích lên bảng xếp hạng chung và hiện trạng thái online với bạn bè cùng mở địa chỉ web này.</p>
+        <p class="panel-note">Đăng nhập bằng Google hoặc nhập tên hiển thị khách (không cần mật khẩu) để lưu thành tích lên bảng xếp hạng chung và hiện trạng thái online với bạn bè cùng mở địa chỉ web này.</p>
         <div class="online-row">
           <input class="online-input" id="onlineNameInput" placeholder="Tên hiển thị, ví dụ: Huynh" maxlength="40" autocomplete="name">
           <button type="button" class="btn btn-submit" id="onlineSaveName">Lưu tên</button>
           <span class="online-pill" id="onlinePill"><span class="online-dot"></span><span id="onlineCount">0 đang online</span></span>
+        </div>
+        <div class="google-auth" id="googleAuthArea">
+          <div id="googleSignInBtn"></div>
+          <div class="google-profile" id="googleProfile" hidden>
+            <img class="google-avatar" id="googleAvatar" alt="" referrerpolicy="no-referrer">
+            <span><b id="googleName"></b><span class="auth-badge">Google</span></span>
+            <button type="button" class="btn btn-ghost" id="googleLogout">Đăng xuất</button>
+          </div>
+          <p class="panel-note" id="googleAuthNote" style="margin:0">Đang kiểm tra đăng nhập Google… Không đăng nhập vẫn dùng bình thường với tên khách ở trên.</p>
         </div>
         <div id="onlineList" style="margin-top:8px"><p class="panel-note">Đang tải danh sách online…</p></div>
       </div>
@@ -4963,6 +4979,13 @@ newExam("demo");
   var uid = localStorage.getItem('uid') || ('u-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
   localStorage.setItem('uid', uid);
   var myName = localStorage.getItem('displayName') || '';
+  var googleProfile = null;
+  try{ googleProfile = JSON.parse(localStorage.getItem('googleProfile') || 'null'); }catch(e){ googleProfile = null; }
+  if(!googleProfile || !googleProfile.sub) googleProfile = null;
+  function authType(){ return googleProfile ? 'google' : 'guest'; }
+  function effectiveId(){ return googleProfile ? 'google:' + googleProfile.sub : uid; }
+  function displayName(){ return googleProfile ? (googleProfile.name || 'Bạn học') : (myName || 'Bạn học'); }
+  function authBadge(t){ return '<span class="auth-badge' + (t === 'google' ? '' : ' guest') + '">' + (t === 'google' ? 'Google' : 'Khách') + '</span>'; }
   var allAttempts = [];
   var knownIds = {};
   (typeof historyList !== 'undefined' ? historyList : []).forEach(function(h){ knownIds[h.id] = 1; });
@@ -4986,14 +5009,15 @@ newExam("demo");
     $('onlineCount').textContent = list.length + ' đang online';
     $('onlineList').innerHTML = list.length ? list.map(function(u){
       return '<div class="online-person"><span class="online-dot"></span>' +
-        '<button type="button" class="online-name" data-online-user="' + escO(u.id) + '" title="Xem lịch sử của người này">' + escO(u.name) + '</button>' +
-        '<span style="color:var(--muted)">· ' + escO(u.page || '') + (u.id === uid ? ' · bạn' : '') + '</span></div>';
+        (u.picture ? '<img class="google-avatar-sm" src="' + escO(u.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
+        '<button type="button" class="online-name" data-online-user="' + escO(u.id) + '" title="Xem lịch sử của người này">' + escO(u.name) + '</button>' + authBadge(u.authType) +
+        '<span style="color:var(--muted)">· ' + escO(u.page || '') + (u.id === effectiveId() ? ' · bạn' : '') + '</span></div>';
     }).join('') : '<p class="panel-note">Chưa có ai online.</p>';
     bindOnline();
   }
   function heartbeat(){
     fetch('/api/presence', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({id:uid, name:myName || 'Bạn học', page:pageName()})})
+      body: JSON.stringify({id:effectiveId(), name:displayName(), page:pageName(), authType:authType(), googleSub:googleProfile ? googleProfile.sub : '', picture:googleProfile ? (googleProfile.picture || '') : ''})})
       .then(function(r){ return r.json(); }).then(function(d){ renderOnline(d.online); }).catch(function(){});
   }
   function renderLeaderboard(list){
@@ -5010,7 +5034,7 @@ newExam("demo");
         '<span class="top3-medal">' + (i+1) + '</span>' +
         '<span class="top3-rank">Top ' + (i+1) + ' · ' + escO(a.subject) + '</span>' +
         '<span class="top3-score" style="display:block">' + fmtScore(a.score) + '<small>/10 điểm</small></span>' +
-        '<span class="hist-title" style="display:block">' + escO(a.name) + '</span>' +
+        '<span class="hist-title" style="display:block">' + escO(a.name) + authBadge(a.authType) + '</span>' +
         '<span class="top3-meta" style="display:block">' + escO(a.modeLabel) + '<br>Làm trong ' + fmtDur(a.durationSec) + ' · ' +
           a.correct + ' ✓ · ' + a.wrong + ' ✗ · ' + a.blank + ' ○</span>' +
         '<span class="top3-view" style="display:block">Bấm để xem lịch sử ›</span></button>';
@@ -5019,7 +5043,7 @@ newExam("demo");
       '<tr><th>Hạng</th><th>Tên</th><th>Điểm</th><th>Môn / Mục</th><th>Đúng/Sai/Chưa làm</th><th>Thời gian</th><th></th></tr>' +
       list.map(function(a,i){
         return '<tr><td><b>' + (i+1) + '</b></td>' +
-          '<td><button type="button" class="online-name" data-online-user="' + escO(a.userId) + '">' + escO(a.name) + '</button></td>' +
+          '<td><button type="button" class="online-name" data-online-user="' + escO(a.userId) + '">' + escO(a.name) + '</button>' + authBadge(a.authType) + '</td>' +
           '<td><b>' + fmtScore(a.score) + '</b></td><td>' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</td>' +
           '<td>' + a.correct + '/' + a.wrong + '/' + a.blank + '</td><td>' + fmtDur(a.durationSec) + '</td>' +
           '<td><button type="button" class="btn btn-ghost" data-online-attempt="' + escO(a.id) + '">Xem quá trình</button></td></tr>';
@@ -5038,7 +5062,7 @@ newExam("demo");
     $('sharedHistory').innerHTML = list.length ? list.map(function(a){
       return '<button type="button" class="hist-row" data-online-attempt="' + escO(a.id) + '">' +
         '<span><span class="hist-score">' + fmtScore(a.score) + '<small>/10</small></span></span>' +
-        '<span class="hist-main"><span class="hist-title">' + escO(a.name) + ' · ' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</span>' +
+        '<span class="hist-main"><span class="hist-title">' + escO(a.name) + authBadge(a.authType) + ' · ' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</span>' +
         '<span class="hist-meta" style="display:block">Nộp lúc ' + new Date(a.at).toLocaleString('vi-VN') +
           ' · Làm trong ' + fmtDur(a.durationSec) + '</span>' +
         '<span class="hist-counts"><span class="hist-count right">✓ ' + a.correct + ' đúng</span>' +
@@ -5119,6 +5143,7 @@ newExam("demo");
     });
   }
   function ensureName(){
+    if(googleProfile) return displayName();
     if(myName) return myName;
     myName = (window.prompt('Nhập tên hiển thị để lưu thành tích lên bảng xếp hạng chung:', '') || 'Bạn học').trim() || 'Bạn học';
     localStorage.setItem('displayName', myName);
@@ -5131,7 +5156,7 @@ newExam("demo");
     localStorage.setItem('onlinePosted', JSON.stringify(postedIds));
     var c = rec.counts || {};
     fetch('/api/attempts', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
-      userId:uid, name:ensureName(), subject:rec.subject || 'Hóa học', mode:rec.mode || 'demo',
+      userId:effectiveId(), name:ensureName(), authType:authType(), googleSub:googleProfile ? googleProfile.sub : '', picture:googleProfile ? (googleProfile.picture || '') : '', subject:rec.subject || 'Hóa học', mode:rec.mode || 'demo',
       modeLabel:rec.modeLabel || rec.label || 'Luyện tập', score:rec.total,
       correct:c.right || 0, wrong:c.wrong || 0, blank:c.blank || 0, total:c.total || 0,
       durationSec:rec.usedSec || 0,
@@ -5157,6 +5182,63 @@ newExam("demo");
   $('histUser').addEventListener('change', renderSharedHistory);
   $('histSubject').addEventListener('change', renderSharedHistory);
   $('histMode').addEventListener('change', renderSharedHistory);
+  function renderAuth(){
+    var logged = !!googleProfile;
+    $('googleProfile').hidden = !logged;
+    $('googleSignInBtn').style.display = logged ? 'none' : '';
+    if(logged){
+      $('googleAvatar').src = googleProfile.picture || '';
+      $('googleAvatar').style.display = googleProfile.picture ? '' : 'none';
+      $('googleName').textContent = googleProfile.name || 'Bạn học';
+      $('googleAuthNote').textContent = 'Đang dùng tài khoản Google cho online, xếp hạng và lịch sử chung.';
+      $('onlineNameInput').value = googleProfile.name || '';
+      $('onlineNameInput').disabled = true;
+      $('onlineSaveName').disabled = true;
+    } else {
+      $('onlineNameInput').value = myName;
+      $('onlineNameInput').disabled = false;
+      $('onlineSaveName').disabled = false;
+    }
+  }
+  $('googleLogout').addEventListener('click', function(){
+    googleProfile = null;
+    localStorage.removeItem('googleProfile');
+    if(window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
+    renderAuth(); heartbeat(); loadState();
+  });
+  function onGoogleCredential(resp){
+    if(!resp || !resp.credential) return;
+    $('googleAuthNote').textContent = 'Đang xác minh đăng nhập Google…';
+    fetch('/api/auth/google', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({credential: resp.credential})})
+      .then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error(d.error || 'Đăng nhập thất bại'); return d; }); })
+      .then(function(d){
+        googleProfile = d.profile;
+        localStorage.setItem('googleProfile', JSON.stringify(googleProfile));
+        renderAuth(); heartbeat(); loadState();
+      })
+      .catch(function(e){ $('googleAuthNote').textContent = e.message + '. Huynh vẫn dùng được với tên khách.'; });
+  }
+  renderAuth();
+  fetch('/api/config').then(function(r){ return r.json(); }).then(function(cfg){
+    if(!cfg.googleClientId){
+      $('googleAuthNote').textContent = 'Đăng nhập Google chưa được cấu hình trên máy chủ. Không sao, cứ nhập tên khách ở trên là dùng bình thường.';
+      return;
+    }
+    var sc = document.createElement('script');
+    sc.src = 'https://accounts.google.com/gsi/client';
+    sc.async = true; sc.defer = true;
+    sc.onload = function(){
+      google.accounts.id.initialize({client_id: cfg.googleClientId, callback: onGoogleCredential});
+      google.accounts.id.renderButton($('googleSignInBtn'),
+        {type:'standard', theme:'outline', size:'large', text:'signin_with', shape:'pill', logo_alignment:'left', locale:'vi'});
+      if(!googleProfile) $('googleAuthNote').textContent = 'Đăng nhập Google để giữ thành tích theo tài khoản, hoặc cứ dùng tên khách ở trên.';
+    };
+    sc.onerror = function(){ $('googleAuthNote').textContent = 'Không tải được nút đăng nhập Google, cứ dùng tên khách ở trên.'; };
+    document.head.appendChild(sc);
+  }).catch(function(){
+    $('googleAuthNote').textContent = 'Không kiểm tra được đăng nhập Google, cứ dùng tên khách ở trên.';
+  });
   heartbeat(); loadState();
   setInterval(heartbeat, 10000);
   setInterval(loadState, 10000);
