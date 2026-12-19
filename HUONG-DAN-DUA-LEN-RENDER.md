@@ -1,0 +1,31 @@
+# Đưa web Ôn tập các môn lên Render miễn phí
+
+Kết quả: có link dạng https://on-tap-cac-mon.onrender.com để gửi bạn bè.
+Lưu ý gói free: web ngủ sau khoảng 15 phút không ai vào, người vào đầu tiên chờ khoảng 1 phút để web thức dậy. Dữ liệu lịch sử/xếp hạng lưu trong file trên host free có thể mất khi host khởi động lại hoặc triển khai lại.
+
+## Bước 1: Tạo kho chứa code trên GitHub
+1. Vào github.com, đăng nhập hoặc tạo tài khoản.
+2. Bấm dấu + ở góc phải, chọn New repository.
+3. Repository name nhập: on-tap-cac-mon
+4. Chọn Public, bấm Create repository.
+5. Bấm uploading an existing file.
+6. Giải nén file on-tap-cac-mon-online.zip, kéo thả toàn bộ file và thư mục bên trong vào trang upload: server.js, package.json, render.yaml, public, data, README.md, CHAY-TAT-CA.bat, HUONG-DAN-DUA-LEN-RENDER.md.
+7. Bấm Commit changes.
+
+## Bước 2: Tạo web trên Render
+1. Vào render.com, bấm Get Started, chọn đăng nhập bằng GitHub.
+2. Cho phép Render truy cập GitHub khi được hỏi.
+3. Trong Dashboard bấm New +, chọn Web Service.
+4. Chọn kho on-tap-cac-mon, bấm Connect.
+5. Điền:
+   - Name: on-tap-cac-mon
+   - Runtime: Node
+   - Build Command: npm install
+   - Start Command: npm start
+   - Instance Type: Free
+6. Bấm Create Web Service và chờ trạng thái Live.
+7. Link web nằm ở trên cùng trang dịch vụ, dạng https://on-tap-cac-mon.onrender.com. Gửi link này cho bạn bè.
+
+## Nếu lỗi
+- Chụp màn hình lỗi hoặc dòng log đỏ gửi lại để được chỉ đúng chỗ sửa.
+- Không gửi mật khẩu GitHub/Render vào chat.

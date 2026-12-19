@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: on-tap-cac-mon
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
