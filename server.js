@@ -34,8 +34,9 @@ function ownsAttempt(a,session,deviceId){
   if(session)return a.authType==='google'&&!!a.googleSub&&a.googleSub===session.sub;
   return a.authType!=='google'&&!!deviceId&&!!a.deviceId&&a.deviceId===deviceId;
 }
-let overrides={version:1,overrides:{}};
-try{const o=JSON.parse(fs.readFileSync(OVF,'utf8'));if(o&&o.overrides&&typeof o.overrides==='object')overrides={version:1,overrides:o.overrides}}catch(e){}
+let overrides={version:1,overrides:{},checked:{}};
+function normOverrides(o){return{version:1,overrides:(o&&o.overrides&&typeof o.overrides==='object')?o.overrides:{},checked:(o&&o.checked&&typeof o.checked==='object')?o.checked:{}}}
+try{overrides=normOverrides(JSON.parse(fs.readFileSync(OVF,'utf8')))}catch(e){}
 function adminConfigured(){return !!(GOOGLE_CLIENT_ID&&ADMIN_EMAILS.length&&GITHUB_TOKEN)}
 async function githubOverrides(method,bodyObj){
   const r=await fetch(GITHUB_API+'/repos/'+GITHUB_REPO+'/contents/data/overrides.json',{
@@ -49,7 +50,7 @@ async function loadOverridesFromGitHub(){
   try{const r=await githubOverrides('GET');
     if(r.ok&&r.data&&r.data.content){
       const o=JSON.parse(Buffer.from(String(r.data.content).replace(/\n/g,''),'base64').toString('utf8'));
-      if(o&&o.overrides&&typeof o.overrides==='object')overrides={version:1,overrides:o.overrides};
+      overrides=normOverrides(o);
     }else if(r.status!==404)console.log('Không tải được overrides từ GitHub (mã '+r.status+'), dùng bản trong gói.');
   }catch(e){console.log('Không tải được overrides từ GitHub, dùng bản trong gói.')}
 }
@@ -129,18 +130,22 @@ const server=http.createServer(async(req,res)=>{
         const profile={sub:String(info.sub),name:String(info.name||'Bạn học').slice(0,60),picture:String(info.picture||'')};
         return json(res,200,{profile,sessionToken:signSession(profile)});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
-    if(p==='/api/overrides'&&req.method==='GET')return json(res,200,overrides);
+    if(p==='/api/overrides'&&req.method==='GET')return json(res,200,{version:1,overrides:overrides.overrides});
+    if(p==='/api/admin/state'&&req.method==='POST'){const b=await body(req);
+      try{await requireAdmin(String(b.credential||''));return json(res,200,{ok:true,overrides});}
+      catch(e){return json(res,e.code||401,{error:e.message});}}
     if(p==='/api/admin/login'&&req.method==='POST'){const b=await body(req);
       try{const info=await requireAdmin(String(b.credential||''));
         return json(res,200,{ok:true,name:String(info.name||'Admin').slice(0,60),picture:String(info.picture||'')});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
-    if((p==='/api/admin/save'||p==='/api/admin/delete')&&req.method==='POST'){const b=await body(req);
+    if((p==='/api/admin/save'||p==='/api/admin/delete'||p==='/api/admin/check')&&req.method==='POST'){const b=await body(req);
       try{await requireAdmin(String(b.credential||''));
         const key=String(b.key||'');
         if(!key||key.length>3000)return json(res,400,{error:'Thiếu khóa câu hỏi'});
         const prev=JSON.stringify(overrides);
-        if(p.endsWith('/delete'))delete overrides.overrides[key];
-        else{const o=cleanOverride(b.override);if(!o)return json(res,400,{error:'Dữ liệu sửa chưa hợp lệ'});overrides.overrides[key]=o;}
+        if(p.endsWith('/check')){if(b.checked)overrides.checked[key]={at:new Date().toISOString()};else delete overrides.checked[key];}
+        else if(p.endsWith('/delete')){delete overrides.overrides[key];delete overrides.checked[key];}
+        else{const o=cleanOverride(b.override);if(!o)return json(res,400,{error:'Dữ liệu sửa chưa hợp lệ'});overrides.overrides[key]=o;delete overrides.checked[key];}
         try{await commitOverrides();}
         catch(e){overrides=JSON.parse(prev);return json(res,502,{error:'Chưa lưu bền được lên GitHub: '+e.message});}
         return json(res,200,{ok:true,overrides});
