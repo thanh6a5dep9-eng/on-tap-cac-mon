@@ -1930,11 +1930,6 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
 .online-table th{color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .online-empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-weight:700}
 @media(max-width:640px){.online-select{flex:1 1 140px;min-width:0}.online-table{font-size:14.5px}}
-/* Giải thích nhỏ cho câu trả lời ngắn Phần III: chỉ hiện sau khi nộp
-   (màn Xem đáp án) và trong chi tiết lịch sử/quá trình. */
-.answer-explain,.hist-explain{display:block;margin-top:7px;font-size:15px;
-  line-height:1.6;color:#33475c;overflow-wrap:break-word}
-.hist-explain{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2093,7 +2088,6 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
         <div id="sharedHistory"><p class="panel-note">Đang tải lịch sử của bạn…</p></div>
       </div>
     </div>
-    
     <div class="subject-notice" id="subjectNotice" role="status" aria-live="polite"></div>
   </section>
 
@@ -2127,39 +2121,14 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
       <article class="mode-card mode-panel active" id="demoCard" role="tabpanel">
         <span class="mode-tag" id="demoTag">MỤC 1 · ĐANG CHẠY</span>
         <h3><svg class="ic h-ic" aria-hidden="true"><use href="#i-file"></use></svg>Đề thi demo trộn</h3>
-        <p>Trộn 6 bài theo ma trận, như đề thật.</p>
+        <p>Bốc ngẫu nhiên toàn bộ ngân hàng Hóa, xáo mạnh mỗi lượt.</p>
     <div class="struct">
-      <div><div class="t">Phần I · Trắc nghiệm</div><div class="pts">4,5 điểm</div><div class="d">18 câu · Amino 2 · Peptide 2 · Protein 2 · Polymer 4 · Vật liệu 3 · Thế điện cực 5</div></div>
-      <div><div class="t">Phần II · Đúng / Sai</div><div class="pts">4,0 điểm</div><div class="d">4 câu × 4 ý · Polymer, Vật liệu + 2 luân phiên</div></div>
+      <div><div class="t">Phần I · Trắc nghiệm</div><div class="pts">4,5 điểm</div><div class="d">18 câu · bốc ngẫu nhiên toàn ngân hàng</div></div>
+      <div><div class="t">Phần II · Đúng / Sai</div><div class="pts">4,0 điểm</div><div class="d">4 câu × 4 ý · bốc ngẫu nhiên toàn ngân hàng</div></div>
       <div><div class="t">Phần III · Trả lời ngắn</div><div class="pts">1,5 điểm</div><div class="d">6 câu · chỉ ghi số</div></div>
     </div>
-        <div class="demo-facts"><span class="chip">Tổng <b>28 câu</b></span><span class="chip"><b>45 phút</b></span><span class="chip">Thang <b>10 điểm</b></span><span class="chip"><b>Mã đề mới</b> mỗi lượt</span></div>
+        <div class="demo-facts"><span class="chip">Tổng <b>28 câu</b></span><span class="chip"><b>45 phút</b></span><span class="chip">Thang <b>10 điểm</b></span><span class="chip"><b>Ưu tiên câu chưa gặp</b> mỗi lượt xáo</span></div>
         <button class="btn btn-shuffle" id="runDemoBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"></use></svg>Xáo đề demo mới</button>
-        <details class="matrix-details"><summary><svg class="ic" aria-hidden="true"><use href="#i-grid"></use></svg>Xem ma trận</summary>
-      <div class="matrix" id="matrixBox">
-        <h3><svg class="ic h-ic" aria-hidden="true"><use href="#i-grid"></use></svg>Ma trận · 45 phút · thang 10</h3>
-        <p class="mnote">Số <span class="actual">xanh</span> = phân bổ thật của mã đề này.</p>
-        <div class="matrix-grid">
-          <div>
-            <h4>THEO CHUYÊN ĐỀ</h4>
-            <div class="mrow"><span class="who">Amino acid</span><span class="dist">I <b>2</b> · II luân phiên · III <b>1</b> (+1)</span></div>
-            <div class="mrow"><span class="who">Peptide</span><span class="dist">I <b>2</b> · II luân phiên · III <b>1</b></span></div>
-            <div class="mrow"><span class="who">Protein – enzyme</span><span class="dist">I <b>2</b> · II luân phiên · III <b>1</b></span></div>
-            <div class="mrow"><span class="who">Polymer</span><span class="dist">I <b>4</b> · II <b>1</b> · III <b>1</b> (+1)</span></div>
-            <div class="mrow"><span class="who">Vật liệu polymer</span><span class="dist">I <b>3</b> · II <b>1</b> · III <b>1</b></span></div>
-            <div class="mrow"><span class="who">Thế điện cực</span><span class="dist">I <b>5</b> · II <b>0</b> · III <b>0</b></span></div>
-          </div>
-          <div>
-            <h4>THEO MỨC ĐỘ · NB – TH – VD</h4>
-            <div class="mrow"><span class="who">Phần I · 18 câu</span><span class="dist"><b>11–5–2</b> · đề này <span class="actual" id="matrixI">—</span></span></div>
-            <div class="mrow"><span class="who">Phần II · 16 ý</span><span class="dist"><b>4–6–6</b> · đề này <span class="actual" id="matrixII">—</span></span></div>
-            <div class="mrow"><span class="who">Phần III · 6 câu</span><span class="dist"><b>1–1–4</b> · đề này <span class="actual" id="matrixIII">—</span></span></div>
-            <div class="mrow total"><span class="who">Toàn đề · 40 câu/ý</span><span class="dist">16–12–12 (40%–30%–30%) · <span class="actual" id="matrixAll">—</span></span></div>
-            <p class="mnote" id="matrixRotate" style="margin-top:9px"></p>
-          </div>
-        </div>
-      </div>
-        </details>
       </article>
 
       <article class="mode-card mode-panel" id="practiceCard" role="tabpanel" hidden>
@@ -2333,15 +2302,10 @@ var BIO_MINUTES = {10:15, 20:30, 40:45};
 var TOPICS = ["Amino acid","Peptide","Protein – enzyme","Polymer","Thế điện cực","Vật liệu polymer"];
 var TF_POINTS = [0, 0.1, 0.25, 0.5, 1.0];
 var EXAM_SECONDS = 45 * 60;
-/* Ma trận cuối kì 1 đã dồn vào 6 chuyên đề của Huynh (loại ester/lipid/carbohydrate/amine). */
+/* Mục 1 không theo ma trận/quota bài: bốc ngẫu nhiên toàn ngân hàng Hóa,
+   chỉ giữ khuôn 18 TN + 4 ĐS + 6 ngắn, 45 phút, thang 10. */
 var LEVELS = ["NB","TH","VD"];
 var LEVEL_NAMES = {NB:"Nhận biết", TH:"Thông hiểu", VD:"Vận dụng"};
-var MCQ_QUOTAS = {"Amino acid":2,"Peptide":2,"Protein – enzyme":2,"Polymer":4,"Thế điện cực":5,"Vật liệu polymer":3};
-var TF_FIXED_TOPICS = ["Polymer","Vật liệu polymer"];
-var TF_ROTATION_TOPICS = ["Amino acid","Peptide","Protein – enzyme"];
-var SHORT_BASE_TOPICS = ["Amino acid","Peptide","Protein – enzyme","Polymer","Vật liệu polymer"];
-var LEVEL_TARGETS = {mcq:[11,5,2], tf:[4,6,6], short:[1,1,4]};
-var tfRotation = 0;
 
 function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function pick(a,n){ return shuffle(a).slice(0,n); }
@@ -2638,187 +2602,125 @@ function totalQuestions(ex){ return ex.mcq.length + ex.tf.length + ex.short.leng
 function stemKey(q){
   return q.stem.toLowerCase().replace(/[^a-z0-9à-ỹ]/g,"").replace(/baonhieu$/,"");
 }
-function pickFresh(list,n,used){
-  var out=[];
-  shuffle(list).forEach(function(q){
-    var k=stemKey(q);
-    if(out.length<n && k && !used[k]){ used[k]=1; out.push(q); }
-  });
-  return out;
+/* Bộ câu của lượt demo ngay trước (lưu trên trình duyệt) để lượt xáo mới
+   ưu tiên câu chưa gặp, tránh cảm giác "xáo mà vẫn đề cũ". */
+var DEMO_PREV_KEY = "on-tap-cac-mon:last-demo:v1";
+var lastDemoPrev = null;   /* bản trong bộ nhớ, phòng khi localStorage bị chặn */
+function loadPrevDemo(){
+  if(lastDemoPrev) return lastDemoPrev;
+  var empty = {mcq:{}, tf:{}, short:{}};
+  try{
+    var raw = window.localStorage.getItem(DEMO_PREV_KEY);
+    if(!raw) return empty;
+    var data = JSON.parse(raw), out = {mcq:{}, tf:{}, short:{}};
+    ["mcq","tf","short"].forEach(function(part){
+      (Array.isArray(data[part]) ? data[part] : []).forEach(function(k){
+        if(k) out[part][k] = 1;
+      });
+    });
+    return out;
+  }catch(e){ return empty; }
 }
-
-/* Chọn câu theo quota chuyên đề, đồng thời bám mục tiêu NB–TH–VD của ma trận.
-   Nếu ngân hàng không đủ câu đúng mức, lấy phân bổ gần nhất, không để trống câu. */
-function planTopicLevels(topics, quotas, pool, part, target, used, opts){
-  opts = opts || {};
-  var pools = {};   /* topic -> [câu NB, câu TH, câu VD] */
-  topics.forEach(function(t){
-    pools[t] = [[],[],[]];
-    var seen = {};
-    pool.forEach(function(q){
-      if(q.topic !== t) return;
+function savePrevDemo(keys){
+  var sets = {mcq:{}, tf:{}, short:{}};
+  ["mcq","tf","short"].forEach(function(part){
+    keys[part].forEach(function(k){ if(k) sets[part][k] = 1; });
+  });
+  lastDemoPrev = sets;
+  try{
+    window.localStorage.setItem(DEMO_PREV_KEY, JSON.stringify({
+      mcq:keys.mcq, tf:keys.tf, short:keys.short}));
+  }catch(e){}
+}
+/* Lấy n câu ngẫu nhiên không trùng trong đề; câu của lượt demo trước
+   chỉ được lấy khi ngân hàng không còn câu chưa gặp để đủ số câu. */
+function pickFresh(list,n,used,avoid){
+  avoid = avoid || {};
+  var shuffled = shuffle(list), out = [];
+  [false,true].forEach(function(allowSeen){
+    shuffled.forEach(function(q){
       var k = stemKey(q);
-      if(!k || used[k] || seen[k]) return;
-      seen[k] = 1;
-      pools[t][LEVELS.indexOf(classifyLevel(q.stem, part))].push(q);
-    });
-  });
-  function distributions(quota, avail){
-    var out = [];
-    for(var nb=0; nb<=Math.min(quota,avail[0]); nb++){
-      for(var th=0; th<=Math.min(quota-nb,avail[1]); th++){
-        var vd = quota - nb - th;
-        if(vd >= 0 && vd <= avail[2]) out.push([nb,th,vd]);
+      if(out.length < n && k && !used[k] && (allowSeen || !avoid[k])){
+        used[k] = 1; out.push(q);
       }
-    }
-    if(!out.length) out.push([0,0,0]);
-    return shuffle(out);
-  }
-  var dists = topics.map(function(t){
-    return distributions(quotas[t], pools[t].map(function(a){ return a.length; }));
-  });
-  var bestScore = Infinity, candidates = [], foundExact = null;
-  function scoreOf(cols){
-    var s = Math.abs(cols[0]-target[0]) + Math.abs(cols[1]-target[1]) + Math.abs(cols[2]-target[2]);
-    if(opts.vdExcessPenalty) s += opts.vdExcessPenalty * Math.max(0, cols[2]-target[2]);
-    return s;
-  }
-  function recurse(i, cols, chosen){
-    if(foundExact) return;
-    if(i === topics.length){
-      var s = scoreOf(cols);
-      if(s === 0 && opts.exactFirst){ foundExact = chosen.slice(); return; }
-      if(s < bestScore){ bestScore = s; candidates = [chosen.slice()]; }
-      else if(s === bestScore && candidates.length < 240){ candidates.push(chosen.slice()); }
-      return;
-    }
-    for(var d=0; d<dists[i].length; d++){
-      var dist = dists[i][d];
-      var next = [cols[0]+dist[0], cols[1]+dist[1], cols[2]+dist[2]];
-      if(opts.exactFirst && (next[0]>target[0] || next[1]>target[1] || next[2]>target[2])) continue;
-      chosen.push(dist);
-      recurse(i+1, next, chosen);
-      chosen.pop();
-      if(foundExact) return;
-    }
-  }
-  recurse(0, [0,0,0], []);
-  var counts = foundExact || candidates[Math.floor(Math.random()*candidates.length)];
-  return {score: foundExact ? 0 : bestScore, counts:counts, pools:pools};
-}
-function pickPlanned(topics, quotas, plan, part, pool, used){
-  var out = [];
-  topics.forEach(function(t, ti){
-    var pickedForTopic = 0;
-    LEVELS.forEach(function(level, li){
-      pickFresh(plan.pools[t][li], plan.counts[ti][li], used).forEach(function(q){
-        out.push({q:q, level:level}); pickedForTopic++;
-      });
     });
-    if(pickedForTopic < quotas[t]){
-      pickFresh(byTopic(pool,t), quotas[t]-pickedForTopic, used).forEach(function(q){
-        out.push({q:q, level:classifyLevel(q.stem, part)});
-      });
-    }
   });
   return out;
 }
-function tfLevelCounts(q){
-  var cols = [0,0,0];
-  q.items.forEach(function(it,j){
-    cols[LEVELS.indexOf(classifyLevel(it.text, "tf", q.stem, j))]++;
-  });
-  return cols;
+/* Hoán vị ngẫu nhiên nhưng không bao giờ giữ nguyên thứ tự gốc,
+   để phương án TN / ý a–d Phần II luôn thấy đã xáo thật. */
+function shuffledPermutation(n){
+  var base = [], idx, identity, guard = 0;
+  for(var i=0;i<n;i++) base.push(i);
+  do{
+    idx = shuffle(base);
+    identity = idx.every(function(v,j){ return v === j; });
+  }while(identity && ++guard < 20);
+  return idx;
 }
-function selectTf(topics, pool, used){
-  var pools = topics.map(function(t){
-    return pool.filter(function(q){ return q.topic===t && !used[stemKey(q)]; });
-  });
-  var combos = [];
-  function recurse(i, chosen, cols){
-    if(i === topics.length){
-      var dev = Math.abs(cols[0]-LEVEL_TARGETS.tf[0]) +
-                Math.abs(cols[1]-LEVEL_TARGETS.tf[1]) +
-                Math.abs(cols[2]-LEVEL_TARGETS.tf[2]);
-      combos.push({qs:chosen.slice(), dev:dev});
-      return;
-    }
-    pools[i].forEach(function(q){
-      var c = tfLevelCounts(q);
-      chosen.push(q);
-      recurse(i+1, chosen, [cols[0]+c[0], cols[1]+c[1], cols[2]+c[2]]);
-      chosen.pop();
-    });
+/* Xáo thứ tự câu trong phần, đồng thời tránh dồn câu cùng bài cạnh nhau. */
+function shuffleSpread(list){
+  var best = shuffle(list), bestAdj = Infinity;
+  for(var t=0;t<40;t++){
+    var cand = t === 0 ? best : shuffle(list), adj = 0;
+    for(var i=1;i<cand.length;i++)
+      if(cand[i].topic === cand[i-1].topic) adj++;
+    if(adj < bestAdj){ best = cand; bestAdj = adj; }
+    if(bestAdj <= 1) break;
   }
-  recurse(0, [], [0,0,0]);
-  if(!combos.length) return [];
-  var best = Math.min.apply(null, combos.map(function(c){ return c.dev; }));
-  /* Ưu tiên gần ma trận nhưng vẫn giữ đa dạng giữa các lần xáo. */
-  var near = combos.filter(function(c){ return c.dev <= best + 2; });
-  var totalWeight = 0;
-  near.forEach(function(c){ c.weight = Math.pow(0.55, c.dev-best); totalWeight += c.weight; });
-  var r = Math.random() * totalWeight, chosenCombo = near[near.length-1];
-  for(var i=0;i<near.length;i++){ r -= near[i].weight; if(r <= 0){ chosenCombo = near[i]; break; } }
-  chosenCombo.qs.forEach(function(q){ used[stemKey(q)] = 1; });
-  return chosenCombo.qs;
+  return best;
 }
 
 function buildExam(){
   var used = {};
+  var prev = loadPrevDemo();   /* bộ câu lượt demo ngay trước để tránh lặp */
 
-  var mcqPlan = planTopicLevels(TOPICS, MCQ_QUOTAS, BANK.mcq.filter(mcqUsable),
-    "mcq", LEVEL_TARGETS.mcq, used, {exactFirst:true});
-  var mcq = pickPlanned(TOPICS, MCQ_QUOTAS, mcqPlan, "mcq",
-    BANK.mcq.filter(mcqUsable), used).map(function(sel){
-      var q = sel.q;
-      var idx = shuffle([0,1,2,3]);
+  /* Bốc ngẫu nhiên từ toàn bộ ngân hàng Hóa, không quota theo bài;
+     ưu tiên câu chưa gặp ở lượt ngay trước. */
+  var mcqPicked = pickFresh(BANK.mcq.filter(mcqUsable), 18, used, prev.mcq);
+  var mcq = mcqPicked.map(function(q){
+      var idx = shuffledPermutation(4);
       var correctOrig = "ABCD".indexOf(q.answer);
-      return {topic:q.topic, stem:q.stem, level:sel.level, img:q.img, imgAlt:q.imgAlt,
+      return {topic:q.topic, stem:q.stem, level:classifyLevel(q.stem, "mcq"),
+        img:q.img, imgAlt:q.imgAlt,
         options: idx.map(function(i){ return q.options[i]; }),
         optImgs: q.optImgs ? idx.map(function(i){ return q.optImgs[i]; }) : null,
         correct: idx.indexOf(correctOrig), chosen:-1};
     });
-  mcq = shuffle(mcq);
+  mcq = shuffleSpread(mcq);
 
-  var rotatingTopic = TF_ROTATION_TOPICS[tfRotation % TF_ROTATION_TOPICS.length];
-  /* Ngân hàng PDF không có ĐS Thế điện cực: lấy thêm một bài luân phiên khác
-     để Phần II vẫn đủ 4 câu theo ma trận. */
-  var replacementTopic = TF_ROTATION_TOPICS[(tfRotation + 1) % TF_ROTATION_TOPICS.length];
-  tfRotation++;
-  var tfTopics = TF_FIXED_TOPICS.concat([rotatingTopic, replacementTopic]);
-  var tf = selectTf(tfTopics, BANK.tf.filter(tfUsable), used).map(function(q){
+  var tfPicked = pickFresh(BANK.tf.filter(tfUsable), 4, used, prev.tf);
+  var tf = tfPicked.map(function(q){
+    /* Xáo thứ tự ý a–d, đánh lại chữ theo vị trí mới; đáp án Đ/S, hình
+       và mức độ đi theo từng ý. */
+    var order = shuffledPermutation(q.items.length);
     return {topic:q.topic, stem:cleanTfStem(q.stem), img:q.img, imgAlt:q.imgAlt,
-      items:q.items.map(function(it,j){
-        return {letter:it.letter, text:it.text, mark:it.mark, img:it.img, imgAlt:it.imgAlt,
-          level:classifyLevel(it.text, "tf", q.stem, j)};
+      items:order.map(function(origIdx, j){
+        var it = q.items[origIdx];
+        return {letter:"abcd"[j], text:it.text, mark:it.mark, img:it.img, imgAlt:it.imgAlt,
+          level:classifyLevel(it.text, "tf", q.stem, origIdx)};
       }),
       chosen:[null,null,null,null]};
   });
-  tf = shuffle(tf);
+  tf = shuffleSpread(tf);
 
-  var shortPlans = ["Polymer","Amino acid"].map(function(extraTopic){
-    var quotas = {};
-    SHORT_BASE_TOPICS.forEach(function(t){ quotas[t] = 1; });
-    quotas[extraTopic] = 2;
-    return {extraTopic:extraTopic, quotas:quotas,
-      plan:planTopicLevels(SHORT_BASE_TOPICS, quotas, BANK.short,
-        "short", LEVEL_TARGETS.short, used, {vdExcessPenalty:0.6})};
-  });
-  shortPlans.sort(function(a,b){ return a.plan.score - b.plan.score; });
-  var bestShort = shortPlans[0];
-  if(shortPlans.length > 1 && shortPlans[1].plan.score === bestShort.plan.score &&
-     Math.random() < 0.5) bestShort = shortPlans[1];
-  var short = pickPlanned(SHORT_BASE_TOPICS, bestShort.quotas, bestShort.plan,
-    "short", BANK.short, used).map(function(sel){
-      return {topic:sel.q.topic, stem:sel.q.stem, answer:sel.q.answer,
-        level:sel.level, value:""};
+  var shortPicked = pickFresh(BANK.short, 6, used, prev.short);
+  var short = shortPicked.map(function(q){
+      return {topic:q.topic, stem:q.stem, answer:q.answer,
+        level:classifyLevel(q.stem, "short"), value:""};
     });
-  short = shuffle(short);
+  short = shuffleSpread(short);
+
+  /* Ghi lại bộ câu lượt này để lượt xáo sau tránh lặp. */
+  savePrevDemo({
+    mcq: mcqPicked.map(function(q){ return stemKey(q); }),
+    tf: tfPicked.map(function(q){ return stemKey(q); }),
+    short: shortPicked.map(function(q){ return stemKey(q); })
+  });
 
   var code = String(100+Math.floor(Math.random()*900));
-  return {mcq:mcq, tf:tf, short:short, rotatingTopic:rotatingTopic,
-    rotatingTopics:[rotatingTopic, replacementTopic],
-    extraShortTopic:bestShort.extraTopic, code:code, codeLabel:"Mã đề " + code,
+  return {mcq:mcq, tf:tf, short:short,
+    code:code, codeLabel:"Mã đề " + code,
     mode:"demo", subjectId:"hoa", subjectName:"Hóa học",
     topics:TOPICS.slice(), parts:["i","ii","iii"],
     label:"Đề demo trộn", shortLabel:"Demo trộn",
@@ -2903,26 +2805,11 @@ function buildBioExam(count){
     missing:[]};
 }
 
-function examLevelCounts(ex){
-  function count(list){
-    var cols = [0,0,0];
-    list.forEach(function(level){ cols[LEVELS.indexOf(level)]++; });
-    return cols;
-  }
-  var tfLevels = [];
-  ex.tf.forEach(function(q){ q.items.forEach(function(it){ tfLevels.push(it.level); }); });
-  var i = count(ex.mcq.map(function(q){ return q.level; }));
-  var ii = count(tfLevels);
-  var iii = count(ex.short.map(function(q){ return q.level; }));
-  return {i:i, ii:ii, iii:iii,
-    all:[i[0]+ii[0]+iii[0], i[1]+ii[1]+iii[1], i[2]+ii[2]+iii[2]]};
-}
 function updateExamInfo(){
   var ex = state.exam;
-  var matrix = document.getElementById("matrixBox");
   var info = document.getElementById("practiceInfo");
   if(isBioExam(ex)){
-    matrix.style.display = "none"; info.className = "practice-info show";
+    info.className = "practice-info show";
     info.innerHTML = "<h3>" + IC(ex.mode==="retry" ? "redo" : "leaf", "ic h-ic") +
       esc(ex.label) + "</h3>" +
       "<p>" + totalQuestions(ex) + " câu · thang 10 · " +
@@ -2932,17 +2819,10 @@ function updateExamInfo(){
         : "") +
       "</p>";
   } else if(ex.mode === "demo"){
-    matrix.style.display = ""; info.className = "practice-info";
-    var c = examLevelCounts(ex);
-    document.getElementById("matrixI").textContent = c.i.join("–");
-    document.getElementById("matrixII").textContent = c.ii.join("–");
-    document.getElementById("matrixIII").textContent = c.iii.join("–");
-    document.getElementById("matrixAll").textContent = c.all.join("–");
-    document.getElementById("matrixRotate").textContent =
-      "Phần II luân phiên: " + (ex.rotatingTopics || [ex.rotatingTopic]).join(" + ") +
-      " · Ngắn bổ sung: " + ex.extraShortTopic + ".";
+    info.className = "practice-info";
+    info.innerHTML = "";
   } else {
-    matrix.style.display = "none"; info.className = "practice-info show";
+    info.className = "practice-info show";
     info.innerHTML = "<h3>" + IC(ex.mode==="retry" ? "redo" : "target", "ic h-ic") +
       (ex.mode==="retry" ? "" : "Lượt luyện: ") + esc(ex.label) + "</h3>" +
       "<p>" + totalQuestions(ex) + " câu (TN " + ex.mcq.length + " · ĐS " + ex.tf.length +
