@@ -2164,22 +2164,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .part-picks .pick-react{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:11px}
 .part-picks .pick-react .pick-sub{margin-top:2px}
 .preset-row .preset-react{background:var(--blue-soft);border-color:var(--teal);color:var(--teal-dark);font-weight:800}
-/* ===== Mục 3: đề cố định Ôn tập cuối học kì 1 (3) =====
-   Ba tab mục luyện trên máy tính; màn hẹp đề cố định trải hết hàng dưới
-   cho dễ thấy và bấm, không chen chữ. */
-.mode-tabs{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){
-  .mode-tabs{grid-template-columns:1fr 1fr}
-  .mode-tabs #tabFixed{grid-column:1/-1}
-}
-.leak-badge{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
-  background:#c2410c;color:#fff;border:1.5px solid #9a3412;border-radius:999px;
-  padding:2px 10px 3px;font-size:13px;font-weight:800;letter-spacing:.01em;
-  line-height:1.35;white-space:nowrap;box-shadow:0 2px 8px rgba(194,65,12,.35)}
-.leak-badge .ic{width:15px;height:15px;flex:0 0 auto}
-.mode-tab .leak-badge{margin-top:4px;font-size:12.5px}
-#fixedCard h3 .leak-badge{margin-left:8px}
-.hist-title .leak-badge,.top3-meta .leak-badge{font-size:11.5px;padding:0 8px 1px}
 /* ===== Lớp đồng bộ online: cùng phong cách thẻ trắng/nút xanh của không gian ===== */
 .online-wrap{margin-top:16px;display:grid;gap:16px}
 .online-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -2401,7 +2385,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <option value="">Tất cả các môn</option><option value="Hóa học">Hóa học</option><option value="Sinh học">Sinh học</option>
           </select>
           <select class="online-select" id="lbMode" aria-label="Lọc xếp hạng theo mục">
-            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="fixed3">Đề cố định · Ôn tập cuối học kì 1 (3)</option><option value="retry">Làm lại câu sai</option>
+            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="retry">Làm lại câu sai</option>
           </select>
         </div>
         <p class="panel-note">Điểm tốt nhất mỗi người.</p>
@@ -2416,7 +2400,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <option value="">Tất cả các môn</option><option value="Hóa học">Hóa học</option><option value="Sinh học">Sinh học</option>
           </select>
           <select class="online-select" id="histMode" aria-label="Lọc lịch sử theo mục">
-            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="fixed3">Đề cố định · Ôn tập cuối học kì 1 (3)</option><option value="retry">Làm lại câu sai</option>
+            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="retry">Làm lại câu sai</option>
           </select>
         </div>
         <p class="panel-note">Chỉ bạn xem được lịch sử của mình.</p>
@@ -2446,10 +2430,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <button type="button" class="mode-tab" id="tabPractice" role="tab" aria-selected="false" aria-controls="practiceCard">
       <span class="tab-ic"><svg class="ic" aria-hidden="true"><use href="#i-checksq"></use></svg></span>
       <span><span class="tab-k">MỤC 2</span><span class="tab-t">Ôn theo bài</span></span>
-    </button>
-    <button type="button" class="mode-tab" id="tabFixed" role="tab" aria-selected="false" aria-controls="fixedCard">
-      <span class="tab-ic"><svg class="ic" aria-hidden="true"><use href="#i-pen"></use></svg></span>
-      <span><span class="tab-k">MỤC 3 · ĐỀ CỐ ĐỊNH</span><span class="tab-t">Ôn tập cuối học kì 1 (3)</span><span class="leak-badge"><svg class="ic" aria-hidden="true"><use href="#i-flame"></use></svg>Đề leak chữa cháy</span></span>
     </button>
   </nav>
 
@@ -2529,22 +2509,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         </div></div>
       </article>
 
-      <article class="mode-card mode-panel" id="fixedCard" role="tabpanel" hidden>
-        <span class="mode-tag" id="fixedTag">MỤC 3 · ĐỀ CỐ ĐỊNH</span>
-        <h3><svg class="ic h-ic" aria-hidden="true"><use href="#i-pen"></use></svg>Ôn tập cuối học kì 1 (3) <span class="leak-badge"><svg class="ic" aria-hidden="true"><use href="#i-flame"></use></svg>Đề leak chữa cháy</span></h3>
-        <p>Nguyên đề trên giấy, <b>đúng thứ tự câu 1–53 — không đảo câu, phương án A–D hay ý a–d</b>, kể cả khi làm lại.</p>
-        <div class="struct">
-          <div><div class="t">Phần I · Trắc nghiệm</div><div class="pts">7,0 điểm</div><div class="d">50 câu · câu 1–50 · đúng 0,14 điểm/câu</div></div>
-          <div><div class="t">Phần II · Đúng / Sai</div><div class="pts">3,0 điểm</div><div class="d">3 câu × 4 ý · câu 51–53</div></div>
-          <div><div class="t">Cả đề</div><div class="pts">53 câu</div><div class="d">60 phút · thang 10</div></div>
-        </div>
-        <div class="demo-facts"><span class="chip">Mã đề: <b>Ôn tập cuối học kì 1 (3)</b></span><span class="chip"><b>Không đảo câu · A–D · a–d</b></span><span class="chip">Nộp xong <b>xem đáp án + giải thích</b></span></div>
-        <button class="btn btn-submit" id="runFixedBtn" type="button"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"></use></svg>Làm đề Ôn tập cuối học kì 1 (3)</button>
-        <div class="step-back-row">
-          <button class="btn btn-ghost" id="fixedBackDemo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Quay lại Mục 1</button>
-          <button class="btn btn-ghost setup-home" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
-        </div>
-      </article>
 
     </div>
   </section>
@@ -3463,45 +3427,19 @@ function buildBioExam(count){
     missing:[]};
 }
 
-/* Mục 3: đề cố định chép từ ảnh đề "ÔN TẬP HỌC KÌ 1 (3)" Huynh gửi
-   tối 20/12/2026 — 50 trắc nghiệm câu 1–50 + 3 Đúng/Sai câu 51–53,
-   đúng thứ tự câu và phương án gốc, không xáo, không nét viết tay.
-   Câu 8 đáp án B (3 tơ tổng hợp; tơ tằm là thiên nhiên). Câu 21 đáp án
-   dự kiến B, lưu ý tranh cãi để ở giải thích sau khi nộp.
-   Chấm thang 10: Phần I 50 câu x 0,14 = 7 điểm; Phần II giữ cơ chế
-   Đúng/Sai hiện có (đúng 1/2/3/4 ý: 0,1/0,25/0,5/1,0) x 3 câu = 3 điểm. */
-var FIXED3 = {"mcq":[{"answer":"D","explain":"Nylon-6,6 và nylon-7 là polyamide; cellulose acetate là bán tổng hợp, olon là polyacrylonitrile.","n":1,"options":["1.","3.","4.","2."],"stem":"Cho các loại tơ sau: tơ nylon-6,6; tơ nylon-7; tơ cellulose acetate; tơ olon. Số tơ thuộc loại tơ polyamide là"},{"answer":"D","explain":"Nylon-6,6 trùng ngưng từ hexamethylenediamine và adipic acid.","n":2,"options":["Tơ nitron.","Tơ visco.","Tơ tằm.","Tơ nylon-6,6."],"stem":"Tơ nào sau đây được điều chế bằng phương pháp trùng ngưng?"},{"answer":"D","explain":"Lysine có 2 nhóm NH₂ và 1 nhóm COOH.","n":3,"options":["Valine.","Glycine.","Alanine.","Lysine."],"stem":"Amino acid nào sau đây có 2 nhóm amino (NH₂) trong phân tử?"},{"answer":"B","explain":"Acrylonitrile và buta-1,3-diene có liên kết C=C nên trùng hợp được.","n":4,"options":["1.","2.","4.","3."],"stem":"Cho các chất sau: acrylonitrile, buta-1,3-diene, benzene và ethyl acetate. Có bao nhiêu chất tham gia phản ứng trùng hợp tạo thành polymer?"},{"answer":"A","explain":"Ag⁺ đứng sau Cu²⁺ trong dãy điện hoá nên oxi hoá được Cu.","n":5,"options":["Ag⁺.","K⁺.","Fe²⁺.","Al³⁺."],"stem":"Trong dung dịch, ion nào sau đây oxi hóa được kim loại Cu?"},{"answer":"B","explain":"Tơ visco là tơ bán tổng hợp chế biến từ cellulose.","n":6,"options":["Tơ nylon-6.","Tơ visco.","Polyethylene.","Poly(vinyl chloride)."],"stem":"Polymer nào sau đây có nguồn gốc từ cellulose?"},{"answer":"D","explain":"Fe phản ứng với HCl loãng tạo FeCl₂ và H₂.","n":7,"options":["Zn(NO₃)₂.","NaOH.","FeSO₄.","HCl."],"stem":"Kim loại Fe tan hết trong lượng dư dung dịch nào sau đây?"},{"answer":"B","explain":"Tơ tổng hợp gồm capron, nitron và nylon-6,6. Bông, tằm là thiên nhiên; cellulose acetate là bán tổng hợp.","n":8,"options":["4.","3.","5.","2."],"stem":"Cho các loại tơ: bông, tơ capron, tơ cellulose acetate, tơ tằm, tơ nitron, nylon-6,6. Số tơ tổng hợp là"},{"answer":"C","explain":"Fe đứng trước H trong dãy điện hoá.","n":9,"options":["Ag.","Cu.","Fe.","Au."],"stem":"Kim loại tác dụng được với dung dịch H₂SO₄ loãng sinh ra khí H₂ là"},{"answer":"C","explain":"Polyacrylonitrile chứa nhóm –C≡N.","n":10,"options":["Poli(methyl methacrylate).","Polyethylene.","Polyacrylonitrile.","Poli(vinyl chloride)."],"stem":"Polymer nào sau đây có chứa nguyên tử N trong phân tử?"},{"answer":"C","explain":"Đầu C là amino acid cuối chuỗi, tức Lys.","n":11,"options":["Val.","Ala.","Lys.","Gly."],"stem":"Trong phân tử tetrapeptide Gly-Ala-Val-Lys, amino acid đầu C là"},{"answer":"B","explain":"n alanine = 10,68/89 = 0,12 mol; muối sodium alaninate có M = 111 nên m = 13,32 gam.","n":12,"options":["11,10.","13,32.","12,88.","16,65."],"stem":"Cho 10,68 gam alanine tác dụng hết với dung dịch NaOH dư, cô cạn cẩn thận dung dịch sau phản ứng, thu được m gam muối khan. Giá trị của m là"},{"answer":"A","explain":"E° càng lớn ion càng oxi hoá mạnh; E° càng nhỏ ion càng oxi hoá yếu.","n":13,"options":["Ag⁺, K⁺.","K⁺, Ag⁺.","Cu²⁺, Ag⁺.","Ag⁺, Mg²⁺."],"stem":"Cho thế điện cực chuẩn: Ag⁺/Ag = +0,799 V; K⁺/K = −2,924 V; Ni²⁺/Ni = −0,257 V; Mg²⁺/Mg = −2,356 V; Cu²⁺/Cu = +0,340 V. Ion có tính oxi hoá mạnh nhất, yếu nhất lần lượt là"},{"answer":"D","explain":"Chuỗi gồm Gly-Ala-Ala-Gly nên chỉ có glycine và alanine.","n":14,"options":["4.","3.","5.","2."],"stem":"Thủy phân hoàn toàn H₂N-CH₂-CO-NH-CH(CH₃)-CO-NH-CH(CH₃)-CO-NH-CH₂-COOH thu được bao nhiêu loại α-amino acid khác nhau?"},{"answer":"D","explain":"HNO₃ đặc làm protein xuất hiện kết tủa vàng; phản ứng biuret cho màu tím.","n":15,"options":["(1) kết tủa màu vàng, (2) xanh.","(1) kết tủa màu xanh, (2) vàng.","(1) kết tủa màu trắng, (2) tím.","(1) kết tủa màu vàng, (2) tím."],"stem":"Khi nhỏ acid HNO₃ đậm đặc vào dung dịch lòng trắng trứng, đun nóng hỗn hợp thấy xuất hiện …(1)…; cho copper(II) hydroxide vào dung dịch lòng trắng trứng thấy màu …(2)… xuất hiện."},{"answer":"C","explain":"Đầu N là Val đầu chuỗi, đầu C là Gly cuối chuỗi.","n":16,"options":["Ala và Val.","Val và Ala.","Val và Gly.","Ala và Gly."],"stem":"Amino acid đầu N và amino acid đầu C trong phân tử peptide Val-Gly-Val-Gly-Gly lần lượt là"},{"answer":"D","explain":"E° của Mg nhỏ hơn nên Mg có tính khử mạnh hơn Ag.","n":17,"options":["Tính oxi hoá của magnesium (Mg) lớn hơn tính oxi hoá của silver (Ag).","Tính khử của cation Mg²⁺ lớn hơn tính khử của cation Ag⁺.","Tính oxi hoá của cation Mg²⁺ lớn hơn tính oxi hoá của cation Ag⁺.","Tính khử của magnesium (Mg) lớn hơn tính khử của silver (Ag)."],"stem":"Cho biết E°(Mg²⁺/Mg) = −2,356 V; E°(Ag⁺/Ag) = +0,799 V. Phát biểu nào sau đây đúng?"},{"answer":"D","explain":"Mắt xích chứa vòng benzene gắn trên mạch carbon là polystyrene.","n":18,"options":["Poly(phenol-formaldehyde).","Poly(buta-1,3-diene-styrene).","Polypropylene.","Polystyrene."],"stem":"Tên gọi của polymer có mắt xích –[CH₂–CH(C₆H₅)]– là"},{"answer":"D","explain":"Fe đứng trước Ag trong dãy điện hoá nên khử được Ag⁺.","n":19,"options":["Mg²⁺.","Al³⁺.","Na⁺.","Ag⁺."],"stem":"Ở điều kiện chuẩn, Fe khử được ion kim loại nào sau đây trong dung dịch?"},{"answer":"C","explain":"Cân bằng điện cực hydrogen chuẩn là 2H⁺ + 2e ⇌ H₂.","n":20,"options":["2H₂O + 2e ⇌ H₂ + 2OH⁻.","H⁺ + 1e ⇌ H.","2H⁺ + 2e ⇌ H₂.","H ⇌ H⁺ + 1e."],"stem":"Đối với điện cực hydrogen chuẩn, tại ranh giới giữa bề mặt Pt với dung dịch chất điện li tồn tại cân bằng"},{"answer":"B","explain":"Đáp án dự kiến của đề là poly(phenol-formaldehyde) (PPF), nhựa nhiệt rắn dùng làm chất dẻo. Lưu ý poly(urea-formaldehyde) cũng là nhựa nhiệt rắn nên câu này có thể gây tranh cãi.","n":21,"options":["Polybuta-1,3-diene.","Poly(phenol-formaldehyde).","Polyisoprene.","Poly(urea-formaldehyde)."],"stem":"Polymer nào sau đây được dùng để chế tạo chất dẻo?"},{"answer":"C","explain":"Nhựa PP đóng vai trò vật liệu nền; bột và sợi thường là chất độn hoặc vật liệu cốt.","n":22,"options":["Bột silicagel.","Bột gỗ.","Nhựa PP.","Sợi cellulose."],"stem":"Vật liệu nền của vật liệu composite có thể là"},{"answer":"B","explain":"Hầu hết enzyme là protein. Glutamic acid có 4 O, glycine là chất rắn, Gly-Ala có 2 N.","n":23,"options":["Phân tử glutamic acid có hai nguyên tử oxygen.","Hầu hết enzyme được cấu tạo từ protein.","Ở điều kiện thường, glycine là chất lỏng.","Phân tử Gly-Ala có một nguyên tử nitrogen."],"stem":"Phát biểu nào sau đây đúng?"},{"answer":"A","explain":"Na đứng đầu dãy điện hoá nên Na⁺ oxi hoá yếu nhất trong các ion đã cho.","n":24,"options":["Na⁺.","Zn²⁺.","Mg²⁺.","Au³⁺."],"stem":"Trong các ion Na⁺, Zn²⁺, Mg²⁺, Au³⁺, ion có tính oxi hoá yếu nhất là"},{"answer":"D","explain":"Al đứng trước Fe trong dãy điện hoá.","n":25,"options":["Cu.","Ag.","Sn.","Al."],"stem":"Kim loại nào sau đây có tính khử mạnh hơn Fe?"},{"answer":"A","explain":"Mắt xích có 5 nhóm CH₂ và một nhóm carbonyl, tổng 6 carbon nên là nylon-6.","n":26,"options":["Tơ nylon-6.","Tơ nylon-7.","Tơ nylon-6,6.","Tơ olon."],"stem":"Tên gọi của polymer có công thức –[NH–(CH₂)₅–CO]ₙ– là"},{"answer":"B","explain":"Điểm đẳng điện của valine khoảng 5,96, gần pH 6.","n":27,"options":["1.","6.","13.","3."],"stem":"Valine hầu như không di chuyển khi đặt ở môi trường có pH bằng bao nhiêu trong một điện trường?"},{"answer":"D","explain":"Tính oxi hoá của ion tăng dần từ trái sang phải trong dãy điện hoá.","n":28,"options":["Au³⁺ < H⁺ < Ni²⁺ < Zn²⁺ < Na⁺.","Na⁺ < Zn²⁺ < Ni²⁺ < Au³⁺ < H⁺.","Na⁺ < Ni²⁺ < Zn²⁺ < H⁺ < Au³⁺.","Na⁺ < Zn²⁺ < Ni²⁺ < H⁺ < Au³⁺."],"stem":"Sắp xếp các ion Na⁺, Zn²⁺, Au³⁺, Ni²⁺, H⁺ theo chiều tăng dần tính oxi hoá."},{"answer":"A","explain":"Poly(methyl methacrylate) là chất dẻo; ba polymer còn lại là cao su.","n":29,"options":["Poly(methyl methacrylate).","Polychloroprene.","Polyisoprene.","Polybuta-1,3-diene."],"stem":"Polymer nào sau đây không thuộc loại cao su?"},{"answer":"D","explain":"Fe nhường electron nên là chất khử. Cặp oxi hoá–khử phải viết Ni²⁺/Ni.","n":30,"options":["Quá trình oxi hoá là Ni²⁺ + 2e → Ni.","Tính oxi hoá của kim loại Ni yếu hơn của kim loại Fe.","Cặp oxi hoá–khử của nguyên tố kim loại Ni là Ni/Ni²⁺.","Chất khử là Fe."],"stem":"Xét phản ứng: Fe(s) + Ni²⁺(aq) → Fe²⁺(aq) + Ni(s). Phát biểu nào sau đây đúng?"},{"answer":"C","explain":"Amino acid như glycine tồn tại ở thể rắn trong điều kiện thường.","n":31,"options":["Aniline.","Ethylamine.","Glycine.","Methylamine."],"stem":"Ở điều kiện thường, chất nào sau đây là chất rắn?"},{"answer":"A","explain":"Gly-Ala-Glu có 6 nguyên tử O vì Glu còn một nhóm COOH ở mạch bên.","n":32,"options":["Hợp chất Gly-Ala-Glu có 4 nguyên tử oxygen.","Enzyme có tính chọn lọc cao.","Amino acid là hợp chất lưỡng tính.","Alanine có công thức cấu tạo là H₂N-CH(CH₃)-COOH."],"stem":"Phát biểu nào sau đây không đúng?"},{"answer":"B","explain":"Điện cực Zn chuẩn gồm thanh Zn nhúng trong dung dịch Zn²⁺ 1 M.","n":33,"options":["HCl 1 M.","ZnSO₄ 1 M.","H₂SO₄ 1 M.","NaCl 1 M."],"stem":"Ở điều kiện chuẩn, thiết lập được điện cực zinc (Zn) bằng cách nhúng thanh Zn vào dung dịch"},{"answer":"D","explain":"Cu nhường electron, Ag⁺ nhận electron.","n":34,"options":["Ag⁺ khử Cu thành Cu²⁺.","Cu²⁺ có tính oxi hoá mạnh hơn Ag⁺.","Cu có tính khử yếu hơn Ag.","Cu là chất khử, Ag⁺ là chất oxi hoá."],"stem":"Cho phản ứng hoá học: Cu + 2Ag⁺ → Cu²⁺ + 2Ag. Phát biểu nào sau đây về phản ứng trên là đúng?"},{"answer":"D","explain":"Lưu hoá cao su tạo cầu nối sulfur giữa các mạch nên là tăng mạch.","n":35,"options":["Thủy phân protein trong môi trường acid hoặc kiềm, đun nóng.","Thủy phân poly(ethylene terephthalate) trong môi trường acid hoặc kiềm, đun nóng.","Poly(buta-1,3-diene-acrylonitrile) phản ứng với chlorine.","Đun nóng cao su với lưu huỳnh."],"stem":"Phản ứng nào sau đây thuộc loại phản ứng tăng mạch polymer?"},{"answer":"D","explain":"Glutamic acid có công thức C₅H₉NO₄.","n":36,"options":["10.","8.","7.","9."],"stem":"Tổng số nguyên tử hydrogen trong một phân tử glutamic acid là"},{"answer":"D","explain":"Dạng oxi hoá là Fe(OH)₃, dạng khử là Fe(OH)₂.","n":37,"options":["Fe³⁺/Fe²⁺.","Fe²⁺/Fe.","Fe³⁺/Fe.","Fe(OH)₃/Fe(OH)₂."],"stem":"Kí hiệu cặp oxi hoá–khử tương ứng với quá trình khử: Fe(OH)₃ + 1e → Fe(OH)₂ + OH⁻ là"},{"answer":"D","explain":"Ala-Gly-Lys có 4 N vì Lys có 2 nhóm amino.","n":38,"options":["Hợp chất Ala-Gly-Val hoà tan được Cu(OH)₂.","Nylon-6 được điều chế bằng phản ứng trùng ngưng ε-aminocaproic acid.","Phân tử glutamic acid có 5 nguyên tử carbon.","Hợp chất Ala-Gly-Lys có 3 nguyên tử nitrogen."],"stem":"Phát biểu nào sau đây không đúng?"},{"answer":"A","explain":"Sắp xếp theo E° tăng dần: Fe²⁺ < H⁺ < Cu²⁺ < Ag⁺.","n":39,"options":["Fe²⁺; H⁺; Cu²⁺; Ag⁺.","Ag⁺; Cu²⁺; H⁺; Fe²⁺.","H⁺; Fe²⁺; Ag⁺; Cu²⁺.","H⁺; Cu²⁺; Fe²⁺; Ag⁺."],"stem":"Cho các cặp oxi hoá–khử và thế điện cực chuẩn: 2H⁺/H₂ = 0,0 V; Cu²⁺/Cu = +0,340 V; Fe²⁺/Fe = −0,44 V; Ag⁺/Ag = +0,799 V. Dãy sắp xếp các cation theo chiều tăng dần tính oxi hoá là"},{"answer":"D","explain":"Amino acid có cả nhóm amino và carboxylic acid nên lưỡng tính.","n":40,"options":["Trong phân tử peptide Gly-Ala-Ala có 4 nguyên tử N.","Trong môi trường kiềm, dipeptide mạch hở tác dụng với Cu(OH)₂ cho hợp chất màu tím.","Các peptide kém bền trong môi trường base nhưng bền trong môi trường acid.","Amino acid tính lưỡng tính do chứa đồng thời nhóm amino và nhóm carboxylic acid."],"stem":"Phát biểu nào sau đây đúng?"},{"answer":"C","explain":"Sợi bông lấy trực tiếp từ cây bông nên là tơ tự nhiên.","n":41,"options":["Tơ hoá học.","Tơ tổng hợp.","Tơ tự nhiên.","Tơ bán tổng hợp."],"stem":"Tơ là những vật liệu polymer hình sợi dài và mảnh với độ bền nhất định. Sợi bông được lấy từ quả của cây bông thuộc loại tơ nào sau đây?"},{"answer":"A","explain":"H₂N-CH₂-COOH là glycine.","n":42,"options":["Glycine.","Valine.","Alanine.","Lysine."],"stem":"Chất X có công thức H₂N-CH₂-COOH. Tên gọi của X là"},{"answer":"A","explain":"Giữ nguyên mạch là (a) đổi nhóm bên và (b) cộng vào C=C. (c), (d) cắt mạch; (e) tăng mạch.","n":43,"options":["2.","5.","3.","4."],"stem":"Cho các phản ứng hoá học sau: (a) Poly(vinyl acetate) bị thủy phân trong môi trường kiềm. (b) Polyisoprene tham gia phản ứng cộng với hydrogen. (c) Nhiệt phân polystyrene. (d) Thủy phân cellulose trong môi trường acid. (e) Quá trình lưu hoá cao su xảy ra khi đun nóng cao su với sulfur. Số phản ứng giữ nguyên mạch polymer là bao nhiêu?"},{"answer":"A","explain":"PPF tạo từ formaldehyde và phenol.","n":44,"options":["HCHO và C₆H₅OH.","HCHO và C₆H₅CH=CH₂.","CH₂=CHCN và C₆H₅CH=CH₂.","HCHO và CH₂=CHCN."],"stem":"Poly(phenol-formaldehyde) (PPF) là polymer có tính cứng, chịu nhiệt, chống mài mòn và chống ẩm cao, được dùng làm chất kết dính trong sản xuất ván ép, ván MDF. PPF được điều chế từ các monomer nào sau đây?"},{"answer":"D","explain":"E° càng lớn, kim loại khử càng yếu và ion oxi hoá càng mạnh.","n":45,"options":["Càng mạnh và càng yếu.","Càng yếu và càng yếu.","Càng mạnh và càng mạnh.","Càng yếu và càng mạnh."],"stem":"Trong nước, thế điện cực chuẩn của kim loại Mⁿ⁺/M càng lớn thì dạng khử có tính khử …(1)…, và dạng oxi hoá có tính oxi hoá …(2)…. Cụm từ cần điền vào (1) và (2) lần lượt là"},{"answer":"B","explain":"Protein trong thịt cua, tôm, tép bị đông tụ khi đun nóng.","n":46,"options":["Sự đông tụ protein bởi sự thay đổi pH.","Sự đông tụ protein bởi nhiệt độ.","Kết tủa carbonate của các chất khoáng có trong vỏ.","Sự thủy phân protein bởi nhiệt độ."],"stem":"Khi nấu món canh làm từ thịt cua, tôm, tép có nhiều mảng thịt đóng rắn lại. Hiện tượng trên gây ra bởi tính chất nào sau đây?"},{"answer":"D","explain":"Glycine C₂H₅NO₂ có M = 75.","n":47,"options":["Lysine.","Valine.","Alanine.","Glycine."],"stem":"Chất nào sau đây có khối lượng phân tử là 75 amu?"},{"answer":"A","explain":"Ba gốc lần lượt là valine, glycine và alanine.","n":48,"options":["Val-Gly-Ala.","Ala-Gly-Ala.","Glu-Ala-Gly.","Gly-Val-Gly."],"stem":"Cho peptide Y có cấu trúc: (CH₃)₂CH-CH(NH₂)-CO-NH-CH₂-CO-NH-CH(CH₃)-COOH. Tên viết tắt của Y là"},{"answer":"B","explain":"Ag⁺ đứng sau Zn²⁺ trong dãy điện hoá nên oxi hoá được Zn.","n":49,"options":["Fe.","Ag⁺.","Al³⁺.","Ca²⁺."],"stem":"Chất nào sau đây có thể oxi hoá Zn thành Zn²⁺?"},{"answer":"C","explain":"(a), (b), (d) đúng. Arginine C₆H₁₄N₄O₂ có %N = 56/174 × 100% ≈ 32,2%, nên (c) sai.","n":50,"options":["1.","2.","3.","4."],"stem":"Arginine có công thức H₂N-C(=NH)-NH-(CH₂)₃-CH(NH₂)-COOH. Cho các phát biểu: (a) Arginine tham gia phản ứng với dung dịch KOH theo tỉ lệ mol 1:1. (b) Dung dịch arginine làm quỳ tím chuyển sang màu xanh. (c) Phần trăm khối lượng của nguyên tố N trong arginine là 40,2%. (d) Trong một phân tử arginine có 2 liên kết π. Số phát biểu đúng là"}],"tf":[{"answers":[false,true,false,true],"explain":"Mắt xích capron có M = 113 nên 15000/113 ≈ 133, không phải 233. Capron điều chế được bằng trùng hợp caprolactam. Polyamide bị thủy phân trong acid/base nên không bền cả hai môi trường.","n":51,"statements":["Đoạn mạch tơ capron có khối lượng phân tử là 15000 amu. Số lượng mắt xích trong đoạn mạch capron này là khoảng 233.","Capron có thể được điều chế từ phản ứng trùng hợp.","Vải làm từ tơ capron bền trong môi trường base và acid.","Công thức một đoạn mạch của tơ capron là –[NH(CH₂)₅CO]–."],"stem":"Trong những năm 30 của thế kỉ XX, các nhà hoá học của hãng Du Pont (Mỹ) đã thông báo phát minh ra một loại vật liệu “mỏng hơn tơ nhện, bền hơn thép và đẹp hơn lụa”. Theo thời gian, vật liệu này đã có mặt trong cuộc sống hằng ngày của con người, phổ biến trong các sản phẩm như lốp xe, dù, quần áo, tất,… Hãng Du Pont đã thu được hàng tỷ đô la mỗi năm bằng sáng chế về loại vật liệu này. Một trong số vật liệu đó là tơ capron."},{"answers":[false,false,true,false],"explain":"X là tripeptide Ala-Gly-Ala, có 2 liên kết peptide và thủy phân cho 2 loại amino acid là alanine, glycine.","n":52,"statements":["Số liên kết peptide trong X là 3.","X là một dipeptide.","Tên viết tắt của X là Ala-Gly-Ala.","Thủy phân hoàn toàn X thu được ba amino acid khác nhau."],"stem":"Peptide X có cấu trúc H₂N-CH(CH₃)-CO-NH-CH₂-CO-NH-CH(CH₃)-COOH."},{"answers":[true,true,true,false],"explain":"Ba ý đầu đúng. Ý cuối sai vì tơ tằm và tơ visco không bền nhiệt như nylon-6,6.","n":53,"statements":["Tơ visco và cellulose acetate thuộc loại tơ bán tổng hợp.","Tơ nylon-6,6 và tơ capron đều thuộc loại polyamide, có thành phần chứa nhóm –CO–NH–, dai, bền, mềm mại, ít thấm nước.","Quần áo được dệt bằng sợi len lông cừu, tơ tằm không nên giặt với xà phòng có độ kiềm cao.","Tơ nylon-6,6; tơ tằm; tơ visco đều bền với nhiệt độ."],"stem":"Tơ sợi là một nguyên liệu quan trọng trong ngành dệt may và sản xuất vật liệu. Một số loại tơ phổ biến như tơ tằm, len, sợi cotton, nylon,… được sản xuất từ các nguồn nguyên liệu tự nhiên hoặc tổng hợp, bán tổng hợp."}]};
-function buildFixedExam(){
-  var mcq = FIXED3.mcq.map(function(q){
-    return {topic:"Ôn tập (3)", sourceNo:q.n, stem:q.stem,
-      level:classifyLevel(q.stem, "mcq"), explain:q.explain,
-      options:q.options.slice(),
-      correct:"ABCD".indexOf(q.answer), chosen:-1};
-  });
-  var tf = FIXED3.tf.map(function(q){
-    return {topic:"Ôn tập (3)", sourceNo:q.n, stem:q.stem, explain:q.explain,
-      items:q.statements.map(function(text,j){
-        return {letter:"abcd"[j], text:text, mark:q.answers[j] ? "Đ" : "S",
-          level:classifyLevel(text, "tf", q.stem, j)};
-      }),
-      chosen:[null,null,null,null]};
-  });
-  return {mcq:mcq, tf:tf, short:[],
-    code:"Ôn tập cuối học kì 1 (3)",
-    codeLabel:"Mã đề: Ôn tập cuối học kì 1 (3)",
-    mode:"fixed3", subjectId:"hoa", subjectName:"Hóa học",
-    topics:["Ôn tập (3)"], parts:["i","ii"],
-    label:"Ôn tập cuối học kì 1 (3)", shortLabel:"Ôn tập cuối học kì 1 (3)",
-    maxScore:10, mcqPoints:0.14, durationSec:60*60, missing:[]};
+/* Lịch sử của mục đã gỡ khỏi web: giữ nguyên dữ liệu/điểm, chỉ đổi nhãn
+   hiển thị thành trung tính để trang không còn dấu vết mục cũ và không lỗi. */
+function isRemovedExamHistory(h){
+  return !!h && (h.mode === "fixed3" || h.originMode === "fixed3");
 }
-function isFixedExam(ex){
-  return !!ex && (ex.mode==="fixed3" ||
-    (ex.mode==="retry" && ex.originMode==="fixed3"));
+function historyModeLabel(h){
+  return isRemovedExamHistory(h) ? "Lượt làm bài cũ" : (h.modeLabel || h.label || "");
 }
-/* Nhãn Huynh dặn để cả lớp nhận ra ngay đề (3); mã đề giữ nguyên. */
-var LEAK_BADGE = '<span class="leak-badge">' + IC("flame") + 'Đề leak chữa cháy</span>';
-function isFixedHistory(h){
-  return !!h && (h.mode==="fixed3" || h.originMode==="fixed3");
+function historyCodeLabel(h){
+  return isRemovedExamHistory(h) ? "Mã đề cũ" : (h.codeLabel || h.code || "");
+}
+function historyExtraLabel(h){
+  return isRemovedExamHistory(h) ? "" : (h.label || "");
 }
 
 function updateExamInfo(){
@@ -3520,12 +3458,6 @@ function updateExamInfo(){
   } else if(ex.mode === "demo"){
     info.className = "practice-info";
     info.innerHTML = "";
-  } else if(ex.mode === "fixed3"){
-    info.className = "practice-info show";
-    info.innerHTML = "<h3>" + IC("pen", "ic h-ic") +
-      "Ôn tập cuối học kì 1 (3)</h3>" +
-      "<p><b>53 câu</b> (50 trắc nghiệm câu 1–50 · 3 Đúng/Sai câu 51–53) · " +
-      "đúng thứ tự đề gốc, không đảo câu/A–D/a–d · thang 10 · 60 phút.</p>";
   } else {
     info.className = "practice-info show";
     info.innerHTML = "<h3>" + IC(ex.mode==="retry" ? "redo" : "target", "ic h-ic") +
@@ -3536,11 +3468,7 @@ function updateExamInfo(){
       " · ĐS " + ex.tf.length +
       " · Ngắn " + ex.short.length + ") · tối đa " + fmt(ex.maxScore) +
       " → thang 10 · " + Math.round(ex.durationSec/60) + " phút." +
-      (ex.mode==="retry"
-        ? (isFixedExam(ex)
-            ? " Câu sai/chưa làm, giữ nguyên thứ tự câu, phương án A–D và ý a–d như đề gốc."
-            : " Câu sai/chưa làm, đã xáo lại.")
-        : "") +
+      (ex.mode==="retry" ? " Câu sai/chưa làm, đã xáo lại." : "") +
       (ex.missing && ex.missing.length ? "<br><b>Lưu ý:</b> " + esc(ex.missing.join("; ")) +
         " — đã bỏ qua." : "") + "</p>";
   }
@@ -3552,52 +3480,39 @@ function applyExamChrome(exam){
   var bio = isBioExam(exam);
   var demoActive = exam.mode==="demo" || (exam.mode==="retry" && exam.originMode==="demo");
   var practiceActive = exam.mode==="practice" || (exam.mode==="retry" && exam.originMode==="practice");
-  var fixedActive = isFixedExam(exam);
   document.getElementById("demoCard").classList.toggle("active", demoActive);
   document.getElementById("practiceCard").classList.toggle("active", practiceActive);
-  document.getElementById("fixedCard").classList.toggle("active", fixedActive);
-  document.getElementById("fixedTag").textContent =
-    fixedActive ? "MỤC 3 · ĐANG CHẠY" : "MỤC 3 · ĐỀ CỐ ĐỊNH";
   document.getElementById("demoTag").textContent =
     demoActive ? "MỤC 1 · ĐANG CHẠY" : "MỤC 1 · ĐỀ DEMO";
   document.getElementById("practiceTag").textContent =
     practiceActive ? "MỤC 2 · ĐANG CHẠY" : "MỤC 2 · ÔN THEO BÀI";
-  document.getElementById("shuffleBtn").innerHTML = fixedActive
-    ? IC("redo") + "Làm lại đề này"
-    : IC("shuffle") + (bio || currentMode==="demo" ? "Xáo đề mới" : "Xáo lại");
+  document.getElementById("shuffleBtn").innerHTML =
+    IC("shuffle") + (bio || currentMode==="demo" ? "Xáo đề mới" : "Xáo lại");
   document.getElementById("examTitle").innerHTML =
     '<span class="sec-ic">' + IC(exam.mode==="retry" ? "redo" : bio ? "leaf" : "file") + "</span>" +
     (exam.mode==="retry" ? "Làm lại câu sai" + (bio ? " · Sinh học" : "")
     : bio ? "Luyện Sinh học · " + exam.bioCount + " câu"
-    : exam.mode==="fixed3" ? "Mục 3 · Ôn tập cuối học kì 1 (3)"
-    : (exam.mode==="demo" ? "Mục 1 · Đề thi demo trộn" : "Mục 2 · Luyện theo bài")) +
-    (fixedActive ? " " + LEAK_BADGE : "");
+    : (exam.mode==="demo" ? "Mục 1 · Đề thi demo trộn" : "Mục 2 · Luyện theo bài"));
   document.getElementById("examNote").textContent =
     "Bấm “Bắt đầu” để tính giờ. Hết " + Math.round(exam.durationSec/60) + " phút tự nộp.";
   document.getElementById("modeChip").textContent = bio
     ? exam.shortLabel + " · " + Math.round(exam.durationSec/60) + " phút · thang 10"
     : exam.mode==="demo"
     ? "Mục 1 · Đề demo trộn · 45 phút"
-    : exam.mode==="fixed3"
-    ? "Mục 3 · Đề cố định · 53 câu · 60 phút · thang 10"
     : (exam.mode==="retry" ? "" : "Mục 2 · ") + exam.shortLabel +
       " · " + Math.round(exam.durationSec/60) + " phút";
   document.getElementById("bankChip").innerHTML = bio
     ? "Ngân hàng Sinh: <b>40</b> câu"
-    : exam.mode==="fixed3"
-    ? "<b>50</b> TN · <b>3</b> Đúng/Sai · <b>53 câu</b> · không đảo câu/A–D/a–d"
-    : fixedActive ? "<b>Đề cố định (3)</b> · giữ nguyên thứ tự gốc"
     : "Ngân hàng: <b>" + poolFor("i",TOPICS).length + "</b> TN · <b>" +
       poolFor("ii",TOPICS).length + "</b> ĐS · <b>" +
       poolFor("iii",TOPICS).length + "</b> ngắn";
   document.getElementById("labelChip").textContent = bio
     ? "Nhãn Câu gốc ở đầu câu"
-    : fixedActive ? "Đúng thứ tự đề gốc 1–53"
     : "Nhãn bài + câu gốc ở đầu câu";
   document.getElementById("examExitLbl").textContent = bio
     ? "Quay về chọn số câu"
     : practiceActive ? "Quay về tích chọn"
-    : fixedActive ? "Quay về Mục 3" : "Quay về thiết lập";
+    : "Quay về thiết lập";
   document.getElementById("startBtn").title =
     "Bắt đầu tính giờ " + Math.round(exam.durationSec/60) + " phút";
   if(bio && exam.bioCount) syncBioCountUI(exam.bioCount);
@@ -3657,8 +3572,6 @@ function newExam(mode, screen){
     var info = updatePickSummary();
     if(!info.valid) return false;
     exam = buildPracticeExam(info);
-  } else if(mode === "fixed3"){
-    exam = buildFixedExam();
   } else {
     /* Đề dựng sẵn cho màn thiết lập chưa mở ra làm: chưa tính là đã gặp. */
     exam = buildExam(screen === "setup");
@@ -3667,33 +3580,8 @@ function newExam(mode, screen){
 }
 
 /* Lượt làm lại: chỉ các câu sai/chưa làm của lượt vừa nộp,
-   xáo lại thứ tự câu và vị trí đáp án (Phần II xáo thứ tự ý a–d).
-   RIÊNG đề cố định (3): KHÔNG đảo bất cứ thứ gì ở mọi lượt — câu
-   sai/chưa làm được dựng lại thẳng từ FIXED3 theo số câu gốc nên
-   thứ tự câu, vị trí phương án A–D và ý a–d luôn đúng như ảnh đề,
-   kể cả làm lại nhiều lượt liên tiếp. */
+   xáo lại thứ tự câu và vị trí đáp án (Phần II xáo thứ tự ý a–d). */
 function buildRetryExam(prev){
-  if(isFixedExam(prev)){
-    var fresh = buildFixedExam(), badM = {}, badT = {};
-    prev.mcq.forEach(function(q){ if(q.status!=="right") badM[q.sourceNo]=1; });
-    prev.tf.forEach(function(q){ if(q.status!=="right") badT[q.sourceNo]=1; });
-    var fMcq = fresh.mcq.filter(function(q){ return badM[q.sourceNo]; });
-    var fTf = fresh.tf.filter(function(q){ return badT[q.sourceNo]; });
-    var fParts = [];
-    if(fMcq.length) fParts.push("i");
-    if(fTf.length) fParts.push("ii");
-    var fMinutes = Math.max(5, Math.ceil(fMcq.length*1.25 + fTf.length*3));
-    return {mcq:fMcq, tf:fTf, short:[],
-      code:"Ôn tập cuối học kì 1 (3)",
-      codeLabel:"Mã đề: Ôn tập cuối học kì 1 (3)",
-      mode:"retry", subjectId:"hoa", subjectName:"Hóa học",
-      originMode:"fixed3", fromCode:prev.codeLabel,
-      topics:["Ôn tập (3)"], parts:fParts,
-      label:"Làm lại câu sai · Ôn tập cuối học kì 1 (3)",
-      shortLabel:"Làm lại câu sai (" + (fMcq.length+fTf.length) + " câu)",
-      maxScore:fMcq.length*0.25 + fTf.length*1,
-      durationSec:fMinutes*60, missing:[]};
-  }
   var mcq = shuffle(prev.mcq.filter(function(q){ return q.status!=="right"; }))
     .map(function(q){
       var idx = shuffle([0,1,2,3]);
@@ -3821,14 +3709,12 @@ function requestNewExam(mode){
   var c = answeredCounts();
   if(state && !state.submitted && c.total > 0){
     var total = totalQuestions(state.exam);
-    showModal(mode === "fixed3" && mode === currentMode ? "Làm lại đề này từ đầu?"
-        : mode === currentMode ? "Xáo lượt mới luôn?" : "Chuyển mục luôn?",
+    showModal(mode === currentMode ? "Xáo lượt mới luôn?" : "Chuyển mục luôn?",
       "Đã làm " + c.total + "/" + total + " câu. Lượt mới sẽ bỏ bài đang làm.",
       [{label:"Ở lại", cls:"btn-ghost"},
        {label: mode==="demo" ? "Chạy đề demo"
-          : mode==="fixed3" ? "Làm đề cố định (3)"
           : mode==="bio" ? "Xáo đề Sinh mới" : "Chạy luyện",
-        cls: mode==="practice" || mode==="fixed3" ? "btn-submit" : "btn-shuffle",
+        cls: mode==="practice" ? "btn-submit" : "btn-shuffle",
         fn:function(){ doNewExam(mode); }}]);
   } else {
     doNewExam(mode);
@@ -4146,15 +4032,14 @@ function changeSetupLabel(ex){
 }
 function goChangeSetup(){
   if(state && !isBioExam(state.exam))
-    showModePanel(isFixedExam(state.exam) ? "fixed3" : "practice");
+    showModePanel("practice");
   setSubjectScreen("setup");
   window.scrollTo({top:0, behavior:"instant"});
 }
 function goSetupForExam(){
   var ex = state ? state.exam : null;
   if(ex && !isBioExam(ex))
-    showModePanel(isFixedExam(ex) ? "fixed3"
-      : ex.mode === "practice" ||
+    showModePanel(ex.mode === "practice" ||
       (ex.mode === "retry" && ex.originMode === "practice")
       ? "practice" : "demo");
   setSubjectScreen("setup");
@@ -4406,7 +4291,6 @@ function submitExam(auto){
   var cardName = (ex.subjectName || "Hóa học") + " · " +
     (ex.mode === "retry" ? "Làm lại câu sai"
       : bio ? "Trắc nghiệm " + (ex.bioCount || ex.mcq.length) + " câu"
-      : ex.mode === "fixed3" ? "Ôn tập cuối học kì 1 (3)"
       : ex.mode === "demo" ? "Đề thi demo" : "Ôn theo bài");
   var box = document.getElementById("scoreBox");
   box.className = "score show";
@@ -4416,8 +4300,7 @@ function submitExam(auto){
       (auto ? '<p class="az-auto">Hết giờ — bài đã tự nộp</p>' : '') +
       '<p class="az-score">Điểm của bạn:<b>' + fmt(total) + '/10</b></p>' +
       '<p class="az-name">' + esc(cardName) + '</p>' +
-      '<p class="az-code">' + esc(ex.codeLabel) +
-        (isFixedExam(ex) ? ' ' + LEAK_BADGE : '') + '</p>' +
+      '<p class="az-code">' + esc(ex.codeLabel) + '</p>' +
       '<div class="az-rows">' +
         '<div class="az-row"><span class="k">' + IC("clock") +
           'Thời gian làm bài</span><span class="v">' +
@@ -4437,7 +4320,6 @@ function submitExam(auto){
       '</button>' +
       '<button type="button" class="btn btn-shuffle" id="againBtn">' +
         (bio ? IC("shuffle") + "Xáo đề Sinh mới"
-          : isFixedExam(ex) ? IC("redo") + "Làm lại đề này"
           : ex.mode==="demo" || (ex.mode==="retry" && ex.originMode==="demo")
           ? IC("shuffle") + "Xáo đề demo mới"
           : IC("shuffle") + "Xáo lại bài đã tích") +
@@ -4521,7 +4403,6 @@ function modeLabelOf(ex){
       : "Sinh học · " + ex.bioCount + " câu" +
         (ex.bioCount === 40 ? " (cả đề)" : "");
   return ex.mode==="demo" ? "Mục 1 · Đề thi demo"
-    : ex.mode==="fixed3" ? "Mục 3 · Đề cố định · Ôn tập cuối học kì 1 (3)"
     : ex.mode==="retry" ? "Làm lại câu sai · từ " + (ex.fromCode || "")
     : "Mục 2 · Ôn theo bài · " + ex.shortLabel;
 }
@@ -4616,9 +4497,8 @@ function historyRowHtml(h, attemptNo, subjectFilter){
     '<span><span class="hist-score">' + fmt(h.total) + '<small>/10</small></span>' +
     (rank ? '<br><span class="hist-rank">★ Top ' + rank + '</span>' : '') + '</span>' +
     '<span class="hist-main"><span class="hist-title">Lần ' + attemptNo + ' · ' +
-      esc(h.subject || "Hóa học") + ' · ' + esc(h.modeLabel || h.label || "") +
-      (isFixedHistory(h) ? ' ' + LEAK_BADGE : '') + '</span>' +
-    '<span class="hist-meta" style="display:block">' + esc(h.codeLabel || h.code || "") +
+      esc(h.subject || "Hóa học") + ' · ' + esc(historyModeLabel(h)) + '</span>' +
+    '<span class="hist-meta" style="display:block">' + esc(historyCodeLabel(h)) +
       ' · Nộp lúc ' + fmtDateTime(h.submittedAt) + ' · Làm trong ' + usedLabel(h) +
       (h.max && h.max!==10 ? ' · Điểm gốc ' + fmt(h.raw) + '/' + fmt(h.max) : '') +
       (bio ? ' · Trắc nghiệm ' + fmt(h.p1||0) + ' điểm'
@@ -4650,9 +4530,8 @@ function top3Html(subjectFilter){
         '<span class="top3-medal">' + r + '</span>' +
         '<span class="top3-rank">Top ' + r + ' · ' + esc(h.subject || "Hóa học") + '</span>' +
         '<span class="top3-score" style="display:block">' + fmt(h.total) + '<small>/10 điểm</small></span>' +
-        '<span class="top3-meta" style="display:block">' + esc(h.modeLabel || "") +
-          (isFixedHistory(h) ? '<br>' + LEAK_BADGE : '') + '<br>' +
-          esc(h.codeLabel || "") + ' · ' + fmtDateTime(h.submittedAt) + '<br>Làm trong ' + usedLabel(h) + '</span>' +
+        '<span class="top3-meta" style="display:block">' + esc(historyModeLabel(h)) + '<br>' +
+          esc(historyCodeLabel(h)) + ' · ' + fmtDateTime(h.submittedAt) + '<br>Làm trong ' + usedLabel(h) + '</span>' +
         '<span class="hist-counts">' + countsHtml(h) + '</span>' +
         '<span class="top3-view" style="display:block">Xem quá trình ›</span></button>';
     }
@@ -4691,7 +4570,7 @@ function renderHistory(){
       var best = topHistory(1)[0];
       summary.innerHTML = "Đã lưu <b>" + historyList.length + " lần</b> · " +
         "điểm cao nhất <b>" + fmt(best.total) + "/10</b> (" +
-        esc(best.subject || "Hóa học") + " · " + esc(best.modeLabel || "") + ").";
+        esc(best.subject || "Hóa học") + " · " + esc(historyModeLabel(best)) + ").";
     } else {
       summary.textContent = "Chưa có lần làm nào.";
     }
@@ -4800,8 +4679,8 @@ function openHistoryDetail(id){
         'Xóa lịch sử</button></div>' +
     '<div class="history-panel">' +
       '<h2><span class="sec-ic">' + IC("eye") + '</span>Xem quá trình — Lần ' + attemptNo + '</h2>' +
-      '<p class="panel-note"><b>' + esc(h.subject || "Hóa học") + '</b> · ' + esc(h.modeLabel || "") +
-        ' · ' + esc(h.codeLabel || "") + (h.label ? ' · ' + esc(h.label) : '') + '</p>' +
+      '<p class="panel-note"><b>' + esc(h.subject || "Hóa học") + '</b> · ' + esc(historyModeLabel(h)) +
+        ' · ' + esc(historyCodeLabel(h)) + (historyExtraLabel(h) ? ' · ' + esc(historyExtraLabel(h)) : '') + '</p>' +
       '<div class="detail-summary">' +
         '<div class="detail-stat"><div class="k">ĐIỂM</div><div class="v">' + fmt(h.total) + '/10</div></div>' +
         '<div class="detail-stat"><div class="k">ĐÚNG / SAI / CHƯA LÀM</div><div class="v small">' +
@@ -5016,13 +4895,6 @@ document.getElementById("runDemoBtn").addEventListener("click",function(){
 document.getElementById("runPracticeBtn").addEventListener("click",function(){
   requestNewExam("practice");
 });
-document.getElementById("runFixedBtn").addEventListener("click",function(){
-  requestNewExam("fixed3");
-});
-document.getElementById("fixedBackDemo").addEventListener("click",function(){
-  showModePanel("demo");
-  document.getElementById("modeSec").scrollIntoView({behavior:"smooth"});
-});
 Array.prototype.forEach.call(document.querySelectorAll(".bio-count-btn"),function(b){
   b.addEventListener("click",function(){
     syncBioCountUI(parseInt(b.getAttribute("data-bio-count"),10));
@@ -5158,7 +5030,6 @@ function syncTopBar(){
   var bio = !!(currentSubject && currentSubject.id === "sinh-hoc") && view !== "home";
   var practice = bio ? subjectScreen === "setup"
     : chemPanel === "practice";
-  var fixedPanel = !bio && chemPanel === "fixed3";
   var retrying = !!(state && state.exam && state.exam.mode === "retry");
   var titleFull, titleShort, sub, backLbl, backTitle, crumbSubject, crumbCurrent;
   if(view === "home"){
@@ -5182,7 +5053,6 @@ function syncTopBar(){
     crumbCurrent = subjectScreen === "result" ? "Kết quả"
       : subjectScreen === "review" ? "Xem đáp án"
       : subjectScreen === "exam" && retrying ? "Làm lại câu sai"
-      : fixedPanel ? "Đề cố định (3)"
       : practice ? "Ôn theo bài" : "Đề thi demo";
   } else if(view === "history"){
     titleFull = "Lịch sử làm bài"; titleShort = "Lịch sử";
@@ -5214,7 +5084,7 @@ function syncTopBar(){
     (bio ? "Trắc nghiệm" : "Đề thi demo");
   document.getElementById("topTabPractice").innerHTML = IC(bio ? "target" : "checksq") +
     (bio ? "Chọn số câu" : "Ôn theo bài");
-  var tabs = {topTabDemo: view === "subject" && subjectScreen === "setup" && !practice && !fixedPanel,
+  var tabs = {topTabDemo: view === "subject" && subjectScreen === "setup" && !practice,
               topTabPractice: view === "subject" && subjectScreen === "setup" && practice,
               topTabHistory: view === "history" || view === "detail"};
   Object.keys(tabs).forEach(function(id){
@@ -5245,11 +5115,10 @@ function showModePanel(mode){
      !document.getElementById("subjectView").hidden){
     syncTopBar(); return;
   }
-  var panel = mode === "practice" ? "practice"
-    : mode === "fixed3" ? "fixed3" : "demo";
+  var panel = mode === "practice" ? "practice" : "demo";
   chemPanel = panel;
-  var cards = {demo:"demoCard", practice:"practiceCard", fixed3:"fixedCard"};
-  var tabs = {demo:"tabDemo", practice:"tabPractice", fixed3:"tabFixed"};
+  var cards = {demo:"demoCard", practice:"practiceCard"};
+  var tabs = {demo:"tabDemo", practice:"tabPractice"};
   Object.keys(cards).forEach(function(k){
     var card = document.getElementById(cards[k]);
     card.hidden = k !== panel;
@@ -5259,8 +5128,7 @@ function showModePanel(mode){
     tab.setAttribute("aria-selected", k === panel ? "true" : "false");
   });
   var cm = document.getElementById("crumbMode");
-  if(cm) cm.textContent = panel === "practice" ? "Ôn theo bài"
-    : panel === "fixed3" ? "Ôn tập cuối học kì 1 (3)" : "Đề thi demo";
+  if(cm) cm.textContent = panel === "practice" ? "Ôn theo bài" : "Đề thi demo";
   syncTopBar();
 }
 document.getElementById("tabDemo").addEventListener("click",function(){
@@ -5269,10 +5137,6 @@ document.getElementById("tabDemo").addEventListener("click",function(){
 });
 document.getElementById("tabPractice").addEventListener("click",function(){
   showModePanel("practice");
-  document.getElementById("modeSec").scrollIntoView({behavior:"smooth"});
-});
-document.getElementById("tabFixed").addEventListener("click",function(){
-  showModePanel("fixed3");
   document.getElementById("modeSec").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("navToggle").addEventListener("click",function(){
@@ -5424,8 +5288,7 @@ function applySubjectBlocks(sub){
   document.getElementById("crumbSubject").textContent = sub.name;
   document.getElementById("crumbMode").textContent = bio
     ? "Luyện trắc nghiệm"
-    : chemPanel === "practice" ? "Ôn theo bài"
-    : chemPanel === "fixed3" ? "Ôn tập cuối học kì 1 (3)" : "Đề thi demo";
+    : chemPanel === "practice" ? "Ôn theo bài" : "Đề thi demo";
 }
 function enterSubject(sub){
   var switching = state && subjectIdOfExam(state.exam) !== sub.id;
@@ -5863,6 +5726,13 @@ newExam("demo", "setup");
   try{ postedIds = JSON.parse(localStorage.getItem('onlinePosted') || '{}'); }catch(e){ postedIds = {}; }
   var $ = function(id){ return document.getElementById(id); };
   function escO(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function cleanModeLabel(a){
+    return a && a.mode === 'fixed3' ? 'Lượt làm bài cũ' : ((a && a.modeLabel) || '');
+  }
+  function cleanPageLabel(page){
+    var text = String(page || '');
+    return text.indexOf('(3)') >= 0 ? 'Hóa học · Đang ôn tập' : text;
+  }
   function fmtScore(n){ return (Math.round(n*100)/100).toString().replace('.', ','); }
   function fmtDur(s){ s = Math.max(0, Math.round(s||0)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
   function pageName(){
@@ -5881,7 +5751,7 @@ newExam("demo", "setup");
       return '<div class="online-person"><span class="online-dot"></span>' +
         (u.picture ? '<img class="google-avatar-sm" src="' + escO(u.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
         '<b>' + escO(u.name) + '</b>' + authBadge(u.authType) +
-        '<span style="color:var(--muted)">· ' + escO(u.page || '') + (u.mine ? ' · bạn' : '') + '</span></div>';
+        '<span style="color:var(--muted)">· ' + escO(cleanPageLabel(u.page)) + (u.mine ? ' · bạn' : '') + '</span></div>';
     }).join('') : '<p class="panel-note">Chưa có ai online.</p>';
     bindOnline();
   }
@@ -5905,7 +5775,7 @@ newExam("demo", "setup");
         '<span class="top3-rank">Top ' + (i+1) + ' · ' + escO(a.subject) + '</span>' +
         '<span class="top3-score" style="display:block">' + fmtScore(a.score) + '<small>/10 điểm</small></span>' +
         '<span class="hist-title" style="display:block">' + escO(a.name) + authBadge(a.authType) + '</span>' +
-        '<span class="top3-meta" style="display:block">' + escO(a.modeLabel) + '<br>Làm trong ' + fmtDur(a.durationSec) + ' · ' +
+        '<span class="top3-meta" style="display:block">' + escO(cleanModeLabel(a)) + '<br>Làm trong ' + fmtDur(a.durationSec) + ' · ' +
           a.correct + ' ✓ · ' + a.wrong + ' ✗ · ' + a.blank + ' ○</span>' +
         '</div>';
     }).join('') + '</div>';
@@ -5914,7 +5784,7 @@ newExam("demo", "setup");
       list.map(function(a,i){
         return '<tr><td><b>' + (i+1) + '</b></td>' +
           '<td><b>' + escO(a.name) + '</b>' + authBadge(a.authType) + '</td>' +
-          '<td><b>' + fmtScore(a.score) + '</b></td><td>' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</td>' +
+          '<td><b>' + fmtScore(a.score) + '</b></td><td>' + escO(a.subject) + ' · ' + escO(cleanModeLabel(a)) + '</td>' +
           '<td>' + a.correct + '/' + a.wrong + '/' + a.blank + '</td><td>' + fmtDur(a.durationSec) + '</td></tr>';
       }).join('') + '</table></div>';
     bindOnline();
@@ -5926,7 +5796,7 @@ newExam("demo", "setup");
     $('sharedHistory').innerHTML = list.length ? list.map(function(a){
       return '<button type="button" class="hist-row" data-online-attempt="' + escO(a.id) + '">' +
         '<span><span class="hist-score">' + fmtScore(a.score) + '<small>/10</small></span></span>' +
-        '<span class="hist-main"><span class="hist-title">' + escO(a.subject) + ' · ' + escO(a.modeLabel) + '</span>' +
+        '<span class="hist-main"><span class="hist-title">' + escO(a.subject) + ' · ' + escO(cleanModeLabel(a)) + '</span>' +
         '<span class="hist-meta" style="display:block">Nộp lúc ' + new Date(a.at).toLocaleString('vi-VN') +
           ' · Làm trong ' + fmtDur(a.durationSec) + '</span>' +
         '<span class="hist-counts"><span class="hist-count right">✓ ' + a.correct + ' đúng</span>' +
@@ -5970,7 +5840,7 @@ newExam("demo", "setup");
       return q;
     });
     return {id:'online-' + a.id, subjectId: a.subject === 'Sinh học' ? 'sinh-hoc' : 'hoa',
-      subject:a.subject, mode:a.mode, modeLabel:a.modeLabel, label:a.modeLabel,
+      subject:a.subject, mode:a.mode, modeLabel:cleanModeLabel(a), label:cleanModeLabel(a),
       codeLabel:'Lần làm của ' + a.name, total:a.score, raw:a.score, max:10,
       p1:0, p2:0, p3:0, counts:{right:a.correct, wrong:a.wrong, blank:a.blank, total:a.total || questions.length},
       tfItemStat:{right:0,wrong:0,blank:0,total:0}, usedSec:a.durationSec,
@@ -5987,7 +5857,11 @@ newExam("demo", "setup");
         ? a.detail : legacyRecord(a);
       rec = JSON.parse(JSON.stringify(rec));
       rec.id = 'online-' + a.id;
+      if(a.mode === 'fixed3' || rec.mode === 'fixed3' || rec.originMode === 'fixed3'){
+      rec.modeLabel = 'Lượt làm bài cũ'; rec.label = 'Lượt làm bài cũ'; rec.codeLabel = 'Mã đề cũ';
+    } else {
       rec.modeLabel = (rec.modeLabel || a.modeLabel) + ' · ' + a.name;
+    }
       historyList.unshift(rec);
       openHistory('home', rec.id);
       historyList = historyList.filter(function(h){ return h.id !== rec.id; });
