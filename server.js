@@ -34,8 +34,12 @@ function ownsAttempt(a,session,deviceId){
   if(session)return a.authType==='google'&&!!a.googleSub&&a.googleSub===session.sub;
   return a.authType!=='google'&&!!deviceId&&!!a.deviceId&&a.deviceId===deviceId;
 }
-let overrides={version:1,overrides:{},checked:{}};
-function normOverrides(o){return{version:1,overrides:(o&&o.overrides&&typeof o.overrides==='object')?o.overrides:{},checked:(o&&o.checked&&typeof o.checked==='object')?o.checked:{}}}
+let overrides={version:1,overrides:{},checked:{},deleted:[]};
+function normDeleted(d){
+  const raw=Array.isArray(d)?d:(d&&typeof d==='object'?Object.keys(d):[]);
+  return[...new Set(raw.map(x=>String(x||'')).filter(x=>x&&x.length<=3000))];
+}
+function normOverrides(o){return{version:1,overrides:(o&&o.overrides&&typeof o.overrides==='object'&&!Array.isArray(o.overrides))?o.overrides:{},checked:(o&&o.checked&&typeof o.checked==='object'&&!Array.isArray(o.checked))?o.checked:{},deleted:normDeleted(o&&o.deleted)}}
 try{overrides=normOverrides(JSON.parse(fs.readFileSync(OVF,'utf8')))}catch(e){}
 function adminConfigured(){return !!(GOOGLE_CLIENT_ID&&ADMIN_EMAILS.length&&GITHUB_TOKEN)}
 async function githubOverrides(method,bodyObj){
@@ -130,7 +134,7 @@ const server=http.createServer(async(req,res)=>{
         const profile={sub:String(info.sub),name:String(info.name||'Bạn học').slice(0,60),picture:String(info.picture||'')};
         return json(res,200,{profile,sessionToken:signSession(profile)});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
-    if(p==='/api/overrides'&&req.method==='GET')return json(res,200,{version:1,overrides:overrides.overrides});
+    if(p==='/api/overrides'&&req.method==='GET')return json(res,200,{version:1,overrides:overrides.overrides,deleted:overrides.deleted});
     if(p==='/api/admin/state'&&req.method==='POST'){const b=await body(req);
       try{await requireAdmin(String(b.credential||''));return json(res,200,{ok:true,overrides});}
       catch(e){return json(res,e.code||401,{error:e.message});}}
@@ -138,12 +142,14 @@ const server=http.createServer(async(req,res)=>{
       try{const info=await requireAdmin(String(b.credential||''));
         return json(res,200,{ok:true,name:String(info.name||'Admin').slice(0,60),picture:String(info.picture||'')});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
-    if((p==='/api/admin/save'||p==='/api/admin/delete'||p==='/api/admin/check')&&req.method==='POST'){const b=await body(req);
+    if((p==='/api/admin/save'||p==='/api/admin/delete'||p==='/api/admin/check'||p==='/api/admin/delete-question'||p==='/api/admin/restore-question')&&req.method==='POST'){const b=await body(req);
       try{await requireAdmin(String(b.credential||''));
         const key=String(b.key||'');
         if(!key||key.length>3000)return json(res,400,{error:'Thiếu khóa câu hỏi'});
         const prev=JSON.stringify(overrides);
         if(p.endsWith('/check')){if(b.checked)overrides.checked[key]={at:new Date().toISOString()};else delete overrides.checked[key];}
+        else if(p.endsWith('/delete-question')){if(!overrides.deleted.includes(key))overrides.deleted.push(key);}
+        else if(p.endsWith('/restore-question')){overrides.deleted=overrides.deleted.filter(k=>k!==key);}
         else if(p.endsWith('/delete')){delete overrides.overrides[key];delete overrides.checked[key];}
         else{const o=cleanOverride(b.override);if(!o)return json(res,400,{error:'Dữ liệu sửa chưa hợp lệ'});overrides.overrides[key]=o;delete overrides.checked[key];}
         try{await commitOverrides();}
