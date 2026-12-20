@@ -102,7 +102,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       <div class="filters">
         <select id="rSubject"><option value="hoa">Hóa học</option><option value="sinh">Sinh học</option><option value="">Cả hai môn</option></select>
         <select id="rTopic"></select>
-        <select id="rPart"><option value="">Tất cả phần</option><option value="mcq">Trắc nghiệm</option><option value="tf">Đúng / Sai</option><option value="short">Trả lời ngắn</option></select>
+        <select id="rPart"><option value="">Tất cả phần</option><option value="mcq">Trắc nghiệm</option><option value="calc">Tính toán (Amino acid)</option><option value="tf">Đúng / Sai</option><option value="short">Trả lời ngắn</option></select>
       </div>
       <div class="chips" id="rStatus" style="margin-top:12px">
         <button class="chip on" data-v="" type="button">Tất cả</button>
@@ -126,7 +126,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       <div class="filters">
         <input id="search" type="search" placeholder="Tìm câu theo chữ…" style="grid-column:span 2">
         <select id="fSubject"><option value="">Tất cả môn</option><option value="hoa">Hóa học</option><option value="sinh">Sinh học</option></select>
-        <select id="fPart"><option value="">Tất cả phần</option><option value="mcq">Trắc nghiệm</option><option value="tf">Đúng / Sai</option><option value="short">Trả lời ngắn</option></select>
+        <select id="fPart"><option value="">Tất cả phần</option><option value="mcq">Trắc nghiệm</option><option value="calc">Tính toán (Amino acid)</option><option value="tf">Đúng / Sai</option><option value="short">Trả lời ngắn</option></select>
       </div>
       <p class="note" id="countNote"></p>
       <div id="searchList"></div>
@@ -141,7 +141,8 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
   function isDeleted(e){return !!deleted[e.key]}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function norm(s){return String(s||'').normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim()}
-  function partName(p){return p==='mcq'?'Trắc nghiệm':p==='tf'?'Đúng / Sai':'Trả lời ngắn'}
+  function partName(p){return p==='calc'?'Tính toán':p==='mcq'?'Trắc nghiệm':p==='tf'?'Đúng / Sai':'Trả lời ngắn'}
+  function partMatch(e,part){return !part||(part==='calc'?!!e.orig.calc:e.part===part)}
   function subName(s){return s==='hoa'?'Hóa':'Sinh'}
   function buildList(bank){
     var list=[];
@@ -152,6 +153,11 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
         var occ=seen[base]||0;seen[base]=occ+1;
         list.push({key:base+'|'+occ,subject:g[0],part:g[1],topic:q.topic||'Sinh học',orig:q});
       });
+    });
+    list.sort(function(a,b){
+      if(a.subject!==b.subject)return a.subject==='hoa'?-1:1;
+      var sa=a.orig.src||a.orig.n||9999,sb=b.orig.src||b.orig.n||9999;
+      return sa-sb;
     });
     return list;
   }
@@ -203,6 +209,8 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       '<div class="qhead"><span class="num">Câu '+num+'</span>'+
       '<span class="tag">'+subName(e.subject)+'</span><span class="tag">'+esc(e.topic)+'</span>'+
       '<span class="tag">'+partName(e.part)+'</span>'+
+      (e.orig.src?'<span class="tag">Câu gốc '+e.orig.src+'</span>':'')+
+      (e.orig.calc?'<span class="tag">Tính toán</span>':'')+
       (isEdited?'<span class="tag edited">Đã sửa</span>':'')+
       (isChecked?'<span class="tag done">✓ Đã kiểm tra</span>':'')+
       (del?'<span class="tag deleted">Đã xóa</span>':'')+'</div>'+
@@ -240,7 +248,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     return questions.filter(function(e){
       if(sub&&e.subject!==sub)return false;
       if(topic&&e.topic!==topic)return false;
-      if(part&&e.part!==part)return false;
+      if(!partMatch(e,part))return false;
       if(statusFilter==='deleted'){if(!isDeleted(e))return false}
       else if(isDeleted(e))return false;
       if(statusFilter==='checked'&&!checked[e.key])return false;
@@ -311,7 +319,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     stats();
     var base=questions.filter(function(e){
       var sub=$('rSubject').value,topic=$('rTopic').value,part=$('rPart').value;
-      return !isDeleted(e)&&(!sub||e.subject===sub)&&(!topic||e.topic===topic)&&(!part||e.part===part);
+      return !isDeleted(e)&&(!sub||e.subject===sub)&&(!topic||e.topic===topic)&&partMatch(e,part);
     });
     var done=base.filter(function(e){return checked[e.key]}).length;
     $('rBar').style.width=(base.length?Math.round(done/base.length*100):0)+'%';
@@ -325,10 +333,10 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     var kw=norm($('search').value),sub=$('fSubject').value,part=$('fPart').value;
     var hits=questions.filter(function(e){
       if(sub&&e.subject!==sub)return false;
-      if(part&&e.part!==part)return false;
+      if(!partMatch(e,part))return false;
       if(!kw)return true;
       var q=effective(e);
-      return norm(e.topic+' '+q.stem+' '+JSON.stringify(q.options||q.items||'')).indexOf(kw)>=0;
+      return norm(e.topic+' câu gốc '+(e.orig.src||'')+' '+q.stem+' '+JSON.stringify(q.options||q.items||'')).indexOf(kw)>=0;
     });
     $('countNote').textContent='Tìm thấy '+hits.length+' câu'+(hits.length>60?', hiện 60 câu đầu. Gõ thêm chữ để lọc.':'');
     $('searchList').innerHTML=hits.slice(0,60).map(function(e,i){return cardHTML(e,i+1)}).join('')||'<p class="note">Không có câu nào khớp.</p>';
@@ -350,7 +358,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       ($('rTopic').value?' — '+$('rTopic').value:'')+
       ($('rPart').value?' — '+partName($('rPart').value).toUpperCase():'');
     return head+'\n'+hits.map(function(e,i){
-      return (i+1)+'. '+answerPlain(e,effective(e))+(overrides[e.key]?' (đã sửa)':'')+(isDeleted(e)?' (đã xóa)':'');
+      return (e.orig.src?('Câu gốc '+e.orig.src):(i+1))+'. '+answerPlain(e,effective(e))+(overrides[e.key]?' (đã sửa)':'')+(isDeleted(e)?' (đã xóa)':'');
     }).join('\n')+'\n';
   }
   $('copyBtn').onclick=function(){
