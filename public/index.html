@@ -6147,5 +6147,68 @@ newExam("demo", "setup");
   window.addEventListener('focus', checkReloadVersion);
 })();
 </script>
+
+<script>
+/* ===== Popup thông báo riêng/chung từ admin ===== */
+(function(){
+  var queue=[],showing=false,checking=false,seen={};
+  function uid(){
+    var id=localStorage.getItem('uid')||'';
+    if(!id){id='u-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('uid',id)}
+    return id;
+  }
+  function headers(){
+    var h={'X-Device-Id':uid()};
+    try{
+      var profile=JSON.parse(localStorage.getItem('googleProfile')||'null');
+      var token=localStorage.getItem('sessionToken')||'';
+      if(profile&&profile.sub&&token)h.Authorization='Bearer '+token;
+    }catch(e){}
+    return h;
+  }
+  function showNext(){
+    if(showing||!queue.length)return;
+    showing=true;
+    var n=queue.shift();
+    var wrap=document.createElement('div');
+    wrap.setAttribute('role','alertdialog');
+    wrap.setAttribute('aria-live','assertive');
+    wrap.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483646;width:min(92vw,520px);background:#fff;border:3px solid '+(n.kind==='broadcast'?'#7c3aed':'#f59e0b')+';border-radius:20px;box-shadow:0 22px 60px rgba(8,42,94,.38);padding:18px;color:#10233f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;animation:adminNotiPop .28s ease-out';
+    var style=document.createElement('style');
+    style.textContent='@keyframes adminNotiPop{0%{transform:translateX(-50%) translateY(-18px) scale(.96)}55%{transform:translateX(-50%) translateY(3px) scale(1.015)}100%{transform:translateX(-50%) translateY(0) scale(1)}}';
+    wrap.appendChild(style);
+    var title=document.createElement('div');
+    title.style.cssText='font-size:21px;font-weight:900;line-height:1.35;margin-bottom:9px';
+    title.textContent=n.kind==='broadcast'?'📣 Thông báo chung từ admin':'🔔 Thông báo từ admin';
+    var body=document.createElement('div');
+    body.style.cssText='font-size:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere';
+    body.textContent=String(n.message||'');
+    var btn=document.createElement('button');
+    btn.type='button';btn.textContent='Đã hiểu';
+    btn.style.cssText='display:block;width:100%;margin-top:16px;border:0;border-radius:13px;padding:13px 18px;background:'+(n.kind==='broadcast'?'#7c3aed':'#d97706')+';color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;min-height:50px';
+    btn.onclick=function(){wrap.remove();showing=false;showNext()};
+    wrap.appendChild(title);wrap.appendChild(body);wrap.appendChild(btn);
+    document.body.appendChild(wrap);
+    try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch(e){}
+    setTimeout(function(){try{btn.focus({preventScroll:true})}catch(e){}},80);
+  }
+  function check(){
+    if(checking)return;checking=true;
+    fetch('/api/notifications',{headers:headers(),cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('notifications');return r.json()})
+      .then(function(d){
+        (d.notifications||[]).forEach(function(n){
+          if(!n||!n.id||seen[n.id])return;
+          seen[n.id]=1;queue.push(n);
+        });
+        showNext();
+      }).catch(function(){}).then(function(){checking=false});
+  }
+  check();
+  setInterval(check,4000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+  window.addEventListener('focus',check);
+})();
+</script>
 </body>
 </html>

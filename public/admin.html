@@ -80,6 +80,16 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
 .reset-web .btn{width:100%;margin-top:12px;background:#d97706;color:#fff;font-size:17px}
 .reset-web .btn:hover:not(:disabled){background:#b45309}
 #forceReloadStatus{margin:10px 0 0;font-weight:800}
+.noti-all{border:2px solid #7c3aed;background:#f5f3ff;border-radius:14px;padding:15px;margin-bottom:14px}
+.noti-all h3{margin:0 0 6px;font-size:19px}.noti-all p{margin:0;color:#475569;line-height:1.55}
+.noti-all .btn{width:100%;margin-top:12px;background:#7c3aed;color:#fff;font-size:17px}
+.noti-all .btn:hover:not(:disabled){background:#6d28d9}
+.noti-btn{background:#fff7ed;color:#c2410c;border:1.5px solid #fdba74}
+.noti-modal{position:fixed;inset:0;z-index:100;background:rgba(8,42,94,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.noti-box{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:20px;box-shadow:0 24px 70px rgba(8,42,94,.35)}
+.noti-box h3{margin:0 0 6px;font-size:21px}.noti-box textarea{min-height:120px}
+.noti-count{text-align:right;color:#64748b;font-size:13px;font-weight:700;margin-top:5px}
+#notiStatus{margin:10px 0 0;font-weight:800}
 @media(max-width:560px){.tabs{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:10px 4px}.stat b{font-size:22px}.stat span{font-size:12px}.htitle b{font-size:16px}}
 </style>
 </head>
@@ -154,6 +164,11 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
         <button class="btn" id="forceReloadBtn" type="button">↻ Reset web — bắt mọi người tải bản mới</button>
         <p id="forceReloadStatus" aria-live="polite"></p>
       </div>
+      <div class="noti-all">
+        <h3>Thông báo chung</h3>
+        <p>Gửi popup tới tất cả người đang mở web. Mỗi người chỉ hiện một lần; người vào sau trong 2 phút vẫn nhận được.</p>
+        <button class="btn" id="notifyAllBtn" type="button">📣 Gửi thông báo chung</button>
+      </div>
       <div class="filters">
         <input id="uSearch" type="search" placeholder="Tìm người dùng theo tên…" style="grid-column:span 2">
         <select id="uSubject"><option value="">Tất cả môn</option><option value="Hóa học">Hóa học</option><option value="Sinh học">Sinh học</option></select>
@@ -164,6 +179,20 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     </section>
   </div>
 </main>
+<div class="noti-modal" id="notiModal" hidden role="dialog" aria-modal="true" aria-labelledby="notiTitle">
+  <div class="noti-box">
+    <h3 id="notiTitle">🔔 Gửi thông báo</h3>
+    <p class="note" id="notiRecipient"></p>
+    <label for="notiMessage">Nội dung</label>
+    <textarea id="notiMessage" maxlength="300" placeholder="Nhập nội dung troll vui…"></textarea>
+    <div class="noti-count"><span id="notiCount">0</span>/300</div>
+    <p id="notiStatus" aria-live="polite"></p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost" id="notiCancel" type="button" style="flex:1">Huỷ</button>
+      <button class="btn" id="notiSend" type="button" style="flex:2">Gửi thông báo</button>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -524,7 +553,8 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       (online.map(function(o){
         return '<article class="q"><div class="uhead"><span class="dot"></span>'+
           (o.picture?'<img src="'+esc(o.picture)+'" alt="">':'')+'<b>'+esc(o.name)+'</b>'+authTag(o.authType)+'</div>'+
-          '<div class="note" style="margin-top:7px">Đang ở: <b>'+esc(o.page)+'</b> · Cập nhật '+ago(o.at)+' ('+fmtDT(o.at)+')</div></article>';
+          '<div class="note" style="margin-top:7px">Đang ở: <b>'+esc(o.page)+'</b> · Cập nhật '+ago(o.at)+' ('+fmtDT(o.at)+')</div>'+
+          '<div class="qact"><button class="btn noti-btn notifyBtn" data-target="'+esc(o.target||'')+'" data-name="'+esc(o.name)+'" type="button">🔔 Gửi noti</button></div></article>';
       }).join('')||'<p class="note">Chưa có ai online.</p>')+
       '<h3>Đã làm bài ('+users.length+' người)</h3>'+
       (users.map(function(u){
@@ -534,6 +564,9 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
           '<div class="note" style="margin-top:7px">'+u.count+' lần nộp · Điểm cao nhất <b>'+u.best+'/10</b> · Gần nhất '+fmtDT(u.lastAt)+'</div>'+
           '<div class="qact"><button class="btn userBtn" data-key="'+esc(u.key)+'" type="button">Xem lịch sử riêng</button></div></article>';
       }).join('')||'<p class="note">Chưa có ai nộp bài.</p>');
+    Array.prototype.forEach.call($('uMain').querySelectorAll('.notifyBtn'),function(b){
+      b.onclick=function(){openNoti(b.getAttribute('data-target'),b.getAttribute('data-name'),false)};
+    });
     Array.prototype.forEach.call($('uMain').querySelectorAll('.userBtn'),function(b){
       b.onclick=function(){openUserKey=b.getAttribute('data-key');openAttempt=null;renderUsers();window.scrollTo({top:0,behavior:'smooth'})};
     });
@@ -548,6 +581,39 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       };
     });
   }
+  var notiTarget='',notiAll=false;
+  function openNoti(target,name,all){
+    notiTarget=target||'';notiAll=!!all;
+    $('notiTitle').textContent=all?'📣 Gửi thông báo chung':'🔔 Gửi noti riêng';
+    $('notiRecipient').textContent=all?'Popup sẽ hiện cho tất cả người đang mở web.':'Popup chỉ hiện cho: '+name;
+    $('notiMessage').value='';$('notiCount').textContent='0';$('notiStatus').innerHTML='';
+    $('notiSend').disabled=false;$('notiSend').textContent=all?'Gửi cho tất cả':'Gửi noti';
+    $('notiModal').hidden=false;
+    setTimeout(function(){$('notiMessage').focus()},50);
+  }
+  function closeNoti(){$('notiModal').hidden=true}
+  $('notifyAllBtn').onclick=function(){openNoti('','',true)};
+  $('notiCancel').onclick=closeNoti;
+  $('notiModal').addEventListener('click',function(e){if(e.target===this)closeNoti()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('notiModal').hidden)closeNoti()});
+  $('notiMessage').addEventListener('input',function(){$('notiCount').textContent=String(this.value.length)});
+  $('notiSend').onclick=function(){
+    var btn=this,message=$('notiMessage').value.trim(),status=$('notiStatus');
+    if(!message){status.innerHTML='<span class="err">Nhập nội dung trước đã.</span>';$('notiMessage').focus();return}
+    btn.disabled=true;btn.textContent='Đang gửi…';status.innerHTML='';
+    post(notiAll?'/api/admin/notify-all':'/api/admin/notify',
+      notiAll?{message:message}:{target:notiTarget,message:message}).then(function(d){
+      status.innerHTML='<span class="ok">'+(notiAll?
+        'Đã gửi thông báo chung. Đang có '+(d.online||0)+' người online.':
+        'Đã gửi noti cho '+esc(d.recipient||'người dùng')+'.')+'</span>';
+      $('notiMessage').value='';$('notiCount').textContent='0';
+      btn.textContent=notiAll?'Gửi tiếp cho tất cả':'Gửi tiếp';
+      loadUsers();
+    }).catch(function(e){
+      status.innerHTML='<span class="err">Chưa gửi được: '+esc(e.message)+'</span>';
+      btn.textContent=notiAll?'Gửi cho tất cả':'Gửi noti';
+    }).then(function(){btn.disabled=false});
+  };
   $('uRefresh').onclick=loadUsers;
   $('forceReloadBtn').onclick=function(){
     var btn=this,status=$('forceReloadStatus');
