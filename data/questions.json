@@ -10,7 +10,8 @@
      "Tristearin.",
      "Alanine."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 1
    },
    {
     "topic": "Amino acid",
@@ -21,7 +22,8 @@
      "H₂N–CH₂–CH₂–CH(NH₃⁺)–COO⁻.",
      "H₂N–CH₂–OH."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 2
    },
    {
     "topic": "Amino acid",
@@ -32,7 +34,8 @@
      "10.",
      "18."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 3
    },
    {
     "topic": "Amino acid",
@@ -43,7 +46,8 @@
      "2 và 1.",
      "2 và 2."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 4
    },
    {
     "topic": "Amino acid",
@@ -54,7 +58,8 @@
      "2.",
      "1."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 5
    },
    {
     "topic": "Amino acid",
@@ -65,7 +70,8 @@
      "alanine.",
      "glycine."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 6
    },
    {
     "topic": "Amino acid",
@@ -76,7 +82,8 @@
      "3.",
      "1."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 7
    },
    {
     "topic": "Amino acid",
@@ -87,7 +94,8 @@
      "Valine.",
      "Lysine."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 8
    },
    {
     "topic": "Amino acid",
@@ -98,7 +106,8 @@
      "Aniline.",
      "Alanine."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 9
    },
    {
     "topic": "Amino acid",
@@ -109,7 +118,8 @@
      "α,ε-diaminocaproic acid.",
      "Lysine."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 10
    },
    {
     "topic": "Amino acid",
@@ -120,7 +130,8 @@
      "propan-2-amine và aminoethanoic acid.",
      "propan-2-amine và 2-aminopropanoic acid."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 11
    },
    {
     "topic": "Amino acid",
@@ -131,7 +142,8 @@
      "Glycine.",
      "Methylamine."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 12
    },
    {
     "topic": "Amino acid",
@@ -142,7 +154,8 @@
      "thể rắn.",
      "thể rắn và lỏng."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 13
    },
    {
     "topic": "Amino acid",
@@ -153,7 +166,8 @@
      "Phản ứng trùng ngưng.",
      "Phản ứng thuỷ phân."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 14
    },
    {
     "topic": "Amino acid",
@@ -164,7 +178,8 @@
      "alcohol trong môi trường acid mạnh.",
      "Cu(OH)₂, loại phản ứng màu biuret."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 15
    },
    {
     "topic": "Amino acid",
@@ -175,7 +190,8 @@
      "HCl.",
      "CH₃NH₂."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 16
    },
    {
     "topic": "Amino acid",
@@ -186,7 +202,8 @@
      "CH₃–CH(NH₃⁺)–COO⁻.",
      "HOOC–[CH₂]₂–CH(NH₃⁺)–COO⁻."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 17
    },
    {
     "topic": "Amino acid",
@@ -197,7 +214,8 @@
      "CH₃–CH(NH₂)–COO⁻.",
      "CH₃–CH(NH₃⁺)–COOH."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 18
    },
    {
     "topic": "Amino acid",
@@ -208,7 +226,8 @@
      "Dung dịch alanine.",
      "Dung dịch valine."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 19
    },
    {
     "topic": "Amino acid",
@@ -219,7 +238,8 @@
      "Alanine.",
      "Glycine."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 20
    },
    {
     "topic": "Amino acid",
@@ -230,7 +250,8 @@
      "α-aminoglutaric acid.",
      "α,ε-diaminocaproic acid."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 21
    },
    {
     "topic": "Amino acid",
@@ -241,7 +262,8 @@
      "Aniline.",
      "Glucose."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 22
    },
    {
     "topic": "Amino acid",
@@ -252,7 +274,8 @@
      "Alanine.",
      "Valine."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 23
    },
    {
     "topic": "Amino acid",
@@ -263,7 +286,8 @@
      "HCl.",
      "Na₂SO₄."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 24
    },
    {
     "topic": "Amino acid",
@@ -274,7 +298,8 @@
      "CH₃NH₂ và H₂NCH₂COOH.",
      "ClH₃NCH₂COOC₂H₅ và H₂NCH₂COOC₂H₅."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 25
    },
    {
     "topic": "Amino acid",
@@ -285,7 +310,9 @@
      "25,55.",
      "18,40."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 31,
+    "calc": true
    },
    {
     "topic": "Amino acid",
@@ -296,7 +323,9 @@
      "8,92.",
      "10,04."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 32,
+    "calc": true
    },
    {
     "topic": "Amino acid",
@@ -307,7 +336,9 @@
      "4,50.",
      "5,25."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 33,
+    "calc": true
    },
    {
     "topic": "Amino acid",
@@ -318,7 +349,9 @@
      "16,9.",
      "18,5."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 34,
+    "calc": true
    },
    {
     "topic": "Amino acid",
@@ -329,7 +362,9 @@
      "11,10.",
      "16,65."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 35,
+    "calc": true
    },
    {
     "topic": "Amino acid",
@@ -340,7 +375,9 @@
      "1,96.",
      "2,28."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 36,
+    "calc": true
    },
    {
     "topic": "Peptide",
@@ -351,7 +388,8 @@
      "Trong phân tử peptide mạch hở, số liên kết peptide bao giờ cũng bằng gốc α-amino acid.",
      "Trong phân tử peptide mạch hở chứa n gốc α-amino acid, số liên kết peptide bằng (n-1)."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 37
    },
    {
     "topic": "Peptide",
@@ -362,7 +400,8 @@
      "H₂NCH₂CH₂CONHCH₂CH₂COOH.",
      "H₂NCH₂CH₂CONHCH₂COOH."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 38
    },
    {
     "topic": "Peptide",
@@ -373,7 +412,8 @@
      "Gly-Ala.",
      "Gly-Ala-Gly."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 39
    },
    {
     "topic": "Peptide",
@@ -384,7 +424,8 @@
      "Gly-Ala-Ala.",
      "Gly-Ala."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 40
    },
    {
     "topic": "Peptide",
@@ -395,7 +436,8 @@
      "3.",
      "1."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 41
    },
    {
     "topic": "Peptide",
@@ -406,7 +448,8 @@
      "1.",
      "2."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 42
    },
    {
     "topic": "Peptide",
@@ -417,7 +460,8 @@
      "NO₂.",
      "CHO."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 43
    },
    {
     "topic": "Peptide",
@@ -428,7 +472,8 @@
      "Val và Gly.",
      "Ala và Val."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 44
    },
    {
     "topic": "Peptide",
@@ -439,7 +484,8 @@
      "Ala và Gly.",
      "Lys và Ala."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 45
    },
    {
     "topic": "Peptide",
@@ -450,7 +496,8 @@
      "4.",
      "6."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 46
    },
    {
     "topic": "Peptide",
@@ -461,7 +508,8 @@
      "Ala-Gly.",
      "Ala-Val."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 47
    },
    {
     "topic": "Peptide",
@@ -472,7 +520,8 @@
      "Gly-Val-Val.",
      "Ala-Val-Val."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 48
    },
    {
     "topic": "Peptide",
@@ -483,7 +532,8 @@
      "Gly-Gly-Ala-Val.",
      "Gly-Ala-Glu."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 49
    },
    {
     "topic": "Peptide",
@@ -494,7 +544,8 @@
      "Phản ứng ester hoá.",
      "Phản ứng thủy phân trong môi trường base."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 50
    },
    {
     "topic": "Peptide",
@@ -505,7 +556,8 @@
      "NaCl.",
      "NaNO₃."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 51
    },
    {
     "topic": "Peptide",
@@ -516,7 +568,8 @@
      "Ala-Gly-Gly.",
      "Gly-Ala-Gly."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 52
    },
    {
     "topic": "Peptide",
@@ -527,7 +580,8 @@
      "Dung dịch HCl.",
      "Dung dịch NaOH."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 53
    },
    {
     "topic": "Peptide",
@@ -538,7 +592,8 @@
      "Methylamine.",
      "Methyl formate."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 54
    },
    {
     "topic": "Peptide",
@@ -549,7 +604,8 @@
      "5.",
      "2."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 55
    },
    {
     "topic": "Peptide",
@@ -560,7 +616,8 @@
      "Ala.",
      "Gly-Ala."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 56
    },
    {
     "topic": "Peptide",
@@ -571,7 +628,8 @@
      "H₃N+-CH₂-COOHCl–, H₃N+-CH(CH₃)-COOHCl–.",
      "H₂N-CH₂-COOH, H₂N-CH(CH₃)-COOH."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 57
    },
    {
     "topic": "Protein – enzyme",
@@ -582,7 +640,8 @@
      "các loại đường.",
      "tinh bột."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 65
    },
    {
     "topic": "Protein – enzyme",
@@ -593,7 +652,8 @@
      "Fibroin.",
      "Hemoglobin."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 66
    },
    {
     "topic": "Protein – enzyme",
@@ -604,7 +664,8 @@
      "carboxylic acid.",
      "β-amino acid."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 67
    },
    {
     "topic": "Protein – enzyme",
@@ -615,7 +676,8 @@
      "Cellulose.",
      "Protein."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 68
    },
    {
     "topic": "Protein – enzyme",
@@ -626,7 +688,8 @@
      "tinh bột.",
      "saccharose."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 69
    },
    {
     "topic": "Protein – enzyme",
@@ -637,7 +700,8 @@
      "sự phân hủy protein.",
      "sự đông tụ protein."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 70
    },
    {
     "topic": "Protein – enzyme",
@@ -648,7 +712,8 @@
      "(1) kết tủa màu trắng, (2) tím.",
      "(1) kết tủa màu vàng, (2) tím."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 71
    },
    {
     "topic": "Protein – enzyme",
@@ -659,7 +724,8 @@
      "(1) chuỗi polypeptide; (2) amino acid.",
      "(1) amino acid; (2) chuỗi polypeptide."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 72
    },
    {
     "topic": "Protein – enzyme",
@@ -670,7 +736,8 @@
      "dung dịch NaOH.",
      "dung dịch HCl."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 73
    },
    {
     "topic": "Protein – enzyme",
@@ -681,7 +748,8 @@
      "phản ứng màu biuret.",
      "phản ứng thủy phân protein."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 74
    },
    {
     "topic": "Protein – enzyme",
@@ -692,7 +760,8 @@
      "Tốc độ phản ứng có xúc tác enzyme thường nhanh hơn nhiều lần so với với xúc tác hóa học.",
      "Tốc độ phản ứng có xúc tác enzyme thường chậm hơn nhiều lần so với với xúc tác hóa học."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 75
    },
    {
     "topic": "Protein – enzyme",
@@ -703,7 +772,8 @@
      "Các peptide (trừ dipeptide) cho phản ứng màu biuret với Cu(OH)₂, HNO₃.",
      "Phản ứng màu biuret dùng để nhận biết sự có mặt của tinh bột và protein."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 76
    },
    {
     "topic": "Polymer",
@@ -714,7 +784,8 @@
      "Poly(vinyl acetate).",
      "Polyethylene."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 82
    },
    {
     "topic": "Polymer",
@@ -725,7 +796,8 @@
      "CO₂.",
      "CH₄."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 83
    },
    {
     "topic": "Polymer",
@@ -736,7 +808,8 @@
      "Poly(methyl methacrylate).",
      "Polyacrylonitrile."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 84
    },
    {
     "topic": "Polymer",
@@ -747,7 +820,8 @@
      "Polyisoprene.",
      "Nylon-6,6."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 85
    },
    {
     "topic": "Polymer",
@@ -758,7 +832,8 @@
      "Polybuta-1,3-diene.",
      "Nylon-6,6."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 86
    },
    {
     "topic": "Polymer",
@@ -769,7 +844,8 @@
      "Poly(ethylene terephthalate).",
      "polycaproamide."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 87
    },
    {
     "topic": "Polymer",
@@ -780,7 +856,8 @@
      "Polystyrene.",
      "Poly(vinyl chloride)."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 88
    },
    {
     "topic": "Polymer",
@@ -791,7 +868,8 @@
      "CH₂=CH-CH=CH₂.",
      "CH₂=CH-Cl."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 89
    },
    {
     "topic": "Polymer",
@@ -802,7 +880,8 @@
      "polystyrene.",
      "poly(vinyl chloride)."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 90
    },
    {
     "topic": "Polymer",
@@ -813,7 +892,8 @@
      "CH₂=CHCl.",
      "CH₃-CH₃."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 91
    },
    {
     "topic": "Polymer",
@@ -824,7 +904,8 @@
      "polyethylene.",
      "polystyrene."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 92
    },
    {
     "topic": "Polymer",
@@ -836,7 +917,8 @@
      "−CH₂−CH₂−."
     ],
     "answer": "D",
-    "keyStem": "Một polymer Y có cấu tạo mạch như hình dưới. Công thức một mắt xích của polymer Y là"
+    "keyStem": "Một polymer Y có cấu tạo mạch như hình dưới. Công thức một mắt xích của polymer Y là",
+    "src": 93
    },
    {
     "topic": "Polymer",
@@ -847,7 +929,8 @@
      "Poly(vinyl chloride).",
      "Cellulose."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 94
    },
    {
     "topic": "Polymer",
@@ -858,7 +941,8 @@
      "PVC.",
      "cao su lưu hóa."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 95
    },
    {
     "topic": "Polymer",
@@ -869,7 +953,8 @@
      "Amylopectin.",
      "Polyethylene."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 96
    },
    {
     "topic": "Polymer",
@@ -880,7 +965,8 @@
      "Tinh bột.",
      "Polyethylene."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 97
    },
    {
     "topic": "Polymer",
@@ -891,7 +977,8 @@
      "3.",
      "4."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 98
    },
    {
     "topic": "Polymer",
@@ -902,7 +989,8 @@
      "propene.",
      "isoprene."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 99
    },
    {
     "topic": "Polymer",
@@ -913,7 +1001,8 @@
      "C₆H₅CH=CH₂.",
      "CH₃COOCH=CH₂."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 100
    },
    {
     "topic": "Polymer",
@@ -924,7 +1013,8 @@
      "CH₃COO-CH=CH₂.",
      "CH₂=CH-COO-CH₃."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 101
    },
    {
     "topic": "Polymer",
@@ -935,7 +1025,8 @@
      "Poly(ethylene terephthalate).",
      "Nylon-6,6."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 102
    },
    {
     "topic": "Polymer",
@@ -946,7 +1037,8 @@
      "(1), (3) và (5).",
      "(3), (4) và (5)."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 103
    },
    {
     "topic": "Polymer",
@@ -957,7 +1049,8 @@
      "PS.",
      "Nylon-6,6."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 104
    },
    {
     "topic": "Polymer",
@@ -968,7 +1061,8 @@
      "Polystyrene.",
      "Poly(methyl methacrylate)."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 105
    },
    {
     "topic": "Polymer",
@@ -979,7 +1073,8 @@
      "Poly(hexamethylene adipamide).",
      "Polybuta-1,3-diene."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 106
    },
    {
     "topic": "Polymer",
@@ -990,7 +1085,8 @@
      "(1), (3), (5).",
      "(3), (4), (5)."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 107
    },
    {
     "topic": "Polymer",
@@ -1001,7 +1097,8 @@
      "Tinh bột, cellulose là polymer thiên nhiên.",
      "Các loại tơ như: tơ tằm, nylon-6,6,… đều là polymer thiên nhiên."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 108
    },
    {
     "topic": "Vật liệu polymer",
@@ -1012,7 +1109,8 @@
      "Poly(hexamethylene adipamide).",
      "Poly(ethylene terephthalate)."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 115
    },
    {
     "topic": "Vật liệu polymer",
@@ -1023,7 +1121,8 @@
      "Styrene.",
      "Vinyl chloride."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 116
    },
    {
     "topic": "Vật liệu polymer",
@@ -1034,7 +1133,8 @@
      "Polyisoprene.",
      "Poly(urea-formaldehyde)."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 117
    },
    {
     "topic": "Vật liệu polymer",
@@ -1045,7 +1145,8 @@
      "polyethylene.",
      "poly(vinyl chloride)."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 118
    },
    {
     "topic": "Vật liệu polymer",
@@ -1056,7 +1157,8 @@
      "CH₃CH=CH₂.",
      "C₆H₅OH và HCHO."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 119
    },
    {
     "topic": "Vật liệu polymer",
@@ -1067,7 +1169,8 @@
      "Vinyl acetate.",
      "Propylene."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 120
    },
    {
     "topic": "Vật liệu polymer",
@@ -1078,7 +1181,8 @@
      "CH₂=CH₂.",
      "CH₂=CHCH₃."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 121
    },
    {
     "topic": "Vật liệu polymer",
@@ -1089,7 +1193,8 @@
      "polyethylene.",
      "polypropylene."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 122
    },
    {
     "topic": "Vật liệu polymer",
@@ -1100,7 +1205,8 @@
      "Poly(vinyl chloride).",
      "Polycaproamide."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 123
    },
    {
     "topic": "Vật liệu polymer",
@@ -1111,7 +1217,8 @@
      "PS.",
      "PPF."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 124
    },
    {
     "topic": "Vật liệu polymer",
@@ -1122,7 +1229,8 @@
      "PVC.",
      "PS."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 125
    },
    {
     "topic": "Vật liệu polymer",
@@ -1133,7 +1241,8 @@
      "HCOOH trong môi trường acid.",
      "HCHO trong môi trường acid."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 126
    },
    {
     "topic": "Vật liệu polymer",
@@ -1144,7 +1253,8 @@
      "Cellulose, poly(phenol formaldehyde), polyacrylonitrile.",
      "Poly(methyl methacrylate), polyethylene, poly(hexamethylene adipamide)"
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 127
    },
    {
     "topic": "Vật liệu polymer",
@@ -1155,7 +1265,8 @@
      "Polyacrylonitrile.",
      "Cellulose."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 128
    },
    {
     "topic": "Vật liệu polymer",
@@ -1166,7 +1277,8 @@
      "Polyethylene.",
      "Thủy tinh hữu cơ."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 129
    },
    {
     "topic": "Vật liệu polymer",
@@ -1177,7 +1289,8 @@
      "Polyethylene.",
      "Polybuta-1,3-diene."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 130
    },
    {
     "topic": "Vật liệu polymer",
@@ -1188,7 +1301,8 @@
      "3.",
      "4."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 131
    },
    {
     "topic": "Vật liệu polymer",
@@ -1199,7 +1313,8 @@
      "Một số vật liệu composite chỉ là polymer.",
      "Vật liệu composite chứa polymer và các thành phần khác."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 132
    },
    {
     "topic": "Vật liệu polymer",
@@ -1210,7 +1325,8 @@
      "Chất dẻo là những polymer có tính dẻo.",
      "Chất dẻo là những polymer có khối lượng phân tử rất lớn."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 133
    },
    {
     "topic": "Vật liệu polymer",
@@ -1221,7 +1337,8 @@
      "Trùng hợp methyl methacrylate.",
      "Trùng ngưng hexamethylenediamine với adipic acid. ( CH 2 − C H ) n"
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 134
    },
    {
     "topic": "Vật liệu polymer",
@@ -1233,7 +1350,8 @@
      "Poly(vinyl chloride)."
     ],
     "answer": "C",
-    "keyStem": "Polymer nào sau đây có công thức cấu tạo như hình dưới?"
+    "keyStem": "Polymer nào sau đây có công thức cấu tạo như hình dưới?",
+    "src": 135
    },
    {
     "topic": "Vật liệu polymer",
@@ -1244,7 +1362,8 @@
      "CH₂=CH-CN.",
      "CH₂=CH-CH=CH₂."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 136
    },
    {
     "topic": "Vật liệu polymer",
@@ -1255,7 +1374,8 @@
      "−NH− trong phân tử.",
      "−CH(CN)− trong phân tử."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 137
    },
    {
     "topic": "Vật liệu polymer",
@@ -1267,7 +1387,8 @@
      "Tơ."
     ],
     "answer": "D",
-    "keyStem": "Cho polymer có cấu tạo như hình dưới. Polymer trên được dùng sản xuất loại vật liệu polymer nào sau đây?"
+    "keyStem": "Cho polymer có cấu tạo như hình dưới. Polymer trên được dùng sản xuất loại vật liệu polymer nào sau đây?",
+    "src": 138
    },
    {
     "topic": "Vật liệu polymer",
@@ -1278,7 +1399,8 @@
      "Tơ cellulose acetate.",
      "Tơ nylon-6,6."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 139
    },
    {
     "topic": "Vật liệu polymer",
@@ -1289,7 +1411,8 @@
      "thuộc loại tơ thiên nhiên.",
      "chứa các loại nguyên tố giống nhau ở trong phân tử."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 140
    },
    {
     "topic": "Vật liệu polymer",
@@ -1300,7 +1423,8 @@
      "Polyethylene.",
      "Poly(vinyl chloride)."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 141
    },
    {
     "topic": "Vật liệu polymer",
@@ -1311,7 +1435,8 @@
      "polymer thiên nhiên.",
      "polymer tổng hợp."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 142
    },
    {
     "topic": "Vật liệu polymer",
@@ -1322,7 +1447,8 @@
      "Tơ nylon-6,6.",
      "Tơ nylon-6."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 143
    },
    {
     "topic": "Vật liệu polymer",
@@ -1333,7 +1459,8 @@
      "polyester.",
      "tơ visco."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 144
    },
    {
     "topic": "Vật liệu polymer",
@@ -1344,7 +1471,8 @@
      "Tơ capron.",
      "Tơ cellulose acetate."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 145
    },
    {
     "topic": "Vật liệu polymer",
@@ -1355,7 +1483,8 @@
      "Tơ visco.",
      "Tơ cellulose acetate."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 146
    },
    {
     "topic": "Vật liệu polymer",
@@ -1366,7 +1495,8 @@
      "Tơ nylon-6,6.",
      "Tơ visco."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 147
    },
    {
     "topic": "Vật liệu polymer",
@@ -1377,7 +1507,8 @@
      "Tơ nylon-6,6.",
      "Tơ cellulose acetate."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 148
    },
    {
     "topic": "Vật liệu polymer",
@@ -1388,7 +1519,8 @@
      "Tơ nylon-6,6.",
      "Tơ capron."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 149
    },
    {
     "topic": "Vật liệu polymer",
@@ -1399,7 +1531,8 @@
      "Trùng hợp methyl methacrylate.",
      "Trùng ngưng hexamethylenediamine với adipic acid."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 150
    },
    {
     "topic": "Vật liệu polymer",
@@ -1410,7 +1543,8 @@
      "4.",
      "3."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 151
    },
    {
     "topic": "Vật liệu polymer",
@@ -1421,7 +1555,8 @@
      "Tơ nylon-6,6 và tơ capron.",
      "Tơ visco và tơ acetate."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 152
    },
    {
     "topic": "Vật liệu polymer",
@@ -1432,7 +1567,8 @@
      "sợi bông và tơ visco.",
      "tơ visco và tơ nylon-6."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 153
    },
    {
     "topic": "Vật liệu polymer",
@@ -1443,7 +1579,8 @@
      "3.",
      "4."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 154
    },
    {
     "topic": "Vật liệu polymer",
@@ -1454,7 +1591,8 @@
      "thành phần gồm vật liệu cốt và vật liệu nền là chất kết dính.",
      "khả năng kết dính khi thêm chất đóng rắn."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 155
    },
    {
     "topic": "Vật liệu polymer",
@@ -1465,7 +1603,8 @@
      "Tơ visco thuộc loại tơ thiên nhiên.",
      "Tơ acetate thuộc loại tơ bán tổng hợp."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 156
    },
    {
     "topic": "Vật liệu polymer",
@@ -1476,7 +1615,8 @@
      "Polyethylene và poly(vinyl chloride) là sản phẩm của phản ứng trùng ngưng.",
      "Tơ nylon–6,6 được điều chế từ hexamethylenediamine và acetic acid."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 157
    },
    {
     "topic": "Vật liệu polymer",
@@ -1487,7 +1627,8 @@
      "Tơ tằm thuộc loại tơ nhân tạo.",
      "Amylose có cấu trúc mạch phân nhánh."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 158
    },
    {
     "topic": "Vật liệu polymer",
@@ -1498,7 +1639,8 @@
      "Cao su lưu hóa có cấu trúc mạch không phân nhánh.",
      "Tơ nylon-6,6 được điều chế bằng phản ứng trùng hợp."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 159
    },
    {
     "topic": "Vật liệu polymer",
@@ -1509,7 +1651,8 @@
      "(CH₃)₂C=C=CH₂.",
      "CH₂=CHCH=CH₂."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 160
    },
    {
     "topic": "Vật liệu polymer",
@@ -1520,7 +1663,8 @@
      "Acrylonitrile.",
      "Styrene."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 161
    },
    {
     "topic": "Vật liệu polymer",
@@ -1531,7 +1675,8 @@
      "Buta-1,3-diene.",
      "2-methylbuta-1,3-diene. o"
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 162
    },
    {
     "topic": "Vật liệu polymer",
@@ -1543,7 +1688,8 @@
      "Polystyrene."
     ],
     "answer": "C",
-    "keyStem": "Phản ứng như hình dưới dùng để điều chế polymer nào sau đây?"
+    "keyStem": "Phản ứng như hình dưới dùng để điều chế polymer nào sau đây?",
+    "src": 163
    },
    {
     "topic": "Vật liệu polymer",
@@ -1554,7 +1700,8 @@
      "Cao su buna.",
      "Cao su buna-N."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 164
    },
    {
     "topic": "Vật liệu polymer",
@@ -1565,7 +1712,8 @@
      "2-metylbuta-1,3-diene.",
      "Buta-1,4-diene."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 165
    },
    {
     "topic": "Vật liệu polymer",
@@ -1576,7 +1724,8 @@
      "2.",
      "1."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 166
    },
    {
     "topic": "Vật liệu polymer",
@@ -1587,7 +1736,8 @@
      "Cao su buna-S.",
      "Cao su buna-N."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 167
    },
    {
     "topic": "Vật liệu polymer",
@@ -1598,7 +1748,8 @@
      "Polyethylene.",
      "Polybuta-1,3-diene."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 168
    },
    {
     "topic": "Vật liệu polymer",
@@ -1609,7 +1760,8 @@
      "CH₃–CH₂–C≡CH.",
      "CH₃–CH=CH–CH₃."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 169
    },
    {
     "topic": "Vật liệu polymer",
@@ -1620,7 +1772,8 @@
      "CH₂=CH-CH=CH₂, sulfur (S).",
      "CH₂=CH-CH=CH₂, CH₃-CH=CH₂."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 170
    },
    {
     "topic": "Vật liệu polymer",
@@ -1631,7 +1784,8 @@
      "Poly(vinyl chloride).",
      "Nylon-6,6."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 171
    },
    {
     "topic": "Vật liệu polymer",
@@ -1642,7 +1796,8 @@
      "cao su buna.",
      "cao su lưu hóa."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 172
    },
    {
     "topic": "Vật liệu polymer",
@@ -1653,7 +1808,8 @@
      "Buta-1,3-diene.",
      "2-chlorobuta-1,3-diene (chloroprene)."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 173
    },
    {
     "topic": "Thế điện cực",
@@ -1664,7 +1820,8 @@
      "Mn− ⇌ M + ne.",
      "M + ne ⇌ Mn−."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 179
    },
    {
     "topic": "Thế điện cực",
@@ -1676,7 +1833,8 @@
      "Fe₂+/Fe₃+."
     ],
     "answer": "A",
-    "keyStem": "Kí hiệu cặp oxi hoá − khử ứng với quá trình khử: Fe³⁺ + 1e ⇌ Fe²⁺ là"
+    "keyStem": "Kí hiệu cặp oxi hoá − khử ứng với quá trình khử: Fe³⁺ + 1e ⇌ Fe²⁺ là",
+    "src": 180
    },
    {
     "topic": "Thế điện cực",
@@ -1688,7 +1846,8 @@
      "Fe(OH)₃/Fe(OH)₂."
     ],
     "answer": "D",
-    "keyStem": "Kí hiệu cặp oxi hoá – khử tương ứng với quá trình khử: Fe(OH)₃ + 1e ⇌ Fe(OH)₂ + OH⁻ là"
+    "keyStem": "Kí hiệu cặp oxi hoá – khử tương ứng với quá trình khử: Fe(OH)₃ + 1e ⇌ Fe(OH)₂ + OH⁻ là",
+    "src": 181
    },
    {
     "topic": "Thế điện cực",
@@ -1699,7 +1858,8 @@
      "H₂SO₄ 1 M.",
      "NaCl 1 M."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 182
    },
    {
     "topic": "Thế điện cực",
@@ -1710,7 +1870,8 @@
      "AgNO₃ 1 M.",
      "HNO₃ 1 M."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 183
    },
    {
     "topic": "Thế điện cực",
@@ -1721,7 +1882,8 @@
      "2H+ + 2e ⇌ H₂.",
      "H ⇌ H+ + 1e."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 184
    },
    {
     "topic": "Thế điện cực",
@@ -1732,7 +1894,8 @@
      "Copper.",
      "Silver."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 185
    },
    {
     "topic": "Thế điện cực",
@@ -1743,7 +1906,8 @@
      "Al₃+/Al.",
      "Cl₂/2Cl−."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 186
    },
    {
     "topic": "Thế điện cực",
@@ -1754,7 +1918,8 @@
      "Ba₂+/Ba.",
      "Cu₂+/Cu."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 187
    },
    {
     "topic": "Thế điện cực",
@@ -1765,7 +1930,8 @@
      "Hg₂+/Hg.",
      "Cu₂+/Cu."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 188
    },
    {
     "topic": "Thế điện cực",
@@ -1776,7 +1942,8 @@
      "Na+/Na.",
      "Al₃+/Al."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 189
    },
    {
     "topic": "Thế điện cực",
@@ -1788,7 +1955,8 @@
      "Mg₂+/Mg."
     ],
     "answer": "B",
-    "keyStem": "Cho thứ tự sắp xếp các cặp oxi hoá − khử trong dãy điện hoá: Mg²⁺/Mg; H₂O/H₂, OH−; 2H+/H₂; Ag⁺/Ag. Cặp oxi hoá − khử có giá trị thế điện cực chuẩn lớn nhất trong dãy là"
+    "keyStem": "Cho thứ tự sắp xếp các cặp oxi hoá − khử trong dãy điện hoá: Mg²⁺/Mg; H₂O/H₂, OH−; 2H+/H₂; Ag⁺/Ag. Cặp oxi hoá − khử có giá trị thế điện cực chuẩn lớn nhất trong dãy là",
+    "src": 190
    },
    {
     "topic": "Thế điện cực",
@@ -1800,7 +1968,8 @@
      "Cu là chất khử, Ag+ là chất oxi hoá."
     ],
     "answer": "D",
-    "keyStem": "Cho phản ứng hoá học: Cu + 2Ag+ ⎯⎯ → Cu²⁺ + 2Ag. Phát biểu nào sau đây về phản ứng trên là đúng?"
+    "keyStem": "Cho phản ứng hoá học: Cu + 2Ag+ ⎯⎯ → Cu²⁺ + 2Ag. Phát biểu nào sau đây về phản ứng trên là đúng?",
+    "src": 191
    },
    {
     "topic": "Thế điện cực",
@@ -1812,7 +1981,8 @@
      "Cu là chất khử, Fe₃+ là chất oxi hoá."
     ],
     "answer": "B",
-    "keyStem": "Cho phản ứng hoá học: Cu + 2Fe³⁺ ⎯⎯ → Cu²⁺ + 2Fe²⁺. Phát biểu nào sau đây về phản ứng trên không đúng?"
+    "keyStem": "Cho phản ứng hoá học: Cu + 2Fe³⁺ ⎯⎯ → Cu²⁺ + 2Fe²⁺. Phát biểu nào sau đây về phản ứng trên không đúng?",
+    "src": 192
    },
    {
     "topic": "Thế điện cực",
@@ -1823,7 +1993,8 @@
      "Giảm dần.",
      "Tăng dần."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 193
    },
    {
     "topic": "Thế điện cực",
@@ -1835,7 +2006,8 @@
      "càng yếu và càng mạnh."
     ],
     "answer": "D",
-    "keyStem": "Trong nước, thế điện cực chuẩn của kim loại M²⁺/M càng lớn thì dạng khử có tính khử..(1).. và dạng oxi hoá có tính oxi hoá..(2).. Cụm từ cần điền vào (1) và (2) lần lượt là"
+    "keyStem": "Trong nước, thế điện cực chuẩn của kim loại M²⁺/M càng lớn thì dạng khử có tính khử..(1).. và dạng oxi hoá có tính oxi hoá..(2).. Cụm từ cần điền vào (1) và (2) lần lượt là",
+    "src": 194
    },
    {
     "topic": "Thế điện cực",
@@ -1846,7 +2018,8 @@
      "Mg.",
      "Fe."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 195
    },
    {
     "topic": "Thế điện cực",
@@ -1857,7 +2030,8 @@
      "Mg.",
      "Ag."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 196
    },
    {
     "topic": "Thế điện cực",
@@ -1868,7 +2042,8 @@
      "Mg.",
      "Al."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 197
    },
    {
     "topic": "Thế điện cực",
@@ -1879,7 +2054,8 @@
      "Fe.",
      "Cu."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 198
    },
    {
     "topic": "Thế điện cực",
@@ -1890,7 +2066,8 @@
      "Al₃+.",
      "Cu₂+."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 199
    },
    {
     "topic": "Thế điện cực",
@@ -1901,7 +2078,8 @@
      "Mg₂+.",
      "Ag+. 2+ 2+ 2+ 2+"
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 200
    },
    {
     "topic": "Thế điện cực",
@@ -1912,7 +2090,8 @@
      "Fe₂+.",
      "Ni₂+."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 201
    },
    {
     "topic": "Thế điện cực",
@@ -1924,7 +2103,8 @@
      "Al₃+."
     ],
     "answer": "C",
-    "keyStem": "Trong số các ion: Ag⁺, Al³⁺, Fe²⁺, Cu²⁺, ion nào có tính oxi hoá mạnh nhất ở điều kiện chuẩn?"
+    "keyStem": "Trong số các ion: Ag⁺, Al³⁺, Fe²⁺, Cu²⁺, ion nào có tính oxi hoá mạnh nhất ở điều kiện chuẩn?",
+    "src": 202
    },
    {
     "topic": "Thế điện cực",
@@ -1935,7 +2115,8 @@
      "Ni, Sn, Zn. Pb.",
      "Ni, Zn, Pb, Sn."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 203
    },
    {
     "topic": "Thế điện cực",
@@ -1946,7 +2127,8 @@
      "Mg₂+, Cu₂+, Fe₂+.",
      "Cu₂+, Mg₂+, Fe₂+."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 204
    },
    {
     "topic": "Thế điện cực",
@@ -1958,7 +2140,8 @@
      "Pb₂+ > Sn₂+ > Ni₂+ > Fe₂+ > Zn₂+."
     ],
     "answer": "D",
-    "keyStem": "Cho các ion kim loại: Zn²⁺, Sn²⁺, Ni²⁺, Fe²⁺, Pb²⁺. Thứ tự tính oxi hoá giảm dần là"
+    "keyStem": "Cho các ion kim loại: Zn²⁺, Sn²⁺, Ni²⁺, Fe²⁺, Pb²⁺. Thứ tự tính oxi hoá giảm dần là",
+    "src": 205
    },
    {
     "topic": "Thế điện cực",
@@ -1969,7 +2152,8 @@
      "K > Ca > Mg > Al > Fe > Cu.",
      "Ca > K > Cu > Mg > Fe > Al."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 206
    },
    {
     "topic": "Thế điện cực",
@@ -1980,7 +2164,8 @@
      "Cu₂+ > Fe₂+ > K+ > Mg₂+ > Al₃+.",
      "Cu₂+ > Fe₂+ > Al₃+ > Mg₂+ > K+."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 207
    },
    {
     "topic": "Thế điện cực",
@@ -1991,7 +2176,8 @@
      "FeCl₂.",
      "MgCl₂."
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 208
    },
    {
     "topic": "Thế điện cực",
@@ -2002,7 +2188,8 @@
      "Na+.",
      "Ag+."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 209
    },
    {
     "topic": "Thế điện cực",
@@ -2014,7 +2201,8 @@
      "Au."
     ],
     "answer": "A",
-    "keyStem": "Ở điều kiện chuẩn, kim loại nào sau đây khử được ion H⁺ thành H₂?"
+    "keyStem": "Ở điều kiện chuẩn, kim loại nào sau đây khử được ion H⁺ thành H₂?",
+    "src": 210
    },
    {
     "topic": "Thế điện cực",
@@ -2025,7 +2213,8 @@
      "FeCl₃.",
      "AgNO₃. 3+ 2+"
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 211
    },
    {
     "topic": "Thế điện cực",
@@ -2036,7 +2225,8 @@
      "kim loại Ba.",
      "kim loại Ag. 2+"
     ],
-    "answer": "B"
+    "answer": "B",
+    "src": 212
    },
    {
     "topic": "Thế điện cực",
@@ -2047,7 +2237,8 @@
      "K.",
      "Ba."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 213
    },
    {
     "topic": "Thế điện cực",
@@ -2058,7 +2249,8 @@
      "MgCl₂.",
      "CuCl₂."
     ],
-    "answer": "D"
+    "answer": "D",
+    "src": 214
    },
    {
     "topic": "Thế điện cực",
@@ -2069,7 +2261,8 @@
      "Cr₂+, Au₃+, Fe₃+.",
      "Cr₂+, Cu₂+, Ag+."
     ],
-    "answer": "A"
+    "answer": "A",
+    "src": 215
    },
    {
     "topic": "Thế điện cực",
@@ -2081,7 +2274,8 @@
      "Fe, Cu, Ag+."
     ],
     "answer": "C",
-    "keyStem": "Thứ tự một số cặp oxi hoá – khử trong dãy điện hoá như sau: Mg²⁺/Mg; Fe²⁺/Fe; Cu²⁺/Cu; Fe³⁺/Fe²⁺; Ag⁺/Ag. Dãy chỉ gồm các chất, ion tác dụng được với ion Fe³⁺ trong dung dịch là"
+    "keyStem": "Thứ tự một số cặp oxi hoá – khử trong dãy điện hoá như sau: Mg²⁺/Mg; Fe²⁺/Fe; Cu²⁺/Cu; Fe³⁺/Fe²⁺; Ag⁺/Ag. Dãy chỉ gồm các chất, ion tác dụng được với ion Fe³⁺ trong dung dịch là",
+    "src": 216
    },
    {
     "topic": "Thế điện cực",
@@ -2093,7 +2287,8 @@
      "Zn, Cu₂+."
     ],
     "answer": "A",
-    "keyStem": "Cho biết thứ tự từ trái sang phải của các cặp oxi hoá - khử trong dãy điện hoá (dãy thế điện cực chuẩn) như sau: Zn²⁺/Zn; Fe²⁺/Fe; Cu²⁺/Cu; Fe³⁺/Fe²⁺; Ag⁺/Ag. Các kim loại và ion đều phản ứng được với ion Fe²⁺ trong dung dịch là"
+    "keyStem": "Cho biết thứ tự từ trái sang phải của các cặp oxi hoá - khử trong dãy điện hoá (dãy thế điện cực chuẩn) như sau: Zn²⁺/Zn; Fe²⁺/Fe; Cu²⁺/Cu; Fe³⁺/Fe²⁺; Ag⁺/Ag. Các kim loại và ion đều phản ứng được với ion Fe²⁺ trong dung dịch là",
+    "src": 217
    },
    {
     "topic": "Thế điện cực",
@@ -2104,7 +2299,8 @@
      "Cu.",
      "Na."
     ],
-    "answer": "C"
+    "answer": "C",
+    "src": 218
    },
    {
     "topic": "Thế điện cực",
@@ -2116,7 +2312,8 @@
      "Cu và SnSO₄."
     ],
     "answer": "A",
-    "keyStem": "Cho thứ tự sắp xếp một số cặp oxi hoá – khử trong dãy điện hoá: Al³⁺/Al, Fe²⁺/Fe, Sn²⁺/Sn, Cu²⁺/Cu. Kim loại nào sau đây có phản ứng với dung dịch muối tương ứng?"
+    "keyStem": "Cho thứ tự sắp xếp một số cặp oxi hoá – khử trong dãy điện hoá: Al³⁺/Al, Fe²⁺/Fe, Sn²⁺/Sn, Cu²⁺/Cu. Kim loại nào sau đây có phản ứng với dung dịch muối tương ứng?",
+    "src": 219
    },
    {
     "topic": "Thế điện cực",
@@ -2128,7 +2325,8 @@
      "Br−, I−, F−, Cl−."
     ],
     "answer": "C",
-    "keyStem": "Cho các cặp oxi hoá – khử của các halogen và thế điện cực chuẩn tương ứng như bảng dưới. Dãy sắp xếp các ion halide theo thứ tự giảm dần tính khử là"
+    "keyStem": "Cho các cặp oxi hoá – khử của các halogen và thế điện cực chuẩn tương ứng như bảng dưới. Dãy sắp xếp các ion halide theo thứ tự giảm dần tính khử là",
+    "src": 220
    },
    {
     "topic": "Thế điện cực",
@@ -2140,7 +2338,8 @@
      "Li."
     ],
     "answer": "D",
-    "keyStem": "Cho các cặp oxi hoá – khử của các kim loại và thế điện cực chuẩn tương ứng như bảng dưới. Trong số các kim loại trên, kim loại có tính khử mạnh nhất là"
+    "keyStem": "Cho các cặp oxi hoá – khử của các kim loại và thế điện cực chuẩn tương ứng như bảng dưới. Trong số các kim loại trên, kim loại có tính khử mạnh nhất là",
+    "src": 221
    },
    {
     "topic": "Thế điện cực",
@@ -2152,7 +2351,8 @@
      "Ag+; Cu₂+; Ni₂+; Fe₂+."
     ],
     "answer": "A",
-    "keyStem": "Cho biết thế điện cực chuẩn của các cặp oxi hoá – khử như bảng dưới. Dãy sắp xếp các ion kim loại theo chiều tăng dần tính oxi hoá là"
+    "keyStem": "Cho biết thế điện cực chuẩn của các cặp oxi hoá – khử như bảng dưới. Dãy sắp xếp các ion kim loại theo chiều tăng dần tính oxi hoá là",
+    "src": 222
    },
    {
     "topic": "Thế điện cực",
@@ -2164,7 +2364,8 @@
      "H+; Cu₂+; Fe₂+; Ag+."
     ],
     "answer": "A",
-    "keyStem": "Cho biết thế điện cực chuẩn của các cặp oxi hoá – khử như bảng dưới. Dãy sắp xếp các cation theo chiều tăng dần tính oxi hoá là"
+    "keyStem": "Cho biết thế điện cực chuẩn của các cặp oxi hoá – khử như bảng dưới. Dãy sắp xếp các cation theo chiều tăng dần tính oxi hoá là",
+    "src": 223
    }
   ],
   "tf": [
@@ -2193,7 +2394,8 @@
       "mark": "Đ"
      }
     ],
-    "keyStem": "Alliin là một amino acid có trong tỏi tươi, khi đập dập hay nghiền, enzyme alliinase sẽ chuyển hoá alliin thành allicin, tạo ra mùi đặc trưng của tỏi. Công thức cấu tạo của alliin và allicin như hình dưới:"
+    "keyStem": "Alliin là một amino acid có trong tỏi tươi, khi đập dập hay nghiền, enzyme alliinase sẽ chuyển hoá alliin thành allicin, tạo ra mùi đặc trưng của tỏi. Công thức cấu tạo của alliin và allicin như hình dưới:",
+    "src": 26
    },
    {
     "topic": "Amino acid",
@@ -2220,7 +2422,8 @@
       "mark": "S"
      }
     ],
-    "keyStem": "Valine là một amino acid, valine tham gia vào nhiều chức năng của cơ thể, thúc đẩy quá trình phát triển cơ và phục hồi mô. Thiếu valine sẽ ảnh hưởng đến sự phát triển của cơ thể, gây trở ngại về thần kinh, thiếu máu. Công thức cấu tạo của valine như hình dưới:"
+    "keyStem": "Valine là một amino acid, valine tham gia vào nhiều chức năng của cơ thể, thúc đẩy quá trình phát triển cơ và phục hồi mô. Thiếu valine sẽ ảnh hưởng đến sự phát triển của cơ thể, gây trở ngại về thần kinh, thiếu máu. Công thức cấu tạo của valine như hình dưới:",
+    "src": 27
    },
    {
     "topic": "Amino acid",
@@ -2247,7 +2450,8 @@
       "mark": "Đ"
      }
     ],
-    "keyStem": "Glutamic acid được sử dụng bởi hầu hết các sinh vật sống trong quá trình sinh tổng hợp ra protein, được xác định trong DNA bằng mã di truyền GAA hay GAG. Nó không phải là hoạt chất thiết yếu trong cơ thể người, có nghĩa là cơ thể có thể tự tổng hợp nó. Công thức cấu tạo của glutamic acid như hình dưới:"
+    "keyStem": "Glutamic acid được sử dụng bởi hầu hết các sinh vật sống trong quá trình sinh tổng hợp ra protein, được xác định trong DNA bằng mã di truyền GAA hay GAG. Nó không phải là hoạt chất thiết yếu trong cơ thể người, có nghĩa là cơ thể có thể tự tổng hợp nó. Công thức cấu tạo của glutamic acid như hình dưới:",
+    "src": 28
    },
    {
     "topic": "Amino acid",
@@ -2274,7 +2478,8 @@
       "mark": "Đ"
      }
     ],
-    "keyStem": "Lysine là một amino acid thiết yếu cần có trong bữa ăn hằng ngày. Nhờ có lysine sẽ giúp tăng cường hấp thụ và duy trì calcium. Ngoài ra, nó còn ngăn cản sự bài tiết khoáng chất này ra ngoài cơ thể. Chính vì vậy, lysine có tác dụng tăng trưởng chiều cao và ngăn ngừa bệnh loãng xương. Công thức cấu tạo của lysine như hình dưới:"
+    "keyStem": "Lysine là một amino acid thiết yếu cần có trong bữa ăn hằng ngày. Nhờ có lysine sẽ giúp tăng cường hấp thụ và duy trì calcium. Ngoài ra, nó còn ngăn cản sự bài tiết khoáng chất này ra ngoài cơ thể. Chính vì vậy, lysine có tác dụng tăng trưởng chiều cao và ngăn ngừa bệnh loãng xương. Công thức cấu tạo của lysine như hình dưới:",
+    "src": 29
    },
    {
     "topic": "Amino acid",
@@ -2301,7 +2506,8 @@
       "mark": "S"
      }
     ],
-    "keyStem": "Trong dung dịch, tồn tại cân bằng hoá học giữa ion lưỡng cực với các dạng ion của amino acid đó. Ví dụ với glycine: H₃N⁺–CH₂–COOH (dạng cation) ⇌ H₃N⁺–CH₂–COO⁻ (dạng ion lưỡng cực) ⇌ H₂N–CH₂–COO⁻ (dạng anion); thêm OH⁻ cân bằng chuyển sang phải, thêm H⁺ chuyển sang trái. Các amino acid có khả năng di chuyển khác nhau trong điện trường tuỳ thuộc vào pH của môi trường (tính chất điện di). Sơ đồ cân bằng như bảng dưới đây:"
+    "keyStem": "Trong dung dịch, tồn tại cân bằng hoá học giữa ion lưỡng cực với các dạng ion của amino acid đó. Ví dụ với glycine: H₃N⁺–CH₂–COOH (dạng cation) ⇌ H₃N⁺–CH₂–COO⁻ (dạng ion lưỡng cực) ⇌ H₂N–CH₂–COO⁻ (dạng anion); thêm OH⁻ cân bằng chuyển sang phải, thêm H⁺ chuyển sang trái. Các amino acid có khả năng di chuyển khác nhau trong điện trường tuỳ thuộc vào pH của môi trường (tính chất điện di). Sơ đồ cân bằng như bảng dưới đây:",
+    "src": 30
    },
    {
     "topic": "Peptide",
@@ -2327,7 +2533,8 @@
       "text": "Tetrapeptide (X) có cấu tạo như sau: Gly-Ala-Ala-Val, amino acid chứa đầu C là Val.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 58
    },
    {
     "topic": "Peptide",
@@ -2353,7 +2560,8 @@
       "text": "Số nguyên tử oxygen trong X là 7.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 59
    },
    {
     "topic": "Peptide",
@@ -2379,7 +2587,8 @@
       "text": "A có khả năng tham gia phản ứng biuret.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 60
    },
    {
     "topic": "Peptide",
@@ -2406,7 +2615,8 @@
       "mark": "Đ"
      }
     ],
-    "keyStem": "Peptide X có công thức cấu tạo như hình dưới:"
+    "keyStem": "Peptide X có công thức cấu tạo như hình dưới:",
+    "src": 61
    },
    {
     "topic": "Peptide",
@@ -2432,7 +2642,8 @@
       "text": "Thủy phân hoàn toàn 1 mol X cần 3 mol HCl.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 62
    },
    {
     "topic": "Peptide",
@@ -2458,7 +2669,8 @@
       "text": "Phản ứng màu biuret cũng có thể dùng để nhận biết sự có mặt của peptide Gly-Ala.",
       "mark": "S"
      }
-    ]
+    ],
+    "src": 63
    },
    {
     "topic": "Peptide",
@@ -2484,7 +2696,8 @@
       "text": "Để nhận biết Ala-Gly và Gly-Val-Ala, người ta dùng thuốc thử Cu(OH)₂/OH–.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 64
    },
    {
     "topic": "Protein – enzyme",
@@ -2510,7 +2723,8 @@
       "text": "Fibroin (có trong tơ tằm) thuộc loại protein phức tạp.",
       "mark": "S"
      }
-    ]
+    ],
+    "src": 77
    },
    {
     "topic": "Protein – enzyme",
@@ -2536,7 +2750,8 @@
       "text": "Protein α-keratin (tóc, móng, da, sừng) có dạng hình cầu nên tan được trong nước.",
       "mark": "S"
      }
-    ]
+    ],
+    "src": 78
    },
    {
     "topic": "Protein – enzyme",
@@ -2562,7 +2777,8 @@
       "text": "Protein tác dụng với dung dịch HNO₃ tạo thành hợp chất rắn có màu vàng.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 79
    },
    {
     "topic": "Protein – enzyme",
@@ -2588,7 +2804,8 @@
       "text": "Ở bước 3, màu vàng của sản phẩm là do phản ứng nitro hóa vòng thơm có trong protein.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 80
    },
    {
     "topic": "Protein – enzyme",
@@ -2614,7 +2831,8 @@
       "text": "Ở bước 2, nếu nhỏ vào vài giọt giấm ăn vẫn xảy ra hiện tượng đông tụ lòng trắng trứng.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 81
    },
    {
     "topic": "Polymer",
@@ -2640,7 +2858,8 @@
       "text": "Cao su tan được trong các dung môi hữu cơ như xăng, toluene, xylene,... thu được dung dịch dạng keo (nhựa vá săm).",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 110
    },
    {
     "topic": "Polymer",
@@ -2666,7 +2885,8 @@
       "text": "Quá trình lưu hóa cao su xảy ra khi đun nóng cao su với sulfur thu được polymer có cấu trúc mạng không gian thuộc loại phản ứng tăng mạch polymer.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 111
    },
    {
     "topic": "Polymer",
@@ -2692,7 +2912,8 @@
       "text": "Trùng ngưng HOOCC₆H₄COOH với HOCH₂CH₂OH thu được polyamide.",
       "mark": "S"
      }
-    ]
+    ],
+    "src": 112
    },
    {
     "topic": "Polymer",
@@ -2719,7 +2940,8 @@
       "mark": "S"
      }
     ],
-    "keyStem": "Poly(vinyl acetate) bị thủy phân trong môi trường kiềm theo phương trình hoá học như hình dưới:"
+    "keyStem": "Poly(vinyl acetate) bị thủy phân trong môi trường kiềm theo phương trình hoá học như hình dưới:",
+    "src": 113
    },
    {
     "topic": "Polymer",
@@ -2745,7 +2967,8 @@
       "text": "PE, PVC, PS, tơ nitron là polymer trùng hợp.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 114
    },
    {
     "topic": "Vật liệu polymer",
@@ -2771,7 +2994,8 @@
       "text": "Vật liệu composite với cốt là bột gỗ được sử dụng làm ván lát sàn, cánh cửa, tấm ốp trong nội thất.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 174
    },
    {
     "topic": "Vật liệu polymer",
@@ -2797,7 +3021,8 @@
       "text": "Tơ capron và tơ olon đều có thành phần chứa nhóm –CO–NH–.",
       "mark": "S"
      }
-    ]
+    ],
+    "src": 175
    },
    {
     "topic": "Vật liệu polymer",
@@ -2823,7 +3048,8 @@
       "text": "Cao su lưu hoá có cấu trúc mạng không gian nên bền hơn cao su chưa lưu hoá.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "src": 176
    },
    {
     "topic": "Vật liệu polymer",
@@ -2849,7 +3075,8 @@
       "text": "Khi sử dụng keo dán poly(urea-formaldehyde) cần bổ sung chất đóng rắn để tạo polymer có mạch phân nhánh.",
       "mark": "S"
      }
-    ]
+    ],
+    "src": 177
    },
    {
     "topic": "Vật liệu polymer",
@@ -2876,7 +3103,8 @@
       "mark": "Đ"
      }
     ],
-    "keyStem": "Poly(ethylene terephthalate) (viết tắt là PET) là một polymer được điều chế từ terephthalic acid và ethylene glycol. PET được sử dụng để sản xuất tơ, chai đựng nước uống, hộp đựng thực phẩm. Để thuận lợi cho việc nhận biết, sử dụng và tái chế thì các đồ nhựa làm từ vật liệu chứa PET thường được in kí hiệu tái chế số 1 kèm chữ PET."
+    "keyStem": "Poly(ethylene terephthalate) (viết tắt là PET) là một polymer được điều chế từ terephthalic acid và ethylene glycol. PET được sử dụng để sản xuất tơ, chai đựng nước uống, hộp đựng thực phẩm. Để thuận lợi cho việc nhận biết, sử dụng và tái chế thì các đồ nhựa làm từ vật liệu chứa PET thường được in kí hiệu tái chế số 1 kèm chữ PET.",
+    "src": 178
    }
   ],
   "short": [
