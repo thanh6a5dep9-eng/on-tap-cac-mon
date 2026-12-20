@@ -1799,6 +1799,11 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
 .bio-count-btn.active .bc-t{color:#dbeafe}
 .bio-setup .btn{width:100%;margin-top:12px;min-height:56px;font-size:17px}
 .bio-note{color:var(--muted);font-size:14.5px;margin-top:12px}
+.bio-tx3-card{margin-top:16px;border:2px solid #f59e0b;background:linear-gradient(180deg,#fffbeb,#fff)}
+.bio-tx3-card .mode-tag{background:#f59e0b;color:#fff}
+.bio-tx3-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bio-tx3-meta span{border:1.5px solid #fbbf24;background:#fff;border-radius:999px;padding:7px 12px;font-weight:800;color:#92400e}
+.bio-tx3-card .btn{width:100%;min-height:58px;font-size:17px}
 .history-subject-filter{margin:0 0 16px}
 @media(max-width:560px){
   .bio-counts{gap:8px}
@@ -2339,7 +2344,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div>
         <h1>Web Azota 1.0 12b8</h1>
         <p>Chọn môn, xáo đề, bấm giờ, nộp chấm thang 10.</p>
-        <div class="home-chips"><span class="home-chip">2 môn đang mở</span><span class="home-chip">Hóa · 6 bài</span><span class="home-chip">Sinh · 40 câu</span><span class="home-chip" id="homeBankChip">Sẵn sàng</span></div>
+        <div class="home-chips"><span class="home-chip">2 môn đang mở</span><span class="home-chip">Hóa · 6 bài</span><span class="home-chip">Sinh · 40 câu + Đề kiểm tra tx 3</span><span class="home-chip" id="homeBankChip">Sẵn sàng</span></div>
       </div>
     </div>
     <nav class="crumb" aria-label="Đường dẫn">
@@ -2385,7 +2390,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <option value="">Tất cả các môn</option><option value="Hóa học">Hóa học</option><option value="Sinh học">Sinh học</option>
           </select>
           <select class="online-select" id="lbMode" aria-label="Lọc xếp hạng theo mục">
-            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="retry">Làm lại câu sai</option>
+            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="bio-tx3">Sinh học · Đề kiểm tra tx 3</option><option value="retry">Làm lại câu sai</option>
           </select>
         </div>
         <p class="panel-note">Điểm tốt nhất mỗi người.</p>
@@ -2400,7 +2405,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <option value="">Tất cả các môn</option><option value="Hóa học">Hóa học</option><option value="Sinh học">Sinh học</option>
           </select>
           <select class="online-select" id="histMode" aria-label="Lọc lịch sử theo mục">
-            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="retry">Làm lại câu sai</option>
+            <option value="">Tất cả mục</option><option value="demo">Đề thi demo</option><option value="practice">Ôn theo bài</option><option value="bio">Trắc nghiệm Sinh học</option><option value="bio-tx3">Sinh học · Đề kiểm tra tx 3</option><option value="retry">Làm lại câu sai</option>
           </select>
         </div>
         <p class="panel-note">Chỉ bạn xem được lịch sử của mình.</p>
@@ -2513,11 +2518,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     </div>
   </section>
 
-  <section id="bioSetup" class="bio-only setup-block" hidden aria-label="Chọn số câu luyện Sinh học">
+  <section id="bioSetup" class="bio-only setup-block" hidden aria-label="Chọn đề luyện Sinh học">
     <header class="intro">
       <div class="intro-top"><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-leaf"></use></svg>Sinh 12 · Cuối kì I</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-checksq"></use></svg>40 câu</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>Thang 10</span></div>
-      <h1>Luyện <span class="hl">Sinh học</span> — chọn số câu</h1>
-      <p class="sub"><b>40 câu</b> trắc nghiệm, xáo câu + phương án, chấm thang 10.</p>
+      <h1>Luyện <span class="hl">Sinh học</span> — chọn đề</h1>
+      <p class="sub">Bộ cũ <b>40 câu</b> xáo câu + phương án, hoặc làm riêng <b>Đề kiểm tra tx 3</b> cố định 28 câu. Chấm thang 10.</p>
     </header>
     <div class="mode-card active bio-setup">
       <span class="mode-tag">CHỌN SỐ CÂU</span>
@@ -2534,6 +2539,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <button class="btn btn-ghost setup-home" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
       </div>
       <p class="bio-note">Đáp án theo file của cô (câu 3, 37 theo dặn dò).</p>
+    </div>
+    <div class="mode-card active bio-setup bio-tx3-card">
+      <span class="mode-tag">ĐỀ RIÊNG · CỐ ĐỊNH</span>
+      <h3><svg class="ic h-ic" aria-hidden="true"><use href="#i-file"></use></svg>Đề kiểm tra tx 3</h3>
+      <p>Làm đúng thứ tự câu và phương án A–D gốc, không xáo, không tự luận.</p>
+      <div class="bio-tx3-meta" aria-label="Thông tin Đề kiểm tra tx 3">
+        <span>28 câu trắc nghiệm</span><span>35 phút</span><span>Thang 10</span><span>Không tự luận</span>
+      </div>
+      <button class="btn btn-submit" id="runBioTx3Btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg>Làm Đề kiểm tra tx 3</button>
     </div>
   </section>
 
@@ -2651,6 +2665,9 @@ var BANK = {"mcq":[{"topic":"Amino acid","stem":"Chất nào sau đây có chứ
    Phần tự luận trong file không đưa vào luyện trắc nghiệm. */
 var BIO_BANK = [{"n":1,"stem":"Đối tượng làm bố mẹ trong nghiên cứu của Menden là:","options":["Bố mẹ thuần chủng tương phản.","Bố có tính trạng trội, mẹ có tính trạng lặn hoặc ngược lại.","Bố mẹ dị hợp.","Bố mẹ có tính trạng trội."],"answer":"A"},{"n":2,"stem":"Phương pháp nào sau đây đã được Mendel tiến hành để tạo dòng đậu Hà Lan thuần chủng khi tiến hành thí nghiệm của mình?","options":["Gây đột biến thể dị hợp rồi chọn lọc kiểu hình mong muốn, rồi cho tự thụ phấn.","Cho cây đậu tự thụ phấn liên tiếp qua nhiều thế hệ đến khi kiểu hình ổn định.","Nuôi các hạt phấn thành dòng đơn bội rồi gây lưỡng bội hoá sẽ thu được các dòng thuần khác nhau.","Sử dụng lai thuận nghịch, chọn những dòng đồng hợp về kiểu gene và đồng nhất về kiểu hình."],"answer":"B"},{"n":3,"stem":"Cơ sở tế bào học của quy luật phân li là :","options":["Sự phân li của các cặp NST tương đồng trong phát sinh giao tử và sự thụ tinh dẫn đến sự phân li của cặp gene allele.","Sự phân li của các cặp NST tương đồng trong phát sinh giao tử và sự tổ hợp của chúng trong thụ tinh dẫn đến sự phân ly và tổ hợp của cặp gene allele.","Sự phân li của các cặp NST tương đồng trong phát sinh giao tử dẫn đến sự phân li của cặp gene allele.","Sự phân li của các cặp NST tương đồng trong phát sinh giao tử và sự tổ hợp của chúng trong thụ tinh dẫn đến sự phân ly của cặp gene allele."],"answer":"C"},{"n":4,"stem":"Khi lai cơ thể thuần chủng khác nhau bởi 1 cặp tính trạng tương phản. Tỉ lệ phân li kiểu hình ở F2 theo quy luật phân li của Mendel là:","options":["1 : 1.","2 : 1.","3 : 1.","1 : 2."],"answer":"C"},{"n":5,"stem":"Quy luật phân li độc lập không có ý nghĩa:","options":["có thể dự đoán được kết quả phân li kiểu hình ở đời sau.","là cơ sở giải thích tính đa dạng ở những loài sinh sản hữu tính.","đảm bảo cho các nhóm tính trạng luôn di truyền cùng nhau.","sự phân li độc lập của các cặp allele đã tạo nên các loại giao tử với các tổ hợp gene khác nhau."],"answer":"C"},{"n":6,"stem":"Tương tác gene là","options":["một gene chi phối nhiều tính trạng.","hiện tượng gene đa hiệu.","nhiều gene không allele cùng chi phối một tính trạng.","di truyền đa gene."],"answer":"C"},{"n":7,"stem":"Trường hợp nào sau đây xác định được là tính trạng trội không hoàn toàn?","options":["Lai giữa 2 cá thể thuần chủng khác nhau về 1 tính trạng thì đời con đồng loạt có kiểu hình khác bố và mẹ.","Lai giữa 2 cá thể thuần chủng khác nhau về 1 tính trạng thì đời con F1 đồng loạt có kiểu hình trung gian giữa bố và mẹ; F2 phân tính kiểu hình theo tỉ lệ 1:2:1.","Lai giữa 2 cá thể thuần chủng khác nhau về 1 tính trạng thu được F1. Lai phân tích F1 thì xuất hiện tỉ lệ kiểu hình 1:1.","Lai giữa 2 cá thể thuần chủng khác nhau về 1 tính trạng thu được F1 đồng tính và F2 phân tính theo tỉ lệ 3:1."],"answer":"B"},{"n":8,"stem":"Hiện tượng tương tác giữa các gene allele đồng trội là cả hai allele","options":["khác nhau của cùng một gene đều biểu hiện kiểu hình riêng trên kiểu hình cơ thể.","khác nhau của cùng một gene biểu hiện thành kiểu hình của một trong hai allele đó.","khác nhau của cùng một gene biểu hiện thành kiểu hình trung gian.","giống nhau của cùng một gene đều biểu hiện kiểu hình chung trên kiểu hình cơ thể."],"answer":"A"},{"n":9,"stem":"Tính trạng màu da ở người là trường hợp di truyền theo cơ chế","options":["một gene chi phối nhiều tính trạng.","nhiều gene không allele quy định nhiều tính trạng.","nhiều gene không allele cùng chi phối một tính trạng.","một gene bị đột biến thành nhiều allele."],"answer":"C"},{"n":10,"stem":"Trong trường hợp trội không hoàn toàn, khi lai giữa 2 bố mẹ thuần chủng khác nhau về một tính trạng thu được F1, sau đó cho F1 ngẫu phối thì ở F2 sẽ xuất hiện tỉ lệ phân li kiểu hình là","options":["1:1","1:1:1:1","3:1","1:2:1"],"answer":"D"},{"n":11,"stem":"Trong thí nghiệm của Morgan phát hiện ra sự di truyền liên kết với NST giới tính X, kết quả phép lai thuận F2 thu được","options":["100% ruồi mắt đỏ.","3 ruồi mắt đỏ: 1 ruồi mắt trắng (chỉ có ở con đực).","1 ruồi mắt đỏ: 1 ruồi mắt trắng (chỉ có ở con đực).","1 ruồi đực mắt đỏ: 1 ruồi cái mắt trắng: 1 ruồi đực mắt trắng: 1 ruồi cái mắt đỏ."],"answer":"B"},{"n":12,"stem":"Ở người, allele A nằm trên vùng không tương đồng của nhiễm sắc thể giới tính X quy định máu đông bình thường là trội hoàn toàn so với allele a quy định bệnh máu khó đông. Người nữ bị máu khó đông có kiểu gene là","options":["XAXa.","XaY.","XaXa.","XAXA."],"answer":"C"},{"n":13,"stem":"Sự di truyền của các tính trạng ở các loài động vật có vú chỉ do gene nằm trên nhiễm sắc thể Y quy định có đặc điểm gì?","options":["Chỉ di truyền ở giới đồng giao tử.","Chỉ di truyền ở giới đực.","Chỉ di truyền ở giới cái.","Chỉ di truyền ở giới dị giao tử."],"answer":"B"},{"n":14,"stem":"Bệnh mù màu ở người là do gene lặn trên NST giới tính X quy định, không có allele trên Y. Bố mẹ đều không bị mù màu thì","options":["Chắc chắn tất cả con đều không bị mù màu.","Có thể xuất hiện con gái bị mù màu.","Có thể xuất hiện con trai bị mù màu.","Con trai và con gái đều có thể xuất hiện bệnh mù màu."],"answer":"C"},{"n":15,"stem":"Ở người, bệnh mù màu (đỏ, lục) là do đột biến gene lặn nằm trên nhiễm sắc thể giới tính X gây nên (Xm). Nếu mẹ bình thường, bố bị mù màu thì con trai mù màu họ đã nhận Xm từ:","options":["bà nội.","bố.","mẹ.","ông nội."],"answer":"C"},{"n":16,"stem":"Ở những loài giao phối, tỉ lệ đực: cái luôn xấp xỉ 1: 1 vì","options":["số giao tử đực bằng với số giao tử cái.","số con cái và số con đực trong loài bằng nhau.","sức sống của các giao tử đực và cái ngang nhau.","cơ thể XY tạo giao tử X và Y với tỉ lệ ngang nhau."],"answer":"D"},{"n":17,"stem":"Trong các phát biểu sau, có bao nhiêu phát biểu đúng khi nói về NST giới tính ở động vật?","options":["1.","2.","3.","4."],"answer":"A"},{"n":18,"stem":"Phát biểu nào dưới đây về quy luật hoán vị gene là không đúng?","options":["Làm xuất hiện các tổ hợp gene mới từ sự đổi chỗ giữa các allele nằm trên các NST khác nhau của cặp tương đồng.","Trên cùng một NST, các gene nằm càng xa nhau thì tần số hoán vị gene càng bé và ngược lại.","Do xu hướng chủ yếu của các gene là liên kết nên trong giảm phân tần số hoán vị gene không vượt quá 50%.","Cơ sở tế bào học của quy luật hoán vị gene là hiện tượng trao đổi chéo giữa các chromatid của cặp NST tương đồng xảy ra trong quá trình giảm phân I."],"answer":"B"},{"n":19,"stem":"Thế nào là nhóm gene liên kết?","options":["Các gene cùng nằm trên một NST thì di truyền cùng nhau.","Các gene không allele cùng nằm trên một NST và phân li cùng nhau trong quá trình phân bào.","Các gene không allele nằm trong bộ NST phân li cùng nhau trong quá trình phân bào.","Các gene allele nằm trong bộ NST phân li cùng nhau trong quá trình phân bào."],"answer":"B"},{"n":20,"stem":"Đặc điểm nào sau đây đúng với hiện tượng di truyền liên kết?","options":["Các cặp gene quy định các cặp tính trạng nằm trên các cặp NST khác nhau.","Làm xuất hiện các biến dị tổ hợp, rất đa dạng.","Luôn tạo ra các nhóm gene liên kết quý mới.","Làm hạn chế sự xuất hiện biến dị tổ hợp."],"answer":"D"},{"n":21,"stem":"Ở các loài sinh vật lưỡng bội, số nhóm gene liên kết ở mỗi loài bằng số","options":["tính trạng của loài.","NST trong bộ lưỡng bội của loài.","NST trong bộ đơn bội của loài.","giao tử của loài."],"answer":"C"},{"n":22,"stem":"Một cá thể có kiểu gene AB/ab DE/de. Nếu các cặp gene liên kết hoàn toàn trong giảm phân thì tạo ra bao nhiêu loại giao tử?","options":["9.","4.","8.","16."],"answer":"B"},{"n":23,"stem":"Ở một loài thực vật, allele A quy định thân cao, allele a : thân thấp; allele B : quả đỏ, allele b : quả trắng. Biết các gene liên kết hoàn toàn với nhau, cho cây có kiểu gene Ab/aB giao phấn với cây có kiểu gene ab/ab thì tỉ lệ kiểu hình thu được ở F1 là","options":["1 cây thân cao, quả đỏ : 1 cây thân thấp, quả trắng.","3 cây thân cao, quả trắng : 1 cây thân thấp, quả đỏ.","1 cây thân cao, quả trắng : 1 cây thân thấp, quả đỏ.","9 cây thân cao, quả trắng : 7 cây thân thấp, quả đỏ."],"answer":"C"},{"n":24,"stem":"Cho cá thể có kiểu gene AB/ab (các gene liên kết hoàn toàn) tự thụ phấn. F1 thu được loại kiểu gene AB/ab với tỉ lệ","options":["50%.","25%.","75%.","100%."],"answer":"A"},{"n":25,"stem":"Một cá thể có kiểu gene AB/ab DE/de. Nếu các cặp gene liên kết hoàn toàn trong giảm phân thì qua thụ phấn có thể tạo ra tối đa bao nhiêu loại dòng thuần ở thế hệ sau?","options":["9.","4.","8.","16."],"answer":"B"},{"n":26,"stem":"Giả sử một tế bào sinh tinh có kiểu gene Ab/aB Dd giảm phân bình thường và có hoán vị gene giữa allele B và b. Theo lí thuyết, các loại giao tử được tạo ra từ tế bào này là","options":["ABD; abd hoặc ABd; abD hoặc AbD; aBd.","abD; abd hoặc ABd; ABD hoặc AbD; aBd.","ABD; AbD; aBd; abd hoặc ABd; Abd; aBD; abD.","ABD; ABd; abD; abd hoặc AbD; Abd; aBd; aBD."],"answer":"C"},{"n":27,"stem":"Trong đột biến cấu trúc NST, dạng đột biến nào không làm thay đổi số lượng gene trên NST?","options":["Mất đoạn","Lặp đoạn","Đảo đoạn","Chuyển đoạn"],"answer":"C"},{"n":28,"stem":"Cơ chế phát sinh đột biến cấu trúc NST là","options":["làm đứt gãy NST, tiếp hợp hoặc trao đổi chéo không đều giữa các chromatid.","quá trình tổng hợp protein hình thành thoi phân bào bị ức chế ở kì đầu của phân bào.","rối loạn quá trình nhân đôi của DNA trong quá trình phân bào.","làm đứt gãy NST dẫn đến rối loạn sự tiếp hợp trong giảm phân I."],"answer":"A"},{"n":29,"stem":"Đột biến cấu trúc NST có thể xuất hiện gene mới trong nhóm gene liên kết là","options":["mất đoạn","đảo đoạn","lặp đoạn","chuyển đoạn"],"answer":"C"},{"n":30,"stem":"Đặc điểm nào dưới đây không đúng đối với thể đột biến đa bội?","options":["Sinh tổng hợp các chất mạnh","Cơ quan sinh dưỡng lớn, chống chịu tốt","Thường gặp ở thực vật","Không có khả năng sinh giao tử bình thường"],"answer":"D"},{"n":31,"stem":"Dạng đột biến số lượng NST gây ra hội chứng Down là","options":["thể một ở cặp NST 23, có 45 NST.","thể ba ở cặp NST 21, có 47 NST.","thể một ở cặp NST 21, có 45 NST.","thể ba ở cặp NST 23, có 47 NST."],"answer":"B"},{"n":32,"stem":"Người ta có thể sử dụng dạng đột biến cấu trúc nào sau đây để loại bỏ những gene không mong muốn ra khỏi NST trong chọn giống cây trồng?","options":["Đột biến chuyển đoạn NST","Đột biến mất đoạn NST","Đột biến đảo đoạn NST","Đột biến lặp đoạn NST"],"answer":"B"},{"n":33,"stem":"Khi nói về đột biến cấu trúc NST, phát biểu nào sau đây không đúng?","options":["Đột biến mất đoạn có thể không gây chết sinh vật.","Đột biến lặp đoạn làm gia tăng số lượng gene, có thể xảy ra trên NST thường và NST giới tính.","Do đột biến chuyển đoạn gây chết sinh vật nên có thể sử dụng các dòng côn trùng mang đột biến chuyển đoạn làm công cụ phòng trừ sâu hại bằng biện pháp di truyền.","Đột biến đảo đoạn không làm thay đổi số lượng và thành phần gene của một NST."],"answer":"C"},{"n":34,"stem":"Khi nói về vai trò của đột biến cấu trúc NST đối với tiến hóa và chọn giống, phát biểu nào sau đây không đúng?","options":["Có thể dùng đột biến chuyển đoạn tạo các dòng côn trùng giảm khả năng sinh sản.","Dùng đột biến mất đoạn nhỏ để loại bỏ những gene không mong muốn ra khỏi cơ thể động vật.","Đột biến đảo đoạn góp phần tạo nên các nòi trong loài.","Đột biến lặp đoạn tạo điều kiện cho đột biến gene phát sinh allele mới."],"answer":"B"},{"n":35,"stem":"Đặc điểm khác nhau cơ bản giữa thể tự đa bội và thể dị đa bội có bộ NST với số lượng bằng nhau trong tế bào là","options":["số lượng NST","nguồn gốc NST","hình dạng NST","kích thước NST"],"answer":"B"},{"n":36,"stem":"Đậu Hà Lan có bộ NST 2n = 14. Tế bào sinh dưỡng của đậu Hà Lan có chứa 16 NST có thể được tìm thấy ở","options":["thể một hoặc thể bốn kép.","thể ba.","thể một hoặc thể ba.","thể bốn hoặc thể ba kép."],"answer":"D"},{"n":37,"stem":"Quan sát nhiều tế bào sinh dưỡng của một châu chấu có kiểu hình bình thường dưới kính hiển vi vào kì giữa, người ta thấy các tế bào chỉ có 23NST. Kết luận nào sau đây đúng nhất về cá thể châu chấu nói trên?","options":["Đó là châu chấu đực do ở châu chấu đực, cặp NST giới tính chỉ có một chiếc.","Đó là châu chấu đực do NST giới tính chỉ có một chiếc.","Đó là châu chấu đực do bị đột biến làm mấy đi một NST.","Có thể là châu chấu đực hoặc cái do đột biến làm mất đi 1 NST."],"answer":"B"},{"n":38,"stem":"Trong hình thành loài nhờ cơ chế lai xa và đa bội hóa, lúa mì Triticum monococcum (hệ gene AA, 2n = 14) lai với lúa mì hoang dại Aegilops speltoides (hệ gene BB, 2n = 14) được con lai (hệ gene AB, 2n = 14), bị bất thụ; gấp đôi bộ NST của lúa lai tạo lúa mì Triticum dicoccum (hệ gene AABB, 4n = 28), cho dạng lúa mì này lai với lúa mì hoang dại Aegilops squarrosa (hệ gene DD, 2n = 14) được con lai có hệ gene ABD với 3n = 21, bất thụ; gấp đôi số lượng NST của con lai tạo dạng lúa mì Triticum aestivum (lúa mì hiện nay) có hệ gene AABBDD với 6n = 42. Lúa mì hiện nay gọi là","options":["thể song nhị bội.","thể tam bội.","thể lục bội.","thể đa bội chẵn."],"answer":"C"},{"n":39,"stem":"Tế bào sinh dưỡng của một loài A có bộ NST 2n = 20. Trong tế bào sinh dưỡng ở một cá thể của loài này có tổng số NST là 19 và hàm lượng DNA không đổi. Tế bào đó đã xảy ra hiện tượng","options":["mất NST","dung hợp 2 NST với nhau","chuyển đoạn NST","lặp đoạn NST"],"answer":"B"},{"n":40,"stem":"Ruồi giấm có bộ nhiễm sắc thể 2n = 8. Số nhiễm sắc thể có trong tế bào của cá thể dạng đột biến thể một là bao nhiêu?","options":["9","7","10","6"],"answer":"B"}];
 var BIO_MINUTES = {10:15, 20:30, 40:45};
+/* Đề Sinh riêng “Đề kiểm tra tx 3”: 28 trắc nghiệm cố định, đã bỏ tự luận.
+   Không trộn vào BIO_BANK 40 câu và không dùng cho lượt xáo 10/20/40. */
+var BIO_TX3_BANK = [{"n":1,"stem":"Đối tượng làm bố mẹ trong nghiên cứu của Mendel là:","options":["Bố mẹ thuần chủng tương phản.","Bố có tính trạng trội, mẹ có tính trạng lặn hoặc ngược lại.","Bố mẹ dị hợp.","Bố mẹ có tính trạng trội."],"answer":"A","explain":"Mendel bắt đầu bằng các dòng thuần chủng có tính trạng tương phản để theo dõi sự phân li rõ ràng."},{"n":2,"stem":"Khi lai cơ thể thuần chủng khác nhau bởi 1 cặp tính trạng tương phản, tỉ lệ phân li kiểu hình ở F₂ theo quy luật phân li của Mendel là:","options":["1 : 1.","2 : 1.","3 : 1.","1 : 2."],"answer":"C","explain":"P: AA × aa → F₁ Aa; F₁ tự thụ cho 1AA : 2Aa : 1aa, kiểu hình trội : lặn = 3 : 1."},{"n":3,"stem":"Tương tác gene là","options":["một gene chi phối nhiều tính trạng.","hiện tượng gene đa hiệu.","nhiều gene không allele cùng chi phối một tính trạng.","di truyền đa gene."],"answer":"C","explain":"Dấu hiệu của tương tác gene là nhiều gene không allele cùng tham gia quy định một tính trạng."},{"n":4,"stem":"Tính trạng màu da ở người là trường hợp di truyền theo cơ chế","options":["một gene chi phối nhiều tính trạng.","nhiều gene không allele quy định nhiều tính trạng.","nhiều gene không allele cùng chi phối một tính trạng.","một gene bị đột biến thành nhiều allele."],"answer":"C","explain":"Màu da do nhiều gene không allele cùng chi phối, theo kiểu cộng gộp."},{"n":5,"stem":"Trong thí nghiệm của Morgan phát hiện ra sự di truyền liên kết với NST giới tính X, kết quả phép lai thuận F₂ thu được","options":["100% ruồi mắt đỏ.","3 ruồi mắt đỏ : 1 ruồi mắt trắng (chỉ có ở con đực).","1 ruồi mắt đỏ : 1 ruồi mắt trắng (chỉ có ở con đực).","1 ruồi đực mắt đỏ : 1 ruồi cái mắt trắng : 1 ruồi đực mắt trắng : 1 ruồi cái mắt đỏ."],"answer":"B","explain":"Lai thuận cái mắt đỏ thuần chủng × đực mắt trắng cho F₂ tỉ lệ 3 đỏ : 1 trắng; ruồi trắng đều là đực."},{"n":6,"stem":"Sự di truyền của các tính trạng ở các loài động vật có vú chỉ do gene nằm trên nhiễm sắc thể Y quy định có đặc điểm gì?","options":["Chỉ di truyền ở giới đồng giao tử.","Chỉ di truyền ở giới đực.","Chỉ di truyền ở giới cái.","Chỉ di truyền ở giới dị giao tử."],"answer":"B","explain":"Ở động vật có vú, NST Y chỉ có ở con đực nên gene trên Y truyền từ bố sang con trai."},{"n":7,"stem":"Ở người, bệnh mù màu (đỏ, lục) là do đột biến gene lặn nằm trên nhiễm sắc thể giới tính X gây nên (Xᵐ). Nếu mẹ bình thường, bố bị mù màu thì con trai mù màu đã nhận Xᵐ từ:","options":["bà nội.","bố.","mẹ.","ông nội."],"answer":"C","explain":"Con trai nhận Y từ bố và X từ mẹ; muốn mù màu, Xᵐ phải đến từ mẹ (mẹ bình thường nhưng mang gene bệnh)."},{"n":8,"stem":"Trong các phát biểu sau, có bao nhiêu phát biểu đúng khi nói về NST giới tính ở động vật?\n(1) NST giới tính chỉ có ở tế bào sinh dục.\n(2) NST giới tính chỉ chứa các gene quy định tính trạng giới tính.\n(3) Hợp tử mang cặp NST giới tính XY bao giờ cũng phát triển thành cơ thể đực.\n(4) NST giới tính có thể bị đột biến về cấu trúc và số lượng.","options":["1.","2.","3.","4."],"answer":"A","explain":"Chỉ (4) đúng. NST giới tính có ở mọi tế bào, còn chứa gene quy định tính trạng thường; XY không phải ở mọi loài đều là đực."},{"n":9,"stem":"Phát biểu nào dưới đây về quy luật hoán vị gene là không đúng?","options":["Làm xuất hiện các tổ hợp gene mới từ sự đổi chỗ giữa các allele nằm trên các NST khác nhau của cặp tương đồng.","Trên cùng một NST, các gene nằm càng xa nhau thì tần số hoán vị gene càng bé và ngược lại.","Do xu hướng chủ yếu của các gene là liên kết nên trong giảm phân tần số hoán vị gene không vượt quá 50%.","Cơ sở tế bào học của quy luật hoán vị gene là hiện tượng trao đổi chéo giữa các chromatid của cặp NST tương đồng xảy ra trong quá trình giảm phân I."],"answer":"B","explain":"Gene càng xa nhau càng dễ trao đổi chéo nên tần số hoán vị càng lớn, không phải càng bé."},{"n":10,"stem":"Ở các loài sinh vật lưỡng bội, số nhóm gene liên kết ở mỗi loài bằng số","options":["tính trạng của loài.","NST trong bộ lưỡng bội của loài.","NST trong bộ đơn bội của loài.","giao tử của loài."],"answer":"C","explain":"Mỗi NST trong bộ đơn bội là một nhóm gene liên kết, nên số nhóm bằng n."},{"n":11,"stem":"Ở một loài thực vật, allele A quy định thân cao, allele a: thân thấp; allele B: quả đỏ, allele b: quả trắng. Biết các gene liên kết hoàn toàn với nhau, cho cây có kiểu gene Ab/aB giao phấn với cây có kiểu gene ab/ab thì tỉ lệ kiểu hình thu được ở F₁ là","options":["1 cây thân cao, quả đỏ : 1 cây thân thấp, quả trắng.","3 cây thân cao, quả trắng : 1 cây thân thấp, quả đỏ.","1 cây thân cao, quả trắng : 1 cây thân thấp, quả đỏ.","9 cây thân cao, quả trắng : 7 cây thân thấp, quả đỏ."],"answer":"C","explain":"Liên kết hoàn toàn: Ab/aB cho giao tử Ab và aB; lai với ab/ab cho Ab/ab (cao, trắng) và aB/ab (thấp, đỏ) theo tỉ lệ 1 : 1."},{"n":12,"stem":"Cho cá thể có kiểu gene AB/ab (các gene liên kết hoàn toàn) tự thụ phấn. F₁ thu được loại kiểu gene này với tỉ lệ","options":["50%.","25%.","75%.","100%."],"answer":"A","explain":"Giao tử AB và ab mỗi loại 1/2; kiểu gene AB/ab hình thành theo hai cách: 2 × 1/2 × 1/2 = 50%."},{"n":13,"stem":"Giả sử một tế bào sinh tinh có kiểu gene Ab/aB Dd giảm phân bình thường và có hoán vị gene giữa allele B và b. Theo lí thuyết, các loại giao tử được tạo ra từ tế bào này là","options":["ABD; abd hoặc ABd; abD hoặc AbD; aBd.","abD; abd hoặc ABd; ABD hoặc AbD; aBd.","ABD; AbD; aBd; abd hoặc ABd; Abd; aBD; abD.","ABD; ABd; abD; abd hoặc AbD; Abd; aBd; aBD."],"answer":"C","explain":"Một tế bào sinh tinh tạo 4 tinh trùng. Trao đổi chéo tạo các chromatid Ab, AB, aB, ab; kết hợp với sự phân li D/d cho một trong hai bộ giao tử ở phương án C."},{"n":14,"stem":"Trong đột biến cấu trúc NST, dạng đột biến nào không làm thay đổi số lượng gene trên NST?","options":["Mất đoạn","Lặp đoạn","Đảo đoạn","Chuyển đoạn"],"answer":"C","explain":"Đảo đoạn chỉ đổi trình tự gene trên NST, không làm mất hay thêm gene."},{"n":15,"stem":"Đặc điểm nào dưới đây không đúng đối với thể đột biến đa bội?","options":["Sinh tổng hợp các chất mạnh","Cơ quan sinh dưỡng lớn, chống chịu tốt","Thường gặp ở thực vật","Không có khả năng sinh giao tử bình thường"],"answer":"D","explain":"Không phải mọi thể đa bội đều không tạo được giao tử bình thường; thể đa bội chẵn vẫn có thể giảm phân và sinh sản."},{"n":16,"stem":"Khi nói về vai trò của đột biến cấu trúc NST đối với tiến hóa và chọn giống, phát biểu nào sau đây không đúng?","options":["Có thể dùng đột biến chuyển đoạn tạo các dòng côn trùng giảm khả năng sinh sản.","Dùng đột biến mất đoạn nhỏ để loại bỏ những gene không mong muốn ra khỏi cơ thể động vật.","Đột biến đảo đoạn góp phần tạo nên các nòi trong loài.","Đột biến lặp đoạn tạo điều kiện cho đột biến gene phát sinh allele mới."],"answer":"B","explain":"Mất đoạn ở động vật thường gây hại lớn, không phải biện pháp an toàn để loại bỏ gene không mong muốn như phát biểu B."},{"n":17,"stem":"Đậu Hà Lan có bộ NST 2n = 14. Tế bào sinh dưỡng của đậu Hà Lan có chứa 16 NST có thể được tìm thấy ở","options":["thể một hoặc thể bốn kép.","thể ba.","thể một hoặc thể ba.","thể bốn hoặc thể ba kép."],"answer":"D","explain":"2n + 2 = 16 là thể bốn; thể ba kép là 2n + 1 + 1 = 16."},{"n":18,"stem":"Quan sát nhiều tế bào sinh dưỡng của một châu chấu có kiểu hình bình thường dưới kính hiển vi vào kì giữa, người ta thấy các tế bào chỉ có 23 NST. Kết luận nào sau đây đúng nhất về cá thể châu chấu nói trên?","options":["Đó là châu chấu đực do ở châu chấu đực, cặp NST giới tính chỉ có một chiếc.","Đó là châu chấu đực do NST giới tính chỉ có một chiếc.","Đó là châu chấu đực do bị đột biến làm mất đi một NST.","Có thể là châu chấu đực hoặc cái do đột biến làm mất đi 1 NST."],"answer":"B","explain":"Châu chấu cái có 24 NST (XX), châu chấu đực có 23 NST (XO); đây là cơ chế giới tính bình thường, không phải đột biến."},{"n":19,"stem":"Tế bào sinh dưỡng của một loài A có bộ NST 2n = 20. Trong tế bào sinh dưỡng ở một cá thể của loài này có tổng số NST là 19 và hàm lượng DNA không đổi. Tế bào đó đã xảy ra hiện tượng","options":["mất NST","dung hợp 2 NST với nhau","chuyển đoạn NST","lặp đoạn NST"],"answer":"B","explain":"Số NST giảm 1 nhưng hàm lượng DNA không đổi cho thấy hai NST đã dung hợp thành một, không phải mất vật chất di truyền."},{"n":20,"stem":"Ruồi giấm có bộ nhiễm sắc thể 2n = 8. Số nhiễm sắc thể có trong tế bào của cá thể dạng đột biến thể một là bao nhiêu?","options":["9","7","10","6"],"answer":"B","explain":"Thể một là 2n − 1 = 8 − 1 = 7 NST."},{"n":21,"stem":"Khi cho giao phấn 2 thứ đậu thơm thuần chủng hoa đỏ thẫm và hoa trắng với nhau, F₁ được toàn đậu đỏ thẫm, F₂ thu được 9/16 đỏ thẫm : 7/16 trắng. Biết rằng các gene quy định tính trạng nằm trên nhiễm sắc thể thường. Tính trạng trên chịu sự chi phối của quy luật tương tác gene kiểu","options":["át chế","bổ sung.","bổ sung hoặc cộng gộp.","cộng gộp."],"answer":"B","explain":"Tỉ lệ 9 : 7 là dấu hiệu điển hình của tương tác bổ sung giữa hai gene không allele."},{"n":22,"stem":"Thực hiện phép lai AaBbDd × AaBbdd. Cho biết đời con thu được bao nhiêu kiểu gene và kiểu hình?","options":["18 kiểu gene, 8 kiểu hình","18 kiểu gene, 4 kiểu hình","12 kiểu gene, 8 kiểu hình","12 kiểu gene, 4 kiểu hình"],"answer":"A","explain":"Aa × Aa và Bb × Bb: mỗi cặp cho 3 kiểu gene, 2 kiểu hình; Dd × dd cho 2 kiểu gene, 2 kiểu hình. Tổng: 3×3×2=18 kiểu gene; 2×2×2=8 kiểu hình."},{"n":23,"stem":"Ở người, allele m quy định bệnh mù màu (đỏ và lục), allele trội tương ứng M quy định mắt nhìn màu bình thường, gene này nằm trên nhiễm sắc thể giới tính X ở vùng không tương đồng với nhiễm sắc thể giới tính Y. Allele a quy định bệnh bạch tạng, allele trội tương ứng A quy định da bình thường, gene này nằm trên nhiễm sắc thể thường. Trong trường hợp không có đột biến xảy ra, theo lí thuyết, cặp vợ chồng có kiểu gene nào sau đây có thể sinh con mắc cả hai bệnh trên?","options":["AaXᴹXᵐ × AAXᵐY.","AaXᴹXᴹ × AAXᵐY.","AaXᵐXᵐ × AaXᴹY.","AaXᵐXᵐ × AAXᴹY."],"answer":"C","explain":"Muốn có con bạch tạng aa, cả bố và mẹ phải mang a. Mẹ XᵐXᵐ truyền Xᵐ cho con trai nên con trai mù màu; kết hợp aa cho con mắc cả hai bệnh."},{"n":24,"stem":"Biết rằng mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn. Phép lai nào sau đây cho đời con có kiểu hình phân li theo tỉ lệ 1 : 1 : 1 : 1?","options":["Ab/ab × aB/ab.","Ab/ab × aB/aB.","AB/aB × Ab/ab.","aB/ab × ab/ab."],"answer":"A","explain":"Ab/ab cho giao tử Ab, ab; aB/ab cho aB, ab. Bốn tổ hợp cho bốn kiểu hình A−bb, A−B−, aaB−, aabb với tỉ lệ bằng nhau."},{"n":25,"stem":"Ở một loài thực vật, A: thân cao, a: thân thấp; B: quả đỏ, b: quả vàng. Cho cá thể Ab/aB (hoán vị gene với tần số f = 20% ở cả 2 giới) tự thụ phấn. Tỉ lệ loại kiểu gene Ab/aB được hình thành ở F₁ là","options":["16%.","32%.","24%.","51%."],"answer":"B","explain":"Giao tử liên kết Ab và aB mỗi loại (1−f)/2 = 40%. Kiểu gene Ab/aB hình thành theo hai cách: 2 × 40% × 40% = 32%."},{"n":26,"stem":"Một loài thực vật lưỡng bội có 12 nhóm gene liên kết. Giả sử có 6 thể đột biến của loài này được kí hiệu từ I đến VI với số lượng nhiễm sắc thể (NST) ở kì giữa trong mỗi tế bào sinh dưỡng như sau:\nThể đột biến: I, II, III, IV, V, VI\nSố lượng NST: 48, 84, 72, 36, 60, 25\nTrong các thể đột biến trên có bao nhiêu thể đa bội lẻ?","options":["1","2","3","4"],"answer":"C","explain":"12 nhóm liên kết ⇒ n = 12. Các số 84 = 7n, 36 = 3n, 60 = 5n là đa bội lẻ: có 3 thể."},{"n":27,"stem":"Ở loài sâm Ngọc Linh có bộ NST 2n = 24, lấy phôi sâm Ngọc Linh xử lí trong môi trường có bổ sung Colchicine. Dự đoán số lượng NST trong tế bào sâm Ngọc Linh bị đột biến là bao nhiêu?","options":["24","36","48","60"],"answer":"C","explain":"Colchicine ức chế hình thành thoi phân bào, làm bộ NST nhân đôi: 2n = 24 → 4n = 48."},{"n":28,"stem":"Khi cho cây đậu Hà Lan F₁ hoa đỏ giao phấn với cây hoa trắng, tỉ lệ phân li kiểu hình của F₂ là","options":["1 : 1.","2 : 1.","3 : 1.","1 : 2"],"answer":"A","explain":"F₁ hoa đỏ dị hợp Aa lai với cây hoa trắng aa cho 1Aa : 1aa, tức 1 hoa đỏ : 1 hoa trắng."}];
 
 var TOPICS = ["Amino acid","Peptide","Protein – enzyme","Polymer","Vật liệu polymer","Thế điện cực"];
 /* Khoảng số câu gốc trong file LT_HK1.pdf của từng bài (câu 109 Polymer đã loại vì lỗi). */
@@ -3034,6 +3051,10 @@ function topicLabel(t){
   return i >= 0 ? "Bài " + (i+1) + " · " + t : t;
 }
 function isBioExam(ex){ return !!ex && ex.subjectId === "sinh-hoc"; }
+function isBioTx3Exam(ex){
+  return !!ex && (ex.mode === "bio-tx3" ||
+    (ex.mode === "retry" && ex.originMode === "bio-tx3"));
+}
 function subjectIdOfExam(ex){ return (ex && ex.subjectId) || "hoa"; }
 function selectedTopics(){
   return Array.prototype.map.call(
@@ -3427,6 +3448,24 @@ function buildBioExam(count){
     missing:[]};
 }
 
+/* Đề kiểm tra tx 3: giữ nguyên thứ tự câu 1–28 và phương án A–D gốc. */
+function buildBioTx3Exam(){
+  var mcq = BIO_TX3_BANK.map(function(q){
+    return {topic:"Đề kiểm tra tx 3", sourceNo:q.n, stem:q.stem, level:null,
+      options:q.options.slice(), correct:"ABCD".indexOf(q.answer),
+      explain:q.explain, chosen:-1};
+  });
+  return {mcq:mcq, tf:[], short:[], code:"TX3",
+    codeLabel:"Đề kiểm tra tx 3",
+    mode:"bio-tx3", subjectId:"sinh-hoc", subjectName:"Sinh học",
+    bioCount:28, tx3:true,
+    topics:["Đề kiểm tra tx 3"], parts:["i"],
+    label:"Sinh học · Đề kiểm tra tx 3",
+    shortLabel:"Sinh học · Đề kiểm tra tx 3",
+    maxScore:10, mcqPoints:10/28, durationSec:35*60,
+    missing:[]};
+}
+
 /* Lịch sử của mục đã gỡ khỏi web: giữ nguyên dữ liệu/điểm, chỉ đổi nhãn
    hiển thị thành trung tính để trang không còn dấu vết mục cũ và không lỗi. */
 function isRemovedExamHistory(h){
@@ -3452,8 +3491,12 @@ function updateExamInfo(){
       "<p>" + totalQuestions(ex) + " câu · thang 10 · " +
       Math.round(ex.durationSec/60) + " phút." +
       (ex.mode==="retry"
-        ? " Câu sai/chưa làm, đã xáo lại."
-        : "") +
+        ? (isBioTx3Exam(ex)
+            ? " Câu sai/chưa làm, giữ nguyên thứ tự và phương án gốc."
+            : " Câu sai/chưa làm, đã xáo lại.")
+        : (isBioTx3Exam(ex)
+            ? " Cố định thứ tự câu và phương án A–D gốc, không tự luận."
+            : "")) +
       "</p>";
   } else if(ex.mode === "demo"){
     info.className = "practice-info";
@@ -3487,10 +3530,15 @@ function applyExamChrome(exam){
   document.getElementById("practiceTag").textContent =
     practiceActive ? "MỤC 2 · ĐANG CHẠY" : "MỤC 2 · ÔN THEO BÀI";
   document.getElementById("shuffleBtn").innerHTML =
-    IC("shuffle") + (bio || currentMode==="demo" ? "Xáo đề mới" : "Xáo lại");
+    IC(isBioTx3Exam(exam) ? "redo" : "shuffle") +
+    (isBioTx3Exam(exam) ? "Làm lại Đề kiểm tra tx 3"
+      : bio || currentMode==="demo" ? "Xáo đề mới" : "Xáo lại");
   document.getElementById("examTitle").innerHTML =
     '<span class="sec-ic">' + IC(exam.mode==="retry" ? "redo" : bio ? "leaf" : "file") + "</span>" +
-    (exam.mode==="retry" ? "Làm lại câu sai" + (bio ? " · Sinh học" : "")
+    (exam.mode==="retry"
+      ? "Làm lại câu sai" + (isBioTx3Exam(exam)
+          ? " · Sinh học · Đề kiểm tra tx 3" : bio ? " · Sinh học" : "")
+    : isBioTx3Exam(exam) ? "Sinh học · Đề kiểm tra tx 3"
     : bio ? "Luyện Sinh học · " + exam.bioCount + " câu"
     : (exam.mode==="demo" ? "Mục 1 · Đề thi demo trộn" : "Mục 2 · Luyện theo bài"));
   document.getElementById("examNote").textContent =
@@ -3501,8 +3549,9 @@ function applyExamChrome(exam){
     ? "Mục 1 · Đề demo trộn · 45 phút"
     : (exam.mode==="retry" ? "" : "Mục 2 · ") + exam.shortLabel +
       " · " + Math.round(exam.durationSec/60) + " phút";
-  document.getElementById("bankChip").innerHTML = bio
-    ? "Ngân hàng Sinh: <b>40</b> câu"
+  document.getElementById("bankChip").innerHTML = isBioTx3Exam(exam)
+    ? "Đề kiểm tra tx 3: <b>28</b> câu"
+    : bio ? "Ngân hàng Sinh: <b>40</b> câu"
     : "Ngân hàng: <b>" + poolFor("i",TOPICS).length + "</b> TN · <b>" +
       poolFor("ii",TOPICS).length + "</b> ĐS · <b>" +
       poolFor("iii",TOPICS).length + "</b> ngắn";
@@ -3510,12 +3559,15 @@ function applyExamChrome(exam){
     ? "Nhãn Câu gốc ở đầu câu"
     : "Nhãn bài + câu gốc ở đầu câu";
   document.getElementById("examExitLbl").textContent = bio
-    ? "Quay về chọn số câu"
+    ? "Quay về chọn đề Sinh"
     : practiceActive ? "Quay về tích chọn"
     : "Quay về thiết lập";
   document.getElementById("startBtn").title =
     "Bắt đầu tính giờ " + Math.round(exam.durationSec/60) + " phút";
-  if(bio && exam.bioCount) syncBioCountUI(exam.bioCount);
+  if(bio && exam.mode === "bio" && exam.bioCount) syncBioCountUI(exam.bioCount);
+  var crumbModeEl = document.getElementById("crumbMode");
+  if(crumbModeEl && bio) crumbModeEl.textContent =
+    isBioTx3Exam(exam) ? "Đề kiểm tra tx 3" : "Luyện trắc nghiệm";
 }
 
 /* Chuyển màn trong môn: thiết lập / làm bài / kết quả.
@@ -3566,7 +3618,9 @@ function startExam(exam, screen){
 function newExam(mode, screen){
   mode = mode || currentMode;
   var exam;
-  if(mode === "bio"){
+  if(mode === "bio-tx3"){
+    exam = buildBioTx3Exam();
+  } else if(mode === "bio"){
     exam = buildBioExam(selectedBioCount());
   } else if(mode === "practice"){
     var info = updatePickSummary();
@@ -3582,9 +3636,11 @@ function newExam(mode, screen){
 /* Lượt làm lại: chỉ các câu sai/chưa làm của lượt vừa nộp,
    xáo lại thứ tự câu và vị trí đáp án (Phần II xáo thứ tự ý a–d). */
 function buildRetryExam(prev){
-  var mcq = shuffle(prev.mcq.filter(function(q){ return q.status!=="right"; }))
+  var tx3 = isBioTx3Exam(prev);
+  var wrongMcq = prev.mcq.filter(function(q){ return q.status!=="right"; });
+  var mcq = (tx3 ? wrongMcq : shuffle(wrongMcq))
     .map(function(q){
-      var idx = shuffle([0,1,2,3]);
+      var idx = tx3 ? [0,1,2,3] : shuffle([0,1,2,3]);
       return {topic:q.topic, sourceNo:q.sourceNo, calc:!!q.calc, stem:q.stem, level:q.level,
         explain:q.explain, img:q.img, imgAlt:q.imgAlt,
         options: idx.map(function(i){ return q.options[i]; }),
@@ -3615,19 +3671,22 @@ function buildRetryExam(prev){
   var bio = isBioExam(prev);
   var totalRedo = mcq.length + tf.length + short.length;
   var maxScore = bio ? 10 : mcq.length*0.25 + tf.length*1 + short.length*0.25;
-  var minutes = bio
-    ? Math.max(5, Math.ceil(totalRedo * 45/40))
+  var minutes = tx3
+    ? Math.max(5, Math.ceil(totalRedo * 35/28))
+    : bio ? Math.max(5, Math.ceil(totalRedo * 45/40))
     : Math.max(5, Math.ceil(mcq.length*1.25 + tf.length*3 + short.length*2));
   var code = (bio ? "SH" : "LS") + String(100+Math.floor(Math.random()*900));
   return {mcq:mcq, tf:tf, short:short, code:code, codeLabel:"Mã lượt " + code,
     mode:"retry", subjectId:subjectIdOfExam(prev),
     subjectName:prev.subjectName || "Hóa học",
-    bioCount: bio ? totalRedo : undefined,
+    bioCount: bio ? totalRedo : undefined, tx3:tx3,
     mcqPoints: bio && mcq.length ? 10/mcq.length : undefined,
     originMode: prev.mode==="retry" ? (prev.originMode||"demo") : prev.mode,
     fromCode:prev.codeLabel, topics:topics, parts:parts,
-    label:"Làm lại câu sai · từ " + prev.codeLabel,
-    shortLabel:"Làm lại câu sai (" + (mcq.length+tf.length+short.length) + " câu)",
+    label: tx3 ? "Sinh học · Đề kiểm tra tx 3 · Làm lại câu sai"
+      : "Làm lại câu sai · từ " + prev.codeLabel,
+    shortLabel: tx3 ? "Sinh học · Đề kiểm tra tx 3"
+      : "Làm lại câu sai (" + (mcq.length+tf.length+short.length) + " câu)",
     maxScore:maxScore, durationSec:minutes*60, missing:[]};
 }
 function startRetry(){
@@ -3696,7 +3755,8 @@ function doNewExam(mode){
     window.scrollTo({top:0, behavior:"instant"});
 }
 function requestNewExam(mode){
-  if(mode === "bio" && document.getElementById("bioSetup").hidden){
+  if((mode === "bio" || mode === "bio-tx3") &&
+     document.getElementById("bioSetup").hidden){
     document.getElementById("examSec").scrollIntoView({behavior:"smooth"});
     return;
   }
@@ -3713,8 +3773,9 @@ function requestNewExam(mode){
       "Đã làm " + c.total + "/" + total + " câu. Lượt mới sẽ bỏ bài đang làm.",
       [{label:"Ở lại", cls:"btn-ghost"},
        {label: mode==="demo" ? "Chạy đề demo"
+          : mode==="bio-tx3" ? "Làm Đề kiểm tra tx 3"
           : mode==="bio" ? "Xáo đề Sinh mới" : "Chạy luyện",
-        cls: mode==="practice" ? "btn-submit" : "btn-shuffle",
+        cls: mode==="practice" || mode==="bio-tx3" ? "btn-submit" : "btn-shuffle",
         fn:function(){ doNewExam(mode); }}]);
   } else {
     doNewExam(mode);
@@ -3732,7 +3793,7 @@ function renderExam(){
     var bio = isBioExam(ex);
     var perMcq = ex.mcqPoints || 0.25;
     html += '<div class="part-head" data-part-head="i"><h3>' +
-      (bio ? 'Trắc nghiệm Sinh học' : 'Phần I · Trắc nghiệm') +
+      (isBioTx3Exam(ex) ? 'Sinh học · Đề kiểm tra tx 3' : bio ? 'Trắc nghiệm Sinh học' : 'Phần I · Trắc nghiệm') +
       '<span class="part-count">' + ex.mcq.length + ' câu · ' +
       fmt(ex.mcq.length*perMcq) + ' điểm</span></h3>' +
       '<p>' + ex.mcq.length + ' câu · chọn 1 đáp án · đúng ' +
@@ -4024,6 +4085,7 @@ function shortCorrect(q){
 /* Điều hướng quay về dùng chung cho kết quả / xem đáp án / đang làm bài.
    Chỉ chuyển màn; bài đang làm dở được giữ nguyên, đồng hồ vẫn chạy. */
 function changeSetupLabel(ex){
+  if(isBioTx3Exam(ex)) return "Đổi đề Sinh";
   if(isBioExam(ex)) return "Đổi số câu";
   if(ex.mode === "practice" ||
      (ex.mode === "retry" && ex.originMode === "practice"))
@@ -4070,7 +4132,7 @@ function bindScoreButtons(){
   if(retryBtn) retryBtn.addEventListener("click",startRetry);
   var againBtn = document.getElementById("againBtn");
   if(againBtn) againBtn.addEventListener("click",function(){
-    if(isBioExam(ex) && ex.mode!=="retry" && ex.bioCount) syncBioCountUI(ex.bioCount);
+    if(isBioExam(ex) && ex.mode==="bio" && ex.bioCount) syncBioCountUI(ex.bioCount);
     doNewExam(ex.mode==="retry" ? (ex.originMode||"demo") : ex.mode);
   });
   var changeBtn = document.getElementById("changePickBtn");
@@ -4288,7 +4350,10 @@ function submitExam(auto){
   if(historyList.length > 40) historyList = historyList.slice(0,40);
   saveHistory();
   renderHistory();
-  var cardName = (ex.subjectName || "Hóa học") + " · " +
+  var cardName = isBioTx3Exam(ex)
+    ? "Sinh học · Đề kiểm tra tx 3" +
+      (ex.mode === "retry" ? " · Làm lại câu sai" : "")
+    : (ex.subjectName || "Hóa học") + " · " +
     (ex.mode === "retry" ? "Làm lại câu sai"
       : bio ? "Trắc nghiệm " + (ex.bioCount || ex.mcq.length) + " câu"
       : ex.mode === "demo" ? "Đề thi demo" : "Ôn theo bài");
@@ -4319,7 +4384,8 @@ function submitExam(auto){
           : IC("check") + "Đã đúng hết") +
       '</button>' +
       '<button type="button" class="btn btn-shuffle" id="againBtn">' +
-        (bio ? IC("shuffle") + "Xáo đề Sinh mới"
+        (isBioTx3Exam(ex) ? IC("redo") + "Làm lại Đề kiểm tra tx 3"
+          : bio ? IC("shuffle") + "Xáo đề Sinh mới"
           : ex.mode==="demo" || (ex.mode==="retry" && ex.originMode==="demo")
           ? IC("shuffle") + "Xáo đề demo mới"
           : IC("shuffle") + "Xáo lại bài đã tích") +
@@ -4397,6 +4463,10 @@ function saveHistory(){
   }
 }
 function modeLabelOf(ex){
+  if(isBioTx3Exam(ex))
+    return ex.mode==="retry"
+      ? "Đề kiểm tra tx 3 · Làm lại câu sai"
+      : "Đề kiểm tra tx 3";
   if(isBioExam(ex))
     return ex.mode==="retry"
       ? "Làm lại câu sai · từ " + (ex.fromCode || "")
@@ -4903,6 +4973,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".bio-count-btn"),functio
 document.getElementById("runBioBtn").addEventListener("click",function(){
   requestNewExam("bio");
 });
+document.getElementById("runBioTx3Btn").addEventListener("click",function(){
+  requestNewExam("bio-tx3");
+});
 document.getElementById("topicPicks").addEventListener("change",updatePickSummary);
 document.getElementById("partPicks").addEventListener("change",updatePickSummary);
 document.getElementById("pickAllTopics").addEventListener("click",function(){
@@ -4963,7 +5036,7 @@ function floatBackView(){
 }
 function floatBackSetupLabel(){
   var ex = state ? state.exam : null;
-  if(ex && isBioExam(ex)) return "Quay về chọn số câu";
+  if(ex && isBioExam(ex)) return "Quay về chọn đề Sinh";
   if(ex && (ex.mode === "practice" ||
      (ex.mode === "retry" && ex.originMode === "practice")))
     return "Quay về tích chọn";
@@ -5038,13 +5111,15 @@ function syncTopBar(){
     crumbSubject = "Chọn môn học"; crumbCurrent = "";
   } else if(view === "subject" && bio){
     titleFull = "Sinh học 12 · Cuối kì I"; titleShort = "Sinh học 12";
-    sub = "40 câu · thang 10";
+    sub = "40 câu + Đề kiểm tra tx 3 · thang 10";
     backLbl = "Chọn môn"; backTitle = "Quay lại trang chọn môn";
     crumbSubject = "Sinh học";
     crumbCurrent = subjectScreen === "result" ? "Kết quả"
       : subjectScreen === "review" ? "Xem đáp án"
-      : subjectScreen === "exam" ? (retrying ? "Làm lại câu sai" : "Luyện trắc nghiệm")
-      : "Chọn số câu";
+      : subjectScreen === "exam"
+        ? (isBioTx3Exam(state && state.exam) ? "Đề kiểm tra tx 3"
+           : retrying ? "Làm lại câu sai" : "Luyện trắc nghiệm")
+      : "Chọn đề";
   } else if(view === "subject"){
     titleFull = "Hóa học 12 · Cuối kì 1"; titleShort = "Hóa học 12";
     sub = "6 bài nồng cốt · thang 10";
@@ -5083,7 +5158,7 @@ function syncTopBar(){
   document.getElementById("topTabDemo").innerHTML = IC(bio ? "leaf" : "file") +
     (bio ? "Trắc nghiệm" : "Đề thi demo");
   document.getElementById("topTabPractice").innerHTML = IC(bio ? "target" : "checksq") +
-    (bio ? "Chọn số câu" : "Ôn theo bài");
+    (bio ? "Chọn đề" : "Ôn theo bài");
   var tabs = {topTabDemo: view === "subject" && subjectScreen === "setup" && !practice,
               topTabPractice: view === "subject" && subjectScreen === "setup" && practice,
               topTabHistory: view === "history" || view === "detail"};
@@ -5161,9 +5236,9 @@ var SUBJECTS = [
    }},
   {id:"sinh-hoc", name:"Sinh học", icon:"leaf", status:"open",
    meta:"Cuối kì I · Lớp 12", tint:"#e6f4ec", ink:"#178a4c",
-   desc:"40 câu trắc nghiệm · chọn 10/20/40 câu.",
+   desc:"Bộ 40 câu chọn 10/20/40 + Đề kiểm tra tx 3 riêng 28 câu.",
    stats:function(){
-     return ["40 câu", "10/20/40 câu", "Thang 10", "Xáo đề"];
+     return ["40 câu", "Đề kiểm tra tx 3 · 28 câu", "Thang 10"];
    }}
 ];
 var currentSubject = null;
@@ -5192,7 +5267,7 @@ function renderSubjects(){
     SUBJECTS.map(subjectCard).join("");
   var hoa = SUBJECTS.filter(function(x){ return x.id === "hoa"; })[0];
   document.getElementById("homeBankChip").textContent =
-    "Hóa " + hoa.stats()[1] + " · Sinh 40 câu";
+    "Hóa " + hoa.stats()[1] + " · Sinh 40 câu + tx 3";
 }
 function showSubjectNotice(html){
   var n = document.getElementById("subjectNotice");
