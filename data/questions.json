@@ -835,7 +835,8 @@
      "−CH₂−.",
      "−CH₂−CH₂−."
     ],
-    "answer": "D"
+    "answer": "D",
+    "keyStem": "Một polymer Y có cấu tạo mạch như hình dưới. Công thức một mắt xích của polymer Y là"
    },
    {
     "topic": "Polymer",
@@ -1231,7 +1232,8 @@
      "Polyacrylonitrile.",
      "Poly(vinyl chloride)."
     ],
-    "answer": "C"
+    "answer": "C",
+    "keyStem": "Polymer nào sau đây có công thức cấu tạo như hình dưới?"
    },
    {
     "topic": "Vật liệu polymer",
@@ -1264,7 +1266,8 @@
      "Cao su.",
      "Tơ."
     ],
-    "answer": "D"
+    "answer": "D",
+    "keyStem": "Cho polymer có cấu tạo như hình dưới. Polymer trên được dùng sản xuất loại vật liệu polymer nào sau đây?"
    },
    {
     "topic": "Vật liệu polymer",
@@ -1539,7 +1542,8 @@
      "Polybuta-1,3-diene.",
      "Polystyrene."
     ],
-    "answer": "C"
+    "answer": "C",
+    "keyStem": "Phản ứng như hình dưới dùng để điều chế polymer nào sau đây?"
    },
    {
     "topic": "Vật liệu polymer",
@@ -1671,7 +1675,8 @@
      "Fe₃+/Fe.",
      "Fe₂+/Fe₃+."
     ],
-    "answer": "A"
+    "answer": "A",
+    "keyStem": "Kí hiệu cặp oxi hoá − khử ứng với quá trình khử: Fe³⁺ + 1e ⇌ Fe²⁺ là"
    },
    {
     "topic": "Thế điện cực",
@@ -1682,7 +1687,8 @@
      "Fe₃+/Fe.",
      "Fe(OH)₃/Fe(OH)₂."
     ],
-    "answer": "D"
+    "answer": "D",
+    "keyStem": "Kí hiệu cặp oxi hoá – khử tương ứng với quá trình khử: Fe(OH)₃ + 1e ⇌ Fe(OH)₂ + OH⁻ là"
    },
    {
     "topic": "Thế điện cực",
@@ -1781,7 +1787,8 @@
      "H₂O/H₂, OH−.",
      "Mg₂+/Mg."
     ],
-    "answer": "B"
+    "answer": "B",
+    "keyStem": "Cho thứ tự sắp xếp các cặp oxi hoá − khử trong dãy điện hoá: Mg²⁺/Mg; H₂O/H₂, OH−; 2H+/H₂; Ag⁺/Ag. Cặp oxi hoá − khử có giá trị thế điện cực chuẩn lớn nhất trong dãy là"
    },
    {
     "topic": "Thế điện cực",
@@ -1792,7 +1799,8 @@
      "Cu có tính khử yếu hơn Ag.",
      "Cu là chất khử, Ag+ là chất oxi hoá."
     ],
-    "answer": "D"
+    "answer": "D",
+    "keyStem": "Cho phản ứng hoá học: Cu + 2Ag+ ⎯⎯ → Cu²⁺ + 2Ag. Phát biểu nào sau đây về phản ứng trên là đúng?"
    },
    {
     "topic": "Thế điện cực",
@@ -1803,7 +1811,8 @@
      "Fe₃+ bị Cu khử thành Fe₂+.",
      "Cu là chất khử, Fe₃+ là chất oxi hoá."
     ],
-    "answer": "B"
+    "answer": "B",
+    "keyStem": "Cho phản ứng hoá học: Cu + 2Fe³⁺ ⎯⎯ → Cu²⁺ + 2Fe²⁺. Phát biểu nào sau đây về phản ứng trên không đúng?"
    },
    {
     "topic": "Thế điện cực",
@@ -1825,7 +1834,8 @@
      "càng mạnh và càng mạnh.",
      "càng yếu và càng mạnh."
     ],
-    "answer": "D"
+    "answer": "D",
+    "keyStem": "Trong nước, thế điện cực chuẩn của kim loại M²⁺/M càng lớn thì dạng khử có tính khử..(1).. và dạng oxi hoá có tính oxi hoá..(2).. Cụm từ cần điền vào (1) và (2) lần lượt là"
    },
    {
     "topic": "Thế điện cực",
@@ -1913,7 +1923,8 @@
      "Ag+.",
      "Al₃+."
     ],
-    "answer": "C"
+    "answer": "C",
+    "keyStem": "Trong số các ion: Ag⁺, Al³⁺, Fe²⁺, Cu²⁺, ion nào có tính oxi hoá mạnh nhất ở điều kiện chuẩn?"
    },
    {
     "topic": "Thế điện cực",
@@ -1946,7 +1957,8 @@
      "Zn₂+ > Sn₂+ > Ni₂+ > Fe₂+ > Pb₂+.",
      "Pb₂+ > Sn₂+ > Ni₂+ > Fe₂+ > Zn₂+."
     ],
-    "answer": "D"
+    "answer": "D",
+    "keyStem": "Cho các ion kim loại: Zn²⁺, Sn²⁺, Ni²⁺, Fe²⁺, Pb²⁺. Thứ tự tính oxi hoá giảm dần là"
    },
    {
     "topic": "Thế điện cực",
@@ -2001,7 +2013,8 @@
      "Hg.",
      "Au."
     ],
-    "answer": "A"
+    "answer": "A",
+    "keyStem": "Ở điều kiện chuẩn, kim loại nào sau đây khử được ion H⁺ thành H₂?"
    },
    {
     "topic": "Thế điện cực",
@@ -2067,7 +2080,8 @@
      "Mg, Fe, Cu.",
      "Fe, Cu, Ag+."
     ],
-    "answer": "C"
+    "answer": "C",
+    "keyStem": "Thứ tự một số cặp oxi hoá – khử trong dãy điện hoá như sau: Mg²⁺/Mg; Fe²⁺/Fe; Cu²⁺/Cu; Fe³⁺/Fe²⁺; Ag⁺/Ag. Dãy chỉ gồm các chất, ion tác dụng được với ion Fe³⁺ trong dung dịch là"
    },
    {
     "topic": "Thế điện cực",
@@ -2078,7 +2092,8 @@
      "Ag, Fe₃+.",
      "Zn, Cu₂+."
     ],
-    "answer": "A"
+    "answer": "A",
+    "keyStem": "Cho biết thứ tự từ trái sang phải của các cặp oxi hoá - khử trong dãy điện hoá (dãy thế điện cực chuẩn) như sau: Zn²⁺/Zn; Fe²⁺/Fe; Cu²⁺/Cu; Fe³⁺/Fe²⁺; Ag⁺/Ag. Các kim loại và ion đều phản ứng được với ion Fe²⁺ trong dung dịch là"
    },
    {
     "topic": "Thế điện cực",
@@ -2100,7 +2115,8 @@
      "Sn và FeSO₄.",
      "Cu và SnSO₄."
     ],
-    "answer": "A"
+    "answer": "A",
+    "keyStem": "Cho thứ tự sắp xếp một số cặp oxi hoá – khử trong dãy điện hoá: Al³⁺/Al, Fe²⁺/Fe, Sn²⁺/Sn, Cu²⁺/Cu. Kim loại nào sau đây có phản ứng với dung dịch muối tương ứng?"
    },
    {
     "topic": "Thế điện cực",
@@ -2111,7 +2127,8 @@
      "I−, Br−, Cl−, F−.",
      "Br−, I−, F−, Cl−."
     ],
-    "answer": "C"
+    "answer": "C",
+    "keyStem": "Cho các cặp oxi hoá – khử của các halogen và thế điện cực chuẩn tương ứng như bảng dưới. Dãy sắp xếp các ion halide theo thứ tự giảm dần tính khử là"
    },
    {
     "topic": "Thế điện cực",
@@ -2122,7 +2139,8 @@
      "Ag.",
      "Li."
     ],
-    "answer": "D"
+    "answer": "D",
+    "keyStem": "Cho các cặp oxi hoá – khử của các kim loại và thế điện cực chuẩn tương ứng như bảng dưới. Trong số các kim loại trên, kim loại có tính khử mạnh nhất là"
    },
    {
     "topic": "Thế điện cực",
@@ -2133,7 +2151,8 @@
      "Ag+; Fe₂+; Cu₂+; Ni₂+.",
      "Ag+; Cu₂+; Ni₂+; Fe₂+."
     ],
-    "answer": "A"
+    "answer": "A",
+    "keyStem": "Cho biết thế điện cực chuẩn của các cặp oxi hoá – khử như bảng dưới. Dãy sắp xếp các ion kim loại theo chiều tăng dần tính oxi hoá là"
    },
    {
     "topic": "Thế điện cực",
@@ -2144,7 +2163,8 @@
      "H+; Fe₂+; Ag+; Cu₂+.",
      "H+; Cu₂+; Fe₂+; Ag+."
     ],
-    "answer": "A"
+    "answer": "A",
+    "keyStem": "Cho biết thế điện cực chuẩn của các cặp oxi hoá – khử như bảng dưới. Dãy sắp xếp các cation theo chiều tăng dần tính oxi hoá là"
    }
   ],
   "tf": [
@@ -2172,7 +2192,8 @@
       "text": "Cấu trúc ion lưỡng cực của phân tử alliin là CH₂=CH–CH₂–S(=O)–CH₂–CH(NH₃⁺)–COO⁻.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "keyStem": "Alliin là một amino acid có trong tỏi tươi, khi đập dập hay nghiền, enzyme alliinase sẽ chuyển hoá alliin thành allicin, tạo ra mùi đặc trưng của tỏi. Công thức cấu tạo của alliin và allicin như hình dưới:"
    },
    {
     "topic": "Amino acid",
@@ -2198,7 +2219,8 @@
       "text": "Ở pH = 6, ion tồn tại chủ yếu đối với Val là cation. Vì vậy, khi đặt trong điện trường sẽ di chuyển về cực âm.",
       "mark": "S"
      }
-    ]
+    ],
+    "keyStem": "Valine là một amino acid, valine tham gia vào nhiều chức năng của cơ thể, thúc đẩy quá trình phát triển cơ và phục hồi mô. Thiếu valine sẽ ảnh hưởng đến sự phát triển của cơ thể, gây trở ngại về thần kinh, thiếu máu. Công thức cấu tạo của valine như hình dưới:"
    },
    {
     "topic": "Amino acid",
@@ -2224,7 +2246,8 @@
       "text": "Đặt glutamic acid ở pH = 6,0 vào một điện trường, glutamic acid dịch chuyển về phía điện cực dương.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "keyStem": "Glutamic acid được sử dụng bởi hầu hết các sinh vật sống trong quá trình sinh tổng hợp ra protein, được xác định trong DNA bằng mã di truyền GAA hay GAG. Nó không phải là hoạt chất thiết yếu trong cơ thể người, có nghĩa là cơ thể có thể tự tổng hợp nó. Công thức cấu tạo của glutamic acid như hình dưới:"
    },
    {
     "topic": "Amino acid",
@@ -2250,7 +2273,8 @@
       "text": "Danh pháp thay thế của lysine là: 2,6-diaminohexanoic acid.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "keyStem": "Lysine là một amino acid thiết yếu cần có trong bữa ăn hằng ngày. Nhờ có lysine sẽ giúp tăng cường hấp thụ và duy trì calcium. Ngoài ra, nó còn ngăn cản sự bài tiết khoáng chất này ra ngoài cơ thể. Chính vì vậy, lysine có tác dụng tăng trưởng chiều cao và ngăn ngừa bệnh loãng xương. Công thức cấu tạo của lysine như hình dưới:"
    },
    {
     "topic": "Amino acid",
@@ -2276,7 +2300,8 @@
       "text": "Ở pH = 6, ion tồn tại chủ yếu đối với Ala là cation. Vì vậy, khi đặt trong điện trường sẽ di chuyển về cực âm.",
       "mark": "S"
      }
-    ]
+    ],
+    "keyStem": "Trong dung dịch, tồn tại cân bằng hoá học giữa ion lưỡng cực với các dạng ion của amino acid đó. Ví dụ với glycine: H₃N⁺–CH₂–COOH (dạng cation) ⇌ H₃N⁺–CH₂–COO⁻ (dạng ion lưỡng cực) ⇌ H₂N–CH₂–COO⁻ (dạng anion); thêm OH⁻ cân bằng chuyển sang phải, thêm H⁺ chuyển sang trái. Các amino acid có khả năng di chuyển khác nhau trong điện trường tuỳ thuộc vào pH của môi trường (tính chất điện di). Sơ đồ cân bằng như bảng dưới đây:"
    },
    {
     "topic": "Peptide",
@@ -2380,7 +2405,8 @@
       "text": "Thủy phân hoàn toàn X thu được 3 α-amino acid khác nhau.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "keyStem": "Peptide X có công thức cấu tạo như hình dưới:"
    },
    {
     "topic": "Peptide",
@@ -2692,7 +2718,8 @@
       "text": "Poly(vinyl alcohol) còn được điều chế bằng phản ứng trùng hợp vinyl alcohol.",
       "mark": "S"
      }
-    ]
+    ],
+    "keyStem": "Poly(vinyl acetate) bị thủy phân trong môi trường kiềm theo phương trình hoá học như hình dưới:"
    },
    {
     "topic": "Polymer",
@@ -2848,7 +2875,8 @@
       "text": "Trong dung dịch, ethylene glycol phản ứng với Cu(OH)₂ tạo dung dịch màu xanh lam.",
       "mark": "Đ"
      }
-    ]
+    ],
+    "keyStem": "Poly(ethylene terephthalate) (viết tắt là PET) là một polymer được điều chế từ terephthalic acid và ethylene glycol. PET được sử dụng để sản xuất tơ, chai đựng nước uống, hộp đựng thực phẩm. Để thuận lợi cho việc nhận biết, sử dụng và tái chế thì các đồ nhựa làm từ vật liệu chứa PET thường được in kí hiệu tái chế số 1 kèm chữ PET."
    }
   ],
   "short": [
