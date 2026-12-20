@@ -2835,48 +2835,104 @@ function totalQuestions(ex){ return ex.mcq.length + ex.tf.length + ex.short.leng
 function stemKey(q){
   return q.stem.toLowerCase().replace(/[^a-z0-9à-ỹ]/g,"").replace(/baonhieu$/,"");
 }
-/* Bộ câu của lượt demo ngay trước (lưu trên trình duyệt) để lượt xáo mới
-   ưu tiên câu chưa gặp, tránh cảm giác "xáo mà vẫn đề cũ". */
-var DEMO_PREV_KEY = "on-tap-cac-mon:last-demo:v1";
-var lastDemoPrev = null;   /* bản trong bộ nhớ, phòng khi localStorage bị chặn */
-function loadPrevDemo(){
-  if(lastDemoPrev) return lastDemoPrev;
-  var empty = {mcq:{}, tf:{}, short:{}};
-  try{
-    var raw = window.localStorage.getItem(DEMO_PREV_KEY);
-    if(!raw) return empty;
-    var data = JSON.parse(raw), out = {mcq:{}, tf:{}, short:{}};
-    ["mcq","tf","short"].forEach(function(part){
-      (Array.isArray(data[part]) ? data[part] : []).forEach(function(k){
-        if(k) out[part][k] = 1;
-      });
-    });
-    return out;
-  }catch(e){ return empty; }
+/* Lịch sử đề demo tích lũy trên trình duyệt: với từng câu giữ
+   [số lượt đã gặp, lượt gần nhất đã gặp]. Bản cũ chỉ nhớ đúng lượt ngay
+   trước nên vài lượt sau câu cũ đã quay lại, nhất là Đúng/Sai (27 câu,
+   bốc 4) và Trả lời ngắn (37 câu, bốc 6). Giờ lượt xáo mới luôn bốc câu
+   chưa gặp trước, hết câu mới mới tới câu ít gặp nhất và lâu chưa gặp
+   nhất — như rút dần một bộ bài, chỉ xáo lại khi bộ đã rút hết. */
+var DEMO_HIST_KEY = "on-tap-cac-mon:demo-history:v2";
+var DEMO_PREV_KEY = "on-tap-cac-mon:last-demo:v1";  /* bản cũ, để chuyển đổi */
+var demoHistoryMem = null;   /* bản trong bộ nhớ, phòng khi localStorage bị chặn */
+/* Khóa nhận diện một câu: đề bài + phương án/ý. Chỉ dùng đề bài thì các câu
+   trùng nguyên văn mà khác phương án (vd "Phát biểu nào sau đây đúng?" ở
+   câu gốc 37/158/159) sẽ bị coi là đã gặp oan; ngược lại câu 134/150 trùng
+   hệt nhau thì chung một khóa, gặp câu này là câu kia cũng tính đã gặp. */
+function demoQKey(q){
+  var extra = q.options ? q.options.join(" ")
+    : q.items ? q.items.map(function(it){ return it.text; }).join(" ")
+    : "";
+  return stemKey(q) + "||" +
+    extra.toLowerCase().replace(/[^a-z0-9à-ỹ]/g,"");
 }
-function savePrevDemo(keys){
-  var sets = {mcq:{}, tf:{}, short:{}};
-  ["mcq","tf","short"].forEach(function(part){
-    keys[part].forEach(function(k){ if(k) sets[part][k] = 1; });
-  });
-  lastDemoPrev = sets;
+function loadDemoHistory(pools){
+  if(demoHistoryMem) return demoHistoryMem;
+  var hist = {round:0, mcq:{}, tf:{}, short:{}};
   try{
-    window.localStorage.setItem(DEMO_PREV_KEY, JSON.stringify({
-      mcq:keys.mcq, tf:keys.tf, short:keys.short}));
+    var raw = window.localStorage.getItem(DEMO_HIST_KEY);
+    if(raw){
+      var data = JSON.parse(raw) || {};
+      if(isFinite(data.round)) hist.round = Math.max(0, Math.floor(data.round));
+      ["mcq","tf","short"].forEach(function(part){
+        var src = data[part] && typeof data[part] === "object" ? data[part] : {};
+        Object.keys(src).forEach(function(k){
+          var e = src[k];
+          if(Array.isArray(e) && isFinite(e[0]) && isFinite(e[1]) && e[0] > 0)
+            hist[part][k] = [Math.floor(e[0]), Math.floor(e[1])];
+        });
+      });
+    } else {
+      /* Chưa có lịch sử mới: nhận bộ câu lượt cuối của bản cũ làm lượt 1,
+         để đề đầu tiên sau khi cập nhật không bốc lại đúng mấy câu vừa làm. */
+      var oldRaw = window.localStorage.getItem(DEMO_PREV_KEY);
+      if(oldRaw){
+        var old = JSON.parse(oldRaw) || {}, any = false;
+        ["mcq","tf","short"].forEach(function(part){
+          var stems = {};
+          (Array.isArray(old[part]) ? old[part] : []).forEach(function(k){
+            if(k) stems[k] = 1;
+          });
+          pools[part].forEach(function(q){
+            if(stems[stemKey(q)]){ hist[part][demoQKey(q)] = [1,1]; any = true; }
+          });
+        });
+        if(any) hist.round = 1;
+      }
+    }
+  }catch(e){}
+  demoHistoryMem = hist;
+  return hist;
+}
+function recordDemoHistory(hist, pools, picked){
+  hist.round += 1;
+  ["mcq","tf","short"].forEach(function(part){
+    /* Bỏ khóa của câu không còn trong ngân hàng (đã sửa/xóa nội dung). */
+    var valid = {};
+    pools[part].forEach(function(q){ valid[demoQKey(q)] = 1; });
+    Object.keys(hist[part]).forEach(function(k){
+      if(!valid[k]) delete hist[part][k];
+    });
+    picked[part].forEach(function(q){
+      var k = demoQKey(q), e = hist[part][k];
+      hist[part][k] = [(e ? e[0] : 0) + 1, hist.round];
+    });
+  });
+  demoHistoryMem = hist;
+  try{
+    window.localStorage.setItem(DEMO_HIST_KEY, JSON.stringify(hist));
+    window.localStorage.removeItem(DEMO_PREV_KEY);
   }catch(e){}
 }
-/* Lấy n câu ngẫu nhiên không trùng trong đề; câu của lượt demo trước
-   chỉ được lấy khi ngân hàng không còn câu chưa gặp để đủ số câu. */
-function pickFresh(list,n,used,avoid){
-  avoid = avoid || {};
-  var shuffled = shuffle(list), out = [];
-  [false,true].forEach(function(allowSeen){
-    shuffled.forEach(function(q){
-      var k = stemKey(q);
-      if(out.length < n && k && !used[k] && (allowSeen || !avoid[k])){
-        used[k] = 1; out.push(q);
-      }
-    });
+/* Lấy n câu theo thứ tự ưu tiên cứng: ít gặp nhất trước (chưa gặp = 0 nên
+   luôn đi đầu), cùng số lần gặp thì lâu chưa gặp nhất trước, còn lại mới
+   ngẫu nhiên. Câu đã gặp chỉ lọt vào khi phần đó không còn đủ câu mới hơn.
+   Trong một đề vẫn không để hai câu trùng nguyên văn đề bài đứng cạnh nhau
+   (used theo stemKey) kể cả khác phương án hay khác phần. */
+function pickFresh(list,n,used,histPart){
+  histPart = histPart || {};
+  var cands = list.map(function(q){
+    var e = histPart[demoQKey(q)];
+    return {q:q, stem:stemKey(q), count:e ? e[0] : 0,
+      last:e ? e[1] : 0, rnd:Math.random()};
+  });
+  cands.sort(function(a,b){
+    return (a.count - b.count) || (a.last - b.last) || (a.rnd - b.rnd);
+  });
+  var out = [];
+  cands.forEach(function(c){
+    if(out.length < n && c.stem && !used[c.stem]){
+      used[c.stem] = 1; out.push(c.q);
+    }
   });
   return out;
 }
@@ -2904,13 +2960,23 @@ function shuffleSpread(list){
   return best;
 }
 
-function buildExam(){
+/* skipHistory: đề dựng sẵn ở màn thiết lập (tải trang, vào môn) chưa ai
+   nhìn thấy nên không ghi vào lịch sử — không thì mỗi lần F5 lại "đốt"
+   mất một bộ câu mới và câu cũ quay lại sớm hơn hẳn. Chỉ đề thật sự mở ra
+   làm mới tính là một lượt đã gặp. */
+function buildExam(skipHistory){
   var used = {};
-  var prev = loadPrevDemo();   /* bộ câu lượt demo ngay trước để tránh lặp */
+  var pools = {mcq:BANK.mcq.filter(mcqUsable),
+    tf:BANK.tf.filter(tfUsable), short:BANK.short};
+  var hist = loadDemoHistory(pools);
 
-  /* Bốc ngẫu nhiên từ toàn bộ ngân hàng Hóa, không quota theo bài;
-     ưu tiên câu chưa gặp ở lượt ngay trước. */
-  var mcqPicked = pickFresh(BANK.mcq.filter(mcqUsable), 18, used, prev.mcq);
+  /* Bốc từ toàn bộ ngân hàng Hóa, không quota theo bài, khuôn 18/4/6.
+     Bốc hai phần ngân hàng nhỏ trước để câu trả lời ngắn trùng đề bài với
+     một câu trắc nghiệm không bị phần trắc nghiệm giành mất chỗ câu mới;
+     thứ tự hiện trên đề vẫn là Phần I → II → III như cũ. */
+  var tfPicked = pickFresh(pools.tf, 4, used, hist.tf);
+  var shortPicked = pickFresh(pools.short, 6, used, hist.short);
+  var mcqPicked = pickFresh(pools.mcq, 18, used, hist.mcq);
   var mcq = mcqPicked.map(function(q){
       var idx = shuffledPermutation(4);
       var correctOrig = "ABCD".indexOf(q.answer);
@@ -2923,7 +2989,6 @@ function buildExam(){
     });
   mcq = shuffleSpread(mcq);
 
-  var tfPicked = pickFresh(BANK.tf.filter(tfUsable), 4, used, prev.tf);
   var tf = tfPicked.map(function(q){
     /* Xáo thứ tự ý a–d, đánh lại chữ theo vị trí mới; đáp án Đ/S, hình
        và mức độ đi theo từng ý. */
@@ -2938,19 +3003,16 @@ function buildExam(){
   });
   tf = shuffleSpread(tf);
 
-  var shortPicked = pickFresh(BANK.short, 6, used, prev.short);
   var short = shortPicked.map(function(q){
       return {topic:q.topic, stem:q.stem, answer:q.answer,
         level:classifyLevel(q.stem, "short"), value:""};
     });
   short = shuffleSpread(short);
 
-  /* Ghi lại bộ câu lượt này để lượt xáo sau tránh lặp. */
-  savePrevDemo({
-    mcq: mcqPicked.map(function(q){ return stemKey(q); }),
-    tf: tfPicked.map(function(q){ return stemKey(q); }),
-    short: shortPicked.map(function(q){ return stemKey(q); })
-  });
+  /* Cộng lượt này vào lịch sử tích lũy để các lượt xáo sau né câu đã gặp. */
+  if(!skipHistory)
+    recordDemoHistory(hist, pools,
+      {mcq:mcqPicked, tf:tfPicked, short:shortPicked});
 
   var code = String(100+Math.floor(Math.random()*900));
   return {mcq:mcq, tf:tf, short:short,
@@ -3176,7 +3238,8 @@ function newExam(mode, screen){
     if(!info.valid) return false;
     exam = buildPracticeExam(info);
   } else {
-    exam = buildExam();
+    /* Đề dựng sẵn cho màn thiết lập chưa mở ra làm: chưa tính là đã gặp. */
+    exam = buildExam(screen === "setup");
   }
   return startExam(exam, screen);
 }
@@ -5146,7 +5209,6 @@ document.addEventListener("focusout", function(e){
   }
 });
 
-/* ===== Override đáp án từ trang Admin (áp trước khi xáo/chấm) ===== */
 function ovNorm(s){ return String(s||'').normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim(); }
 function ovList(){
   var list=[];
