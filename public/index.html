@@ -6106,5 +6106,46 @@ newExam("demo", "setup");
   setInterval(loadState, 10000);
 })();
 </script>
+<script>
+/* ===== Admin reset web: tự tải bản mới khi version trên server đổi ===== */
+(function(){
+  var baselineVersion = null;
+  var reloading = false;
+  var checking = false;
+  function showReloadNotice(){
+    if(document.getElementById('forceReloadNotice')) return;
+    var box = document.createElement('div');
+    box.id = 'forceReloadNotice';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,560px);padding:15px 20px;border-radius:16px;background:#082a5e;color:#fff;box-shadow:0 14px 40px rgba(8,42,94,.35);font:800 17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center';
+    box.textContent = 'Web có bản mới, đang tải lại…';
+    document.body.appendChild(box);
+  }
+  function checkReloadVersion(){
+    if(reloading || checking) return;
+    checking = true;
+    fetch('/api/reload-version', {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('reload-version'); return r.json(); })
+      .then(function(d){
+        var version = d && d.version ? String(d.version) : '';
+        if(!version) return;
+        if(baselineVersion === null){ baselineVersion = version; return; }
+        if(version !== baselineVersion){
+          reloading = true;
+          showReloadNotice();
+          setTimeout(function(){ window.location.reload(); }, 3000);
+        }
+      })
+      .catch(function(){})
+      .then(function(){ checking = false; });
+  }
+  checkReloadVersion();
+  setInterval(checkReloadVersion, 5000);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) checkReloadVersion();
+  });
+  window.addEventListener('focus', checkReloadVersion);
+})();
+</script>
 </body>
 </html>

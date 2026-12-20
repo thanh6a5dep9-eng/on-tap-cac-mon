@@ -74,6 +74,12 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
 .optline{padding:8px 11px;border:1px solid #d7e2f0;border-radius:10px;margin-top:7px;line-height:1.5}
 .optline.correct{border-color:#86efac;background:#f0fdf4;font-weight:800}
 .optline.wrongpick{border-color:#fecaca;background:#fef2f2}
+.reset-web{border:2px solid #f59e0b;background:#fffbeb;border-radius:14px;padding:15px;margin-bottom:14px}
+.reset-web h3{margin:0 0 6px;font-size:19px}
+.reset-web p{margin:0;color:#475569;line-height:1.55}
+.reset-web .btn{width:100%;margin-top:12px;background:#d97706;color:#fff;font-size:17px}
+.reset-web .btn:hover:not(:disabled){background:#b45309}
+#forceReloadStatus{margin:10px 0 0;font-weight:800}
 @media(max-width:560px){.tabs{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:10px 4px}.stat b{font-size:22px}.stat span{font-size:12px}.htitle b{font-size:16px}}
 </style>
 </head>
@@ -142,6 +148,12 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     </section>
 
     <section class="card" id="usersPane" hidden>
+      <div class="reset-web">
+        <h3>Reset web — bắt mọi người tải bản mới</h3>
+        <p>Xoá trạng thái online cũ và ra lệnh cho các tab đang mở tự tải lại trang sau vài giây. Không xoá lịch sử, xếp hạng hay đáp án admin đã sửa.</p>
+        <button class="btn" id="forceReloadBtn" type="button">↻ Reset web — bắt mọi người tải bản mới</button>
+        <p id="forceReloadStatus" aria-live="polite"></p>
+      </div>
       <div class="filters">
         <input id="uSearch" type="search" placeholder="Tìm người dùng theo tên…" style="grid-column:span 2">
         <select id="uSubject"><option value="">Tất cả môn</option><option value="Hóa học">Hóa học</option><option value="Sinh học">Sinh học</option></select>
@@ -537,6 +549,23 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     });
   }
   $('uRefresh').onclick=loadUsers;
+  $('forceReloadBtn').onclick=function(){
+    var btn=this,status=$('forceReloadStatus');
+    if(!confirm('Reset web ngay? Mọi tab đang mở sẽ tự tải lại trang sau vài giây. Người đang làm bài chưa nộp có thể mất bài đang làm. Lịch sử, xếp hạng và đáp án admin đã sửa không bị xoá.'))return;
+    btn.disabled=true;
+    btn.textContent='Đang reset web…';
+    status.innerHTML='';
+    post('/api/admin/force-reload',{}).then(function(d){
+      status.innerHTML='<span class="ok">Đã reset web. Có '+(d.onlineBefore||0)+
+        ' người đang online trước reset; các tab đang mở sẽ tự tải bản mới trong vài giây.</span>';
+      loadUsers();
+    }).catch(function(e){
+      status.innerHTML='<span class="err">Chưa reset được: '+esc(e.message)+'</span>';
+    }).then(function(){
+      btn.disabled=false;
+      btn.textContent='↻ Reset web — bắt mọi người tải bản mới';
+    });
+  };
   $('uSubject').addEventListener('change',function(){openUserKey=null;openAttempt=null;loadUsers()});
   $('uSearch').addEventListener('input',renderUsers);
   function setTab(which){
