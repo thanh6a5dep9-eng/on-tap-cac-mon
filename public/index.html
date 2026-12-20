@@ -2780,13 +2780,15 @@ function syncBioCountUI(count){
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
   var info = document.getElementById("bioSetupInfo");
-  if(info) info.innerHTML = "<b>" + count + " câu Sinh học</b>" +
-    (count === 40 ? " (cả đề)" : "") +
+  var realCount = Math.min(count, BIO_BANK.length);
+  if(info) info.innerHTML = "<b>" + realCount + " câu Sinh học</b>" +
+    (count === 40 && realCount === 40 ? " (cả đề)" : "") +
     " · <b>" + BIO_MINUTES[count] + " phút</b> · thang <b>10</b> · mỗi câu " +
     fmt(10/count) + " điểm.";
 }
 function buildBioExam(count){
   count = BIO_MINUTES[count] ? count : 40;
+  count = Math.min(count, BIO_BANK.length);
   var mcq = shuffle(BIO_BANK).slice(0,count).map(function(q){
     var idx = shuffle([0,1,2,3]);
     var correctOrig = "ABCD".indexOf(q.answer);
@@ -4351,9 +4353,9 @@ var SUBJECTS = [
    }},
   {id:"sinh-hoc", name:"Sinh học", icon:"leaf", status:"open",
    meta:"Cuối kì I · Lớp 12", tint:"#e6f4ec", ink:"#178a4c",
-   desc:"40 câu trắc nghiệm · chọn 10/20/40 câu.",
+   desc:"Trắc nghiệm · chọn 10/20/40 câu.",
    stats:function(){
-     return ["40 câu", "10/20/40 câu", "Thang 10", "Xáo đề"];
+     return [BIO_BANK.length + " câu", "10/20/40 câu", "Thang 10", "Xáo đề"];
    }}
 ];
 var currentSubject = null;
@@ -4382,7 +4384,7 @@ function renderSubjects(){
     SUBJECTS.map(subjectCard).join("");
   var hoa = SUBJECTS.filter(function(x){ return x.id === "hoa"; })[0];
   document.getElementById("homeBankChip").textContent =
-    "Hóa " + hoa.stats()[1] + " · Sinh 40 câu";
+    "Hóa " + hoa.stats()[1] + " · Sinh " + BIO_BANK.length + " câu";
 }
 function showSubjectNotice(html){
   var n = document.getElementById("subjectNotice");
@@ -4828,7 +4830,11 @@ function ovList(){
 }
 window.applyOverrides=function(data){
   var ov=(data&&data.overrides)||{};
-  ovList().forEach(function(e){
+  var del={};
+  (Array.isArray(data&&data.deleted)?data.deleted:Object.keys((data&&data.deleted)||{}))
+    .forEach(function(k){ del[k]=1; });
+  var entries=ovList();
+  entries.forEach(function(e){
     var o=ov[e.key]; if(!o) return; var q=e.q;
     if(typeof o.stem==='string'&&o.stem) q.stem=o.stem;
     if(Array.isArray(o.options)&&o.options.length===4) q.options=o.options.slice();
@@ -4841,6 +4847,34 @@ window.applyOverrides=function(data){
       });
     }
   });
+  /* Câu admin đã xóa: loại khỏi ngân hàng trước khi xáo/chấm.
+     Khóa __key đã gắn sẵn nên lượt áp sau (fetch /api/overrides)
+     không làm lệch khóa các câu trùng nội dung còn lại. */
+  var dead={};
+  entries.forEach(function(e){ if(del[e.key]) dead[e.key]=e.q; });
+  var removed=0;
+  [BANK.mcq,BANK.tf,BANK.short,BIO_BANK].forEach(function(arr){
+    for(var i=arr.length-1;i>=0;i--)
+      if(arr[i].__key&&dead[arr[i].__key]===arr[i]){ arr.splice(i,1); removed++; }
+  });
+  var chip=document.getElementById("bankChip");
+  if(chip) chip.innerHTML="Ngân hàng: <b>"+BANK.mcq.length+"</b> TN · <b>"+
+    BANK.tf.length+"</b> ĐS · <b>"+BANK.short.length+"</b> ngắn";
+  /* Lượt áp đầu (nhúng sẵn) chạy trước khi dựng giao diện nên không cần
+     làm mới. Lượt fetch sau mà có câu mới bị xóa thì cập nhật số câu,
+     giữ nguyên tích chọn bài, và dựng lại đề demo nếu đang ở màn
+     thiết lập (chưa làm bài) để câu đã xóa không còn trong đề sẵn. */
+  if(window.__ovAppliedOnce&&removed){
+    var picked=selectedTopics();
+    renderSubjects(); renderTopicPicks();
+    Array.prototype.forEach.call(document.querySelectorAll(".topic-check"),function(c){
+      c.checked=picked.indexOf(c.value)>=0;
+    });
+    updatePickSummary(); syncBioCountUI(selectedBioCount());
+    if(subjectScreen==="setup"&&currentMode==="demo"&&
+       (!state||!state.submitted)) newExam("demo","setup");
+  }
+  window.__ovAppliedOnce=true;
 };
 if(window.__OVERRIDES__) window.applyOverrides(window.__OVERRIDES__);
 

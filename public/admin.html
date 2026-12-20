@@ -27,7 +27,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
 .btn.yellow{background:#ffb800;color:#10233f}
 .btn.danger{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{background:linear-gradient(135deg,#082a5e,#1557c0);color:#fff;border-radius:14px;padding:14px;text-align:center}
 .stat b{font-size:28px;display:block;line-height:1.1}
 .stat span{font-size:13.5px;opacity:.92}
@@ -42,12 +42,15 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
 .chip.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
 .q{background:#fff;border:1.5px solid #d7e2f0;border-radius:14px;padding:14px;margin-top:10px}
 .q.checked{border-color:#86efac;background:#f0fdf4}
+.q.deleted{border-color:#fecaca;background:#fef2f2}
+.q.deleted .stem,.q.deleted .ans{opacity:.65}
 .q.flash{outline:3px solid #ffb800}
 .qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .num{background:#082a5e;color:#fff;font-weight:800;border-radius:8px;padding:3px 10px}
 .tag{display:inline-block;background:#dbeafe;color:#1557c0;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
 .tag.edited{background:#fef3c7;color:#92400e}
 .tag.done{background:#dcfce7;color:#15803d}
+.tag.deleted{background:#fee2e2;color:#b91c1c}
 .stem{margin:9px 0 6px;font-size:16.5px;line-height:1.55}
 .ans{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:10px;padding:9px 12px;font-weight:800;line-height:1.55}
 .ans .bad{color:#b91c1c}
@@ -63,7 +66,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
 .tf select{width:auto;flex:none}
 .err{color:#b91c1c;font-weight:800}.ok{color:#15803d;font-weight:800}
 [hidden]{display:none!important}
-@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:10px 4px}.stat b{font-size:22px}.stat span{font-size:12px}.htitle b{font-size:16px}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:10px 4px}.stat b{font-size:22px}.stat span{font-size:12px}.htitle b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -81,9 +84,10 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
   <div id="app" hidden style="display:grid;gap:14px">
     <section class="card">
       <div class="stats">
-        <div class="stat"><b id="stTotal">–</b><span>Tổng câu</span></div>
+        <div class="stat"><b id="stTotal">–</b><span>Câu còn dùng</span></div>
         <div class="stat"><b id="stEdited">–</b><span>Đã sửa</span></div>
         <div class="stat"><b id="stChecked">–</b><span>Đã rà soát</span></div>
+        <div class="stat"><b id="stDeleted">–</b><span>Đã xóa</span></div>
       </div>
       <div class="bar"><i id="stBar" style="width:0%"></i></div>
       <p class="note" id="stNote" style="margin:8px 0 0"></p>
@@ -105,6 +109,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
         <button class="chip" data-v="unchecked" type="button">Chưa kiểm tra</button>
         <button class="chip" data-v="checked" type="button">Đã kiểm tra</button>
         <button class="chip" data-v="edited" type="button">Đã sửa</button>
+        <button class="chip" data-v="deleted" type="button">Đã xóa</button>
       </div>
       <div class="bar"><i id="rBar" style="width:0%"></i></div>
       <p class="note" id="rNote" style="margin:8px 0 0"></p>
@@ -132,7 +137,8 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
 (function(){
   var $=function(id){return document.getElementById(id)};
   var credential=sessionStorage.getItem('adminCredential')||'';
-  var questions=[],overrides={},checked={},openKey=null,statusFilter='';
+  var questions=[],overrides={},checked={},deleted={},openKey=null,statusFilter='';
+  function isDeleted(e){return !!deleted[e.key]}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function norm(s){return String(s||'').normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim()}
   function partName(p){return p==='mcq'?'Trắc nghiệm':p==='tf'?'Đúng / Sai':'Trả lời ngắn'}
@@ -142,7 +148,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     [['hoa','mcq',bank.hoa.mcq],['hoa','tf',bank.hoa.tf],['hoa','short',bank.hoa.short],['sinh','mcq',bank.sinh]].forEach(function(g){
       var seen={};
       g[2].forEach(function(q){
-        var base=g[0]+'|'+g[1]+'|'+norm(q.topic||'')+'|'+norm(q.stem);
+        var base=g[0]+'|'+g[1]+'|'+norm(q.topic||'')+'|'+norm(q.keyStem||q.stem);
         var occ=seen[base]||0;seen[base]=occ+1;
         list.push({key:base+'|'+occ,subject:g[0],part:g[1],topic:q.topic||'Sinh học',orig:q});
       });
@@ -192,17 +198,20 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     return h;
   }
   function cardHTML(e,num){
-    var q=effective(e),isChecked=!!checked[e.key],isEdited=!!overrides[e.key];
-    return '<article class="q'+(isChecked?' checked':'')+'" data-key="'+esc(e.key)+'">'+
+    var q=effective(e),isChecked=!!checked[e.key],isEdited=!!overrides[e.key],del=isDeleted(e);
+    return '<article class="q'+(del?' deleted':isChecked?' checked':'')+'" data-key="'+esc(e.key)+'">'+
       '<div class="qhead"><span class="num">Câu '+num+'</span>'+
       '<span class="tag">'+subName(e.subject)+'</span><span class="tag">'+esc(e.topic)+'</span>'+
       '<span class="tag">'+partName(e.part)+'</span>'+
       (isEdited?'<span class="tag edited">Đã sửa</span>':'')+
-      (isChecked?'<span class="tag done">✓ Đã kiểm tra</span>':'')+'</div>'+
+      (isChecked?'<span class="tag done">✓ Đã kiểm tra</span>':'')+
+      (del?'<span class="tag deleted">Đã xóa</span>':'')+'</div>'+
       '<div class="stem">'+esc(q.stem)+'</div>'+
       '<div class="ans">'+answerHTML(e,q)+'</div>'+
       '<div class="qact"><button class="btn checkbtn'+(isChecked?' on':'')+'" type="button">'+(isChecked?'✓ Đã kiểm tra (bấm để bỏ)':'Đánh dấu đã kiểm tra')+'</button>'+
-      '<button class="btn ghost editBtn" type="button">'+(openKey===e.key?'Đang sửa…':'Sửa nội dung / đáp án')+'</button></div>'+
+      '<button class="btn ghost editBtn" type="button">'+(openKey===e.key?'Đang sửa…':'Sửa nội dung / đáp án')+'</button>'+
+      (del?'<button class="btn restoreBtn" type="button">Khôi phục câu</button>'
+          :'<button class="btn danger deleteBtn" type="button">Xóa câu</button>')+'</div>'+
       (openKey===e.key?editorHTML(e,q):'')+'</article>';
   }
   function post(path,body){
@@ -211,13 +220,20 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Lỗi máy chủ');return d})});
   }
   function applyState(d){
-    if(d&&d.overrides){overrides=d.overrides.overrides||{};checked=d.overrides.checked||{}}
+    if(d&&d.overrides){overrides=d.overrides.overrides||{};checked=d.overrides.checked||{};
+      deleted={};(Array.isArray(d.overrides.deleted)?d.overrides.deleted:Object.keys(d.overrides.deleted||{}))
+        .forEach(function(k){deleted[k]=true});}
   }
   function stats(){
-    var total=questions.length,ed=Object.keys(overrides).length,ck=questions.filter(function(e){return checked[e.key]}).length;
-    $('stTotal').textContent=total;$('stEdited').textContent=ed;$('stChecked').textContent=ck+'/'+total;
+    var usable=questions.filter(function(e){return !isDeleted(e)});
+    var total=usable.length,del=questions.length-total;
+    var ed=usable.filter(function(e){return overrides[e.key]}).length;
+    var ck=usable.filter(function(e){return checked[e.key]}).length;
+    $('stTotal').textContent=total;$('stEdited').textContent=ed;
+    $('stChecked').textContent=ck+'/'+total;$('stDeleted').textContent=del;
     $('stBar').style.width=(total?Math.round(ck/total*100):0)+'%';
-    $('stNote').textContent='Đã rà soát '+ck+'/'+total+' câu ('+(total?Math.round(ck/total*100):0)+'%).';
+    $('stNote').textContent='Đã rà soát '+ck+'/'+total+' câu còn dùng ('+(total?Math.round(ck/total*100):0)+'%)'+
+      (del?'. Đã xóa '+del+' câu, học sinh không gặp các câu này.':'.');
   }
   function reviewFiltered(){
     var sub=$('rSubject').value,topic=$('rTopic').value,part=$('rPart').value;
@@ -225,6 +241,8 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       if(sub&&e.subject!==sub)return false;
       if(topic&&e.topic!==topic)return false;
       if(part&&e.part!==part)return false;
+      if(statusFilter==='deleted'){if(!isDeleted(e))return false}
+      else if(isDeleted(e))return false;
       if(statusFilter==='checked'&&!checked[e.key])return false;
       if(statusFilter==='unchecked'&&checked[e.key])return false;
       if(statusFilter==='edited'&&!overrides[e.key])return false;
@@ -244,6 +262,19 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       card.querySelector('.editBtn').onclick=function(){
         openKey=(openKey===e.key?null:e.key);rerender();
         if(openKey){var c=container.querySelector('[data-key="'+CSS.escape(e.key)+'"]');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
+      };
+      var delBtn=card.querySelector('.deleteBtn');
+      if(delBtn)delBtn.onclick=function(){
+        if(!confirm('Xóa câu này khỏi ngân hàng? Học sinh sẽ không gặp câu này nữa. Có thể khôi phục sau.'))return;
+        delBtn.disabled=true;
+        post('/api/admin/delete-question',{key:e.key}).then(function(d){applyState(d);rerender()})
+          .catch(function(err){delBtn.disabled=false;alert(err.message)});
+      };
+      var resBtn=card.querySelector('.restoreBtn');
+      if(resBtn)resBtn.onclick=function(){
+        resBtn.disabled=true;
+        post('/api/admin/restore-question',{key:e.key}).then(function(d){applyState(d);rerender()})
+          .catch(function(err){resBtn.disabled=false;alert(err.message)});
       };
       var save=card.querySelector('.saveBtn');
       if(save)save.onclick=function(){
@@ -280,11 +311,11 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
     stats();
     var base=questions.filter(function(e){
       var sub=$('rSubject').value,topic=$('rTopic').value,part=$('rPart').value;
-      return(!sub||e.subject===sub)&&(!topic||e.topic===topic)&&(!part||e.part===part);
+      return !isDeleted(e)&&(!sub||e.subject===sub)&&(!topic||e.topic===topic)&&(!part||e.part===part);
     });
     var done=base.filter(function(e){return checked[e.key]}).length;
     $('rBar').style.width=(base.length?Math.round(done/base.length*100):0)+'%';
-    $('rNote').textContent='Đã kiểm tra '+done+'/'+base.length+' câu trong bộ lọc này.';
+    $('rNote').textContent='Đã kiểm tra '+done+'/'+base.length+' câu còn dùng trong bộ lọc này.';
     var hits=reviewFiltered();
     $('reviewList').innerHTML=hits.map(function(e,i){return cardHTML(e,i+1)}).join('')||'<p class="note">Không có câu nào trong bộ lọc này.</p>';
     bindCards($('reviewList'),renderReview);
@@ -319,7 +350,7 @@ label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
       ($('rTopic').value?' — '+$('rTopic').value:'')+
       ($('rPart').value?' — '+partName($('rPart').value).toUpperCase():'');
     return head+'\n'+hits.map(function(e,i){
-      return (i+1)+'. '+answerPlain(e,effective(e))+(overrides[e.key]?' (đã sửa)':'');
+      return (i+1)+'. '+answerPlain(e,effective(e))+(overrides[e.key]?' (đã sửa)':'')+(isDeleted(e)?' (đã xóa)':'');
     }).join('\n')+'\n';
   }
   $('copyBtn').onclick=function(){
