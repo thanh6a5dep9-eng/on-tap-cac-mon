@@ -110,6 +110,7 @@ let db={attempts:[]};
 try{db=JSON.parse(fs.readFileSync(DBF,'utf8'))}catch(e){}
 if(!Array.isArray(db.attempts))db.attempts=[];
 const presence=new Map();
+let reloadVersion=Date.now().toString(36)+'-'+crypto.randomBytes(6).toString('hex');
 function save(){fs.mkdirSync(path.dirname(DBF),{recursive:true});const t=DBF+'.tmp';fs.writeFileSync(t,JSON.stringify(db,null,2));fs.renameSync(t,DBF)}
 function send(res,code,type,body){res.writeHead(code,{'Content-Type':type,'Cache-Control':'no-store'});res.end(body)}
 function json(res,code,obj){send(res,code,'application/json; charset=utf-8',JSON.stringify(obj))}
@@ -158,6 +159,7 @@ const server=http.createServer(async(req,res)=>{
   try{
     const u=new URL(req.url,'http://x'),p=decodeURIComponent(u.pathname);
     if(p==='/api/config'&&req.method==='GET')return json(res,200,{googleClientId:GOOGLE_CLIENT_ID,adminConfigured:adminConfigured()});
+    if(p==='/api/reload-version'&&req.method==='GET')return json(res,200,{version:reloadVersion});
     if(p==='/api/auth/google'&&req.method==='POST'){const b=await body(req);
       try{const info=await verifyGoogle(String(b.credential||''));
         const profile={sub:String(info.sub),name:String(info.name||'Bạn học').slice(0,60),picture:String(info.picture||'')};
@@ -189,6 +191,13 @@ const server=http.createServer(async(req,res)=>{
     if(p==='/api/admin/users'&&req.method==='POST'){const b=await body(req);
       try{await requireAdmin(String(b.credential||''));
         return json(res,200,{ok:true,online:adminOnline(),users:adminUsers(String(b.subject||''))});
+      }catch(e){return json(res,e.code||401,{error:e.message});}}
+    if(p==='/api/admin/force-reload'&&req.method==='POST'){const b=await body(req);
+      try{await requireAdmin(String(b.credential||''));
+        const onlineBefore=adminOnline().length;
+        presence.clear();
+        reloadVersion=Date.now().toString(36)+'-'+crypto.randomBytes(6).toString('hex');
+        return json(res,200,{ok:true,version:reloadVersion,onlineBefore,totalAttempts:db.attempts.length});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
     if(p==='/api/admin/attempt'&&req.method==='POST'){const b=await body(req);
       try{await requireAdmin(String(b.credential||''));
