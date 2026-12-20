@@ -66,7 +66,30 @@
         }
       ],
       "updatedAt": "2026-12-19T14:15:20.903Z"
+    },
+    "hoa|tf|vật liệu polymer|với sự phát triển của công nghệ hiện đại, vật liệu composite đã nhanh chóng được đưa vào sử dụng ở nhiều lĩnh vực khác nhau, nhất là ngành vật liệu mới. đặc biệt là các vật liệu composite polymer với các đặc tính ưu việt như nhẹ, bền với môi trường ăn mòn, độ dẫn nhiệt và dẫn điện thấp. do vậy, loại vật liệu này được sử dụng rộng rãi trong hàng không, xây dựng,... ví dụ, 50% vật liệu chế tạo máy bay boeing 787 là vật liệu composite.|0": {
+      "stem": "Với sự phát triển của công nghệ hiện đại, vật liệu composite đã nhanh chóng được đưa vào sử dụng ở nhiều lĩnh vực khác nhau, nhất là ngành vật liệu mới. Đặc biệt là các vật liệu composite polymer với các đặc tính ưu việt như nhẹ, bền với môi trường ăn mòn, độ dẫn nhiệt và dẫn điện thấp. Do vậy, loại vật liệu này được sử dụng rộng rãi trong hàng không, xây dựng,... Ví dụ, 50% vật liệu chế tạo máy bay Boeing 787 là vật liệu composite.",
+      "items": [
+        {
+          "text": "Sợi carbon được dùng làm vật liệu cốt trong composite do độ bền cao, nhẹ, kháng hoá chất, chịu được nhiệt độ cao và giãn nở nhiệt thấp.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Vật liệu nền là chất dẻo giúp các pha gián đoạn liên kết được với nhau để tạo một khối kết dính và thống nhất, giúp bảo vệ vật liệu cốt, ổn định màu sắc, giữ được độ dẻo dai,…",
+          "mark": "Đ"
+        },
+        {
+          "text": "Thành phần của các vật liệu composite gồm một vật liệu nền và một vật liệu cốt.",
+          "mark": "S"
+        },
+        {
+          "text": "Vật liệu composite với cốt là bột gỗ được sử dụng làm ván lát sàn, cánh cửa, tấm ốp trong nội thất.",
+          "mark": "Đ"
+        }
+      ],
+      "updatedAt": "2026-12-20T02:36:04.468Z"
     }
   },
-  "checked": {}
+  "checked": {},
+  "deleted": []
 }
