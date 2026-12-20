@@ -88,6 +88,28 @@
         }
       ],
       "updatedAt": "2026-12-20T02:36:04.468Z"
+    },
+    "hoa|tf|peptide|tiến hành thí nghiệm theo các bước sau: bước 1: cho vào ống nghiệm khoảng 1 ml dung dịch naoh 30%. thêm tiếp vài giọt dung dịch cuso₄ 2%, lắc đều (có thể khuấy bằng đũa thủy tinh). bước 2: thêm vào ống nghiệm khoảng 3 ml dung dịch lòng trắng trứng, lắc hoặc khuấy đều hỗn hợp.|0": {
+      "stem": "Tiến hành thí nghiệm theo các bước sau: Bước 1: Cho vào ống nghiệm khoảng 1 mL dung dịch NaOH 30%. Thêm tiếp vài giọt dung dịch CuSO₄ 2%, lắc đều (có thể khuấy bằng đũa thủy tinh). Bước 2: Thêm vào ống nghiệm khoảng 3 mL dung dịch lòng trắng trứng, lắc hoặc khuấy đều hỗn hợp.",
+      "items": [
+        {
+          "text": "Ở bước 1, thu được kết tủa màu xanh của Cu(OH)₂.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Ở bước 2, Cu(OH)₂ bị hoà tan tạo thành phức chất tan trong nước có màu tím đặc trưng.",
+          "mark": "Đ"
+        },
+        {
+          "text": "Phản ứng này là phản ứng màu biuret, được sử dụng để nhận biết các peptide.",
+          "mark": "S"
+        },
+        {
+          "text": "Để nhận biết Ala-Gly và Gly-Val-Ala, người ta dùng thuốc thử Cu(OH)₂/OH–.",
+          "mark": "Đ"
+        }
+      ],
+      "updatedAt": "2026-12-20T03:22:42.620Z"
     }
   },
   "checked": {},
