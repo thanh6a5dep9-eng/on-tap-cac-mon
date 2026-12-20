@@ -80,6 +80,7 @@ async function verifyGoogle(credential){
   return info;
 }
 async function requireAdmin(credential){
+  if(!credential)throw Object.assign(new Error('Tài khoản Google này không phải admin'),{code:403});
   if(!adminConfigured())throw Object.assign(new Error('Admin chưa được cấu hình (thiếu GOOGLE_CLIENT_ID, ADMIN_EMAILS hoặc GITHUB_TOKEN)'),{code:503});
   const info=await verifyGoogle(credential);
   const email=String(info.email||'').toLowerCase();
@@ -124,6 +125,34 @@ function leaderboard(q){
     if(!old||a.score>old.score||(a.score===old.score&&(a.durationSec<old.durationSec||(a.durationSec===old.durationSec&&a.at<old.at))))best.set(k,a)}
   return[...best.values()].sort((a,b)=>b.score-a.score||a.durationSec-b.durationSec||a.at-b.at).slice(0,50).map(summary);
 }
+
+function userKeyOf(a){
+  const raw=(a.authType==='google'&&a.googleSub)?'google:'+a.googleSub:(a.deviceId||a.userId||('name:'+a.name));
+  return crypto.createHash('sha256').update('admin-user|'+raw).digest('hex').slice(0,24);
+}
+function adminOnline(){
+  const now=Date.now();for(const[k,v]of presence)if(now-v.at>30000)presence.delete(k);
+  return[...presence.values()].sort((a,b)=>b.at-a.at)
+    .map(v=>({name:v.name,page:v.page,authType:v.authType,picture:v.picture||'',at:v.at}));
+}
+function adminUsers(subject){
+  const groups=new Map();
+  for(const a of db.attempts){
+    if(subject&&a.subject!==subject)continue;
+    const key=userKeyOf(a);
+    let g=groups.get(key);
+    if(!g){g={key,name:a.name,authType:a.authType==='google'?'google':'guest',picture:a.picture||'',attempts:[]};groups.set(key,g)}
+    if(a.at>=(g.lastAt||0)){g.name=a.name;g.picture=a.picture||g.picture;g.lastAt=a.at}
+    g.attempts.push(summary(a));
+  }
+  return[...groups.values()].map(g=>{
+    g.attempts.sort((a,b)=>b.at-a.at);
+    g.count=g.attempts.length;
+    g.best=g.attempts.reduce((m,a)=>Math.max(m,a.score||0),0);
+    g.subjects=[...new Set(g.attempts.map(a=>a.subject))];
+    return g;
+  }).sort((a,b)=>b.lastAt-a.lastAt);
+}
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 const server=http.createServer(async(req,res)=>{
   try{
@@ -155,6 +184,19 @@ const server=http.createServer(async(req,res)=>{
         try{await commitOverrides();}
         catch(e){overrides=JSON.parse(prev);return json(res,502,{error:'Chưa lưu bền được lên GitHub: '+e.message});}
         return json(res,200,{ok:true,overrides});
+      }catch(e){return json(res,e.code||401,{error:e.message});}}
+
+    if(p==='/api/admin/users'&&req.method==='POST'){const b=await body(req);
+      try{await requireAdmin(String(b.credential||''));
+        return json(res,200,{ok:true,online:adminOnline(),users:adminUsers(String(b.subject||''))});
+      }catch(e){return json(res,e.code||401,{error:e.message});}}
+    if(p==='/api/admin/attempt'&&req.method==='POST'){const b=await body(req);
+      try{await requireAdmin(String(b.credential||''));
+        const a=db.attempts.find(x=>x.id===String(b.id||''));
+        if(!a)return json(res,404,{error:'Không tìm thấy lần làm'});
+        const{userId,googleSub,deviceId,...pub}=a;
+        return json(res,200,{ok:true,attempt:{...pub,authType:a.authType==='google'?'google':'guest',
+          events:Array.isArray(a.events)?a.events:[],startedAt:a.startedAt||null,finishedAt:a.finishedAt||a.at}});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
     if(p==='/api/presence'&&req.method==='POST'){const b=await body(req);
       const id=String(b.id||'').slice(0,80),name=String(b.name||'Bạn học').trim().slice(0,40)||'Bạn học';
