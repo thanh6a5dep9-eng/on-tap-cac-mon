@@ -1874,6 +1874,9 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
 .answer-explain,.hist-explain{display:block;margin-top:7px;font-size:15px;
   line-height:1.6;color:#33475c;overflow-wrap:break-word}
 .hist-explain{margin-top:10px}
+.tf-explain{display:block;margin-top:5px;font-size:15px;font-weight:500;
+  line-height:1.6;color:#33475c;overflow-wrap:break-word}
+.tf-explain b{font-weight:800;color:var(--navy)}
 
 /* ===== Hình công thức/bảng cắt từ file gốc LT_HK1.pdf =====
    Hình là dữ kiện chính của câu; chữ công thức cũ giữ làm chú thích phụ
@@ -1903,6 +1906,30 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
 @media(max-width:760px){
   .qfig img{max-height:230px}
   .opt-fig{max-height:140px}
+}
+/* ===== Điều hướng quay về rõ ở mọi màn =====
+   Hàng nút to, chữ ngắn, xếp dọc trên điện thoại để bấm không trượt.
+   Chỉ thêm lối đi giữa các màn, không đổi câu hỏi/đáp án/chấm. */
+.nav-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;margin:14px 0}
+.nav-row .btn{width:100%;min-height:56px;font-size:16.5px;padding-inline:14px}
+.review .nav-row{margin:0 0 16px}
+.review .back-result{margin-bottom:0}
+.step{scroll-margin-top:150px}
+.step-back-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px;margin-top:14px}
+.step-back-row .btn{width:100%;min-height:54px;font-size:16px}
+.exam-nav-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px;margin:0 0 16px}
+.exam-nav-row .btn{width:100%;min-height:56px;font-size:16.5px}
+#subjectView:not(.screen-exam) .exam-nav-row{display:none!important}
+.history-toolbar .btn{min-height:54px;font-size:16px;padding-inline:16px}
+.history-bottom-nav{margin-top:16px}
+@media(max-width:560px){
+  .nav-row,.step-back-row,.exam-nav-row{grid-template-columns:minmax(0,1fr)}
+  .nav-row .btn,.step-back-row .btn,.exam-nav-row .btn{min-height:58px}
+  .history-toolbar .btn{flex:1 1 160px}
+  .history-toolbar .spacer{display:none}
 }
 /* ===== Lớp đồng bộ online: cùng phong cách thẻ trắng/nút xanh của không gian ===== */
 .online-wrap{margin-top:16px;display:grid;gap:16px}
@@ -2037,6 +2064,7 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
       <button type="button" class="btn btn-shuffle" id="homeHistoryBtn"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg>Xem lịch sử</button>
     </div>
     <div class="subject-grid" id="subjectGrid"></div>
+    <div class="subject-notice" id="subjectNotice" role="status" aria-live="polite"></div>
     <div class="online-wrap" id="onlineWrap" aria-label="Đồng bộ online với bạn bè">
       <div class="history-panel">
         <h2><span class="sec-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg></span>Bạn bè cùng ôn online</h2>
@@ -2088,7 +2116,6 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
         <div id="sharedHistory"><p class="panel-note">Đang tải lịch sử của bạn…</p></div>
       </div>
     </div>
-    <div class="subject-notice" id="subjectNotice" role="status" aria-live="polite"></div>
   </section>
 
   <div id="subjectView" class="screen-setup" hidden>
@@ -2129,6 +2156,10 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
     </div>
         <div class="demo-facts"><span class="chip">Tổng <b>28 câu</b></span><span class="chip"><b>45 phút</b></span><span class="chip">Thang <b>10 điểm</b></span><span class="chip"><b>Ưu tiên câu chưa gặp</b> mỗi lượt xáo</span></div>
         <button class="btn btn-shuffle" id="runDemoBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"></use></svg>Xáo đề demo mới</button>
+        <div class="step-back-row">
+          <button class="btn btn-ghost" id="demoGoPractice" type="button">Sang Mục 2 · Ôn theo bài<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          <button class="btn btn-ghost setup-home" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
+        </div>
       </article>
 
       <article class="mode-card mode-panel" id="practiceCard" role="tabpanel" hidden>
@@ -2136,14 +2167,18 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
         <h3><svg class="ic h-ic" aria-hidden="true"><use href="#i-checksq"></use></svg>Ôn theo bài</h3>
         <p>Tích bài + phần, bấm chạy là luyện <b>toàn bộ câu</b> đã tích, xếp theo <b>số câu gốc</b> trong file.</p>
 
-        <div class="step"><div class="pick-label"><span class="step-num">1</span>Chọn bài
+        <div class="step" id="stepTopic"><div class="pick-label"><span class="step-num">1</span>Chọn bài
           <span class="spacer"></span>
           <button class="mini-btn" id="pickAllTopics" type="button">Cả 6 bài</button>
           <button class="mini-btn" id="pickNoTopics" type="button">Bỏ hết</button>
         </div>
-        <div class="topic-picks" id="topicPicks"></div></div>
+        <div class="topic-picks" id="topicPicks"></div>
+        <div class="step-back-row">
+          <button class="btn btn-ghost" id="practiceBackDemo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Quay lại Mục 1</button>
+          <button class="btn btn-ghost step-next" type="button" data-step-target="stepPart">Tiếp: Bước 2 · Chọn phần<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div></div>
 
-        <div class="step"><div class="pick-label"><span class="step-num">2</span>Chọn phần</div>
+        <div class="step" id="stepPart"><div class="pick-label"><span class="step-num">2</span>Chọn phần</div>
         <div class="part-picks" id="partPicks">
           <label class="pick checked"><input type="checkbox" class="part-check" value="i" checked>
             <span><span class="pick-name">Phần I</span><span class="pick-sub">Trắc nghiệm</span>
@@ -2165,11 +2200,18 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
           <button class="mini-btn" type="button" data-preset="iii">Chỉ trả lời ngắn</button>
           <button class="mini-btn" type="button" data-preset="i,calc,ii,iii">Tất cả</button>
         </div>
-
+        <div class="step-back-row">
+          <button class="btn btn-ghost step-back" type="button" data-step-target="stepTopic"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Quay lại Bước 1 · Chọn bài</button>
+          <button class="btn btn-ghost step-next" type="button" data-step-target="stepRun">Tiếp: Bước 3 · Chạy luyện<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
         </div>
-        <div class="step"><div class="pick-label"><span class="step-num">3</span>Chạy luyện</div>
+        </div>
+        <div class="step" id="stepRun"><div class="pick-label"><span class="step-num">3</span>Chạy luyện</div>
         <div class="pick-summary" id="pickSummary" aria-live="polite"></div>
-        <button class="btn btn-submit" id="runPracticeBtn" type="button"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"></use></svg>Chạy luyện</button></div>
+        <button class="btn btn-submit" id="runPracticeBtn" type="button"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"></use></svg>Chạy luyện</button>
+        <div class="step-back-row">
+          <button class="btn btn-ghost step-back" type="button" data-step-target="stepPart"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Quay lại Bước 2 · Chọn phần</button>
+          <button class="btn btn-ghost step-back" type="button" data-step-target="stepTopic"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Quay lại Bước 1 · Chọn bài</button>
+        </div></div>
       </article>
 
     </div>
@@ -2192,11 +2234,18 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
       </div>
       <div class="pick-summary" id="bioSetupInfo" aria-live="polite"></div>
       <button class="btn btn-shuffle" id="runBioBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"></use></svg>Xáo đề Sinh mới</button>
+      <div class="step-back-row">
+        <button class="btn btn-ghost setup-home" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
+      </div>
       <p class="bio-note">Đáp án theo file của cô (câu 3, 37 theo dặn dò).</p>
     </div>
   </section>
 
   <section id="examSec">
+    <nav class="exam-nav-row" aria-label="Thoát bài đang làm">
+      <button class="btn btn-ghost" id="examExitBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span id="examExitLbl">Quay về thiết lập</span></button>
+      <button class="btn btn-ghost" id="examHomeBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
+    </nav>
     <div class="sec-head">
       <h2 id="examTitle"><span class="sec-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg></span>Mục 1 · Đề thi demo trộn</h2>
       <span class="note" id="examNote">Bấm “Bắt đầu” để tính giờ. Hết giờ tự nộp.</span>
@@ -2267,6 +2316,10 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
         <p class="panel-note">Mới nhất ở trên.</p>
         <div class="hist" id="historyFullList"></div>
       </div>
+      <nav class="nav-row history-bottom-nav" aria-label="Quay lại từ lịch sử">
+        <button type="button" class="btn btn-shuffle" id="historyBackBtn2"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span id="historyBackLbl2">Quay lại</span></button>
+        <button type="button" class="btn btn-ghost" id="historyHomeBtn"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
+      </nav>
     </div>
     <div id="historyDetail" hidden></div>
   </section>
@@ -2464,6 +2517,152 @@ var SHORT_EXPLAIN = {
  "Cho dãy gồm các vật liệu: (1) tơ nitron, (2) cao su thiên nhiên, (3) cao su buna, (4) keo dán poly(urea-formaldehyde). Số vật liệu có tính đàn hồi là bao nhiêu?": "Cao su thiên nhiên và cao su Buna có tính đàn hồi: 2.",
  "Cho các chất sau: CH₃CH₂CH=CH₂; CH₂=CH–CH=CH₂; CH₂=C(CH₃)–CH=CH₂; CH₂=CHCCl=CH₂; CH₃CH=CHCH₃. Số chất có thể điều chế cao su là bao nhiêu?": "Buta-1,3-diene, isoprene, chloroprene điều chế cao su; butene và pent-2-ene không: 3."
 };
+/* Giải thích từng ý Phần II (27 câu ĐS x 4 ý), khớp theo nội dung ý
+   nên xáo thứ tự ý hay lịch sử cũ vẫn đúng ý. Ý đúng: vì sao đúng;
+   ý sai: chỉ rõ cụm sai rồi viết lại thành phát biểu đúng.
+   Chỉ gắn vào dòng nhận xét sau khi nộp và chi tiết lịch sử,
+   không hiện lúc đang làm bài. */
+var TF_EXPLAIN = {
+ /* Câu gốc 26 · Amino acid */
+ "Alliin và allicin là đồng phân cấu tạo của nhau.": "Sai ở “đồng phân cấu tạo” → alliin và allicin khác công thức phân tử nên không phải đồng phân của nhau.",
+ "Công thức phân tử của alliin và allicin lần lượt là: C₆H₁₁NO₃S và C₆H₁₀OS₂.": "Đếm nguyên tử trong hình: alliin C₆H₁₁NO₃S, allicin C₆H₁₀OS₂.",
+ "Alliin thuộc loại α-amino acid.": "Nhóm –NH₂ của alliin gắn ở carbon α cạnh –COOH nên là α-amino acid.",
+ "Cấu trúc ion lưỡng cực của phân tử alliin như hình dưới.": "Hình vẽ đúng dạng ion lưỡng cực ⁺H₃N–…–COO⁻ của alliin.",
+ /* Câu gốc 27 · Amino acid */
+ "Công thức phân tử của valine là C₅H₁₁NO₂.": "Đếm nguyên tử trong hình được C₅H₁₁NO₂.",
+ "Valine thuộc loại ε-amino acid.": "Sai ở “ε-amino acid” → –NH₂ gắn ở carbon α nên valine là α-amino acid.",
+ "Khi cho valine tác dụng với acid HCl thu được muối có công thức là C₅H₁₂NO₂Cl.": "–NH₂ nhận thêm H⁺ của HCl thành muối C₅H₁₂NO₂Cl.",
+ "Ở pH = 6, ion tồn tại chủ yếu đối với Val là cation. Vì vậy, khi đặt trong điện trường sẽ di chuyển về cực âm.": "Sai ở “cation… di chuyển về cực âm” → ở pH = 6 valine chủ yếu là ion lưỡng cực, gần như không di chuyển trong điện trường.",
+ /* Câu gốc 28 · Amino acid */
+ "Glutamic acid là một α-amino acid.": "–NH₂ gắn ở carbon α cạnh –COOH nên là α-amino acid.",
+ "Glutamic acid là một hợp chất hữu cơ đa chức có công thức phân tử là C₄H₉O₄N.": "Sai ở “C₄H₉O₄N” → glutamic acid có 5 carbon, công thức đúng là C₅H₉NO₄.",
+ "Một trong những ứng dụng của glutamic acid là được dùng để làm bột ngọt (mì chính).": "Muối natri của glutamic acid là bột ngọt (mì chính).",
+ "Đặt glutamic acid ở pH = 6,0 vào một điện trường, glutamic acid dịch chuyển về phía điện cực dương.": "Ở pH = 6, glutamic acid mang điện âm (2 –COO⁻, 1 –NH₃⁺) nên chạy về cực dương.",
+ /* Câu gốc 29 · Amino acid */
+ "Lysine là α-amino acid có công thức phân tử là C₆H₁₄N₂O₂.": "Lysine là α-amino acid, đếm nguyên tử được C₆H₁₄N₂O₂.",
+ "Lysine không làm mất màu quỳ tím.": "Sai ở “không làm mất màu quỳ tím” → lysine có 2 –NH₂, 1 –COOH, tính base nên làm quỳ tím hoá xanh.",
+ "1 mol lysine tác dụng tối đa được với 2 mol acid HCl.": "Lysine có 2 nhóm –NH₂ nên nhận tối đa 2 HCl.",
+ "Danh pháp thay thế của lysine là: 2,6-diaminohexanoic acid.": "Mạch 6 carbon, –NH₂ ở carbon 2 và 6 nên tên là 2,6-diaminohexanoic acid.",
+ /* Câu gốc 30 · Amino acid */
+ "Trong môi trường acid mạnh (pH khoảng 1 – 2), glycine tồn tại chủ yếu ở dạng cation, bị di chuyển về phía điện cực âm của điện trường.": "pH 1–2 glycine là cation ⁺H₃N–CH₂–COOH nên chạy về cực âm.",
+ "Ở pH khoảng 6, glycine tồn tại chủ yếu ở dạng ion lưỡng cực, không bị di chuyển trong điện trường.": "pH khoảng 6 glycine là ion lưỡng cực, điện tích tổng bằng 0 nên không di chuyển.",
+ "Ở pH lớn hơn 10, glycine tồn tại chủ yếu ở dạng anion, bị di chuyển về phía điện cực dương của điện trường.": "pH > 10 glycine là anion H₂N–CH₂–COO⁻ nên chạy về cực dương.",
+ "Ở pH = 6, ion tồn tại chủ yếu đối với Ala là cation. Vì vậy, khi đặt trong điện trường sẽ di chuyển về cực âm.": "Sai ở “cation… di chuyển về cực âm” → ở pH = 6 alanine chủ yếu là ion lưỡng cực, gần như không di chuyển.",
+ /* Câu gốc 58 · Peptide */
+ "Mỗi peptide mạch hở bắt đầu bằng amino acid đầu C và kết thúc bằng amino acid đầu N.": "Sai ở “bắt đầu bằng đầu C, kết thúc bằng đầu N” → peptide mạch hở bắt đầu bằng đầu N, kết thúc bằng đầu C.",
+ "H₂N-CH₂-CONH-CH(CH₃)-CONH-CH₂COOH là một tripeptide.": "Chuỗi Gly–Ala–Gly gồm 3 đơn vị amino acid nên là tripeptide.",
+ "Tripeptide Gly-Ala-Val có 3 liên kết peptide.": "Sai ở “3 liên kết peptide” → tripeptide mạch hở chỉ có 2 liên kết peptide.",
+ "Tetrapeptide (X) có cấu tạo như sau: Gly-Ala-Ala-Val, amino acid chứa đầu C là Val.": "Val đứng cuối chuỗi, chứa –COOH tự do nên là amino acid đầu C.",
+ /* Câu gốc 59 · Peptide */
+ "X là tetrapeptide được tạo thành từ 4 đơn vị α-amino acid khác nhau.": "4 đơn vị Ala, Gly, Glu, Val khác nhau nên X là tetrapeptide.",
+ "Số liên kết peptide trong X là 4.": "Sai ở “là 4” → tetrapeptide mạch hở có 3 liên kết peptide.",
+ "Thủy phân không hoàn toàn X có thể thu được 3 dipeptide và 2 tripeptide.": "Cắt từng đoạn: được 3 dipeptide (Ala-Gly, Gly-Glu, Glu-Val) và 2 tripeptide.",
+ "Số nguyên tử oxygen trong X là 7.": "Tổng O của 4 amino acid là 2+2+4+2 = 10, trừ 3 H₂O khi tạo 3 liên kết còn 7.",
+ /* Câu gốc 60 · Peptide */
+ "Trong peptide A, amino acid chứa đầu C là Val.": "Val đứng cuối chuỗi, chứa –COOH tự do nên là amino acid đầu C.",
+ "Số nguyên tử nitrogen trong A là 3.": "Mỗi đơn vị amino acid có 1 nitrogen, 3 đơn vị nên A có 3 nguyên tử N.",
+ "Thủy phân hoàn toàn 1 mol A cần 2 mol NaOH.": "Sai ở “cần 2 mol NaOH” → thuỷ phân hoàn toàn tạo 3 muối amino acid nên cần 3 mol NaOH.",
+ "A có khả năng tham gia phản ứng biuret.": "A là tripeptide (2 liên kết peptide) nên có phản ứng màu biuret.",
+ /* Câu gốc 61 · Peptide */
+ "Tên viết tắt của peptide X là Val-Gly-Ala.": "Đọc chuỗi từ đầu N trong hình được Val-Gly-Ala.",
+ "X là tripeptide mạch hở có 3 liên kết peptide.": "Sai ở “3 liên kết peptide” → tripeptide mạch hở chỉ có 2 liên kết peptide.",
+ "Trong peptide X, amino acid chứa đầu N là Val.": "Val đứng đầu chuỗi, chứa –NH₂ tự do nên là amino acid đầu N.",
+ "Thủy phân hoàn toàn X thu được 3 α-amino acid khác nhau.": "Thuỷ phân X được Val, Gly, Ala là 3 α-amino acid khác nhau.",
+ /* Câu gốc 62 · Peptide */
+ "Số liên kết peptide trong X là 3.": "Sai ở “là 3” → tripeptide mạch hở chỉ có 2 liên kết peptide.",
+ "Công thức phân tử của X là C₁₀H₁₉N₃O₄.": "Cộng Ala + Gly + Val rồi trừ 2 H₂O được C₁₀H₁₉N₃O₄.",
+ "Có 6 công thức cấu tạo phù hợp với X.": "Xếp 3 amino acid khác nhau có 3! = 6 thứ tự, tức 6 công thức cấu tạo.",
+ "Thủy phân hoàn toàn 1 mol X cần 3 mol HCl.": "Thuỷ phân tạo 3 amino acid, cả 3 đều nhận HCl thành muối nên cần 3 mol HCl.",
+ /* Câu gốc 63 · Peptide */
+ "Gly-Ala-Lys có phản ứng màu biuret với Cu(OH)₂.": "Gly-Ala-Lys là tripeptide (2 liên kết peptide) nên có phản ứng màu biuret.",
+ "Dung dịch của các polypeptide hoà tan Cu(OH)₂ cho dung dịch có màu tím.": "Polypeptide có nhiều liên kết peptide nên hoà tan Cu(OH)₂ cho màu tím biuret.",
+ "Các peptide (trừ dipeptide) cho phản ứng màu biuret với Cu(OH) 2, HNO₃.": "Sai ở “Cu(OH)₂, HNO₃” → thuốc thử biuret là Cu(OH)₂ trong môi trường kiềm, không dùng HNO₃.",
+ "Phản ứng màu biuret cũng có thể dùng để nhận biết sự có mặt của peptide Gly-Ala.": "Sai ở “nhận biết Gly-Ala” → Gly-Ala là dipeptide (1 liên kết peptide) nên không có phản ứng biuret.",
+ /* Câu gốc 64 · Peptide */
+ "Ở bước 1, thu được kết tủa màu xanh của Cu(OH)₂.": "NaOH + CuSO₄ tạo kết tủa xanh Cu(OH)₂.",
+ "Ở bước 2, Cu(OH)₂ bị hoà tan tạo thành phức chất tan trong nước có màu tím đặc trưng.": "Protein lòng trắng trứng hoà tan Cu(OH)₂ thành phức màu tím biuret.",
+ "Phản ứng này là phản ứng màu biuret, được sử dụng để nhận biết các peptide.": "Màu tím với Cu(OH)₂/OH⁻ là phản ứng biuret, dùng nhận biết peptide, protein.",
+ "Để nhận biết Ala-Gly và Gly-Val-Ala, người ta dùng thuốc thử Cu(OH)₂/OH⁻.": "Ala-Gly (dipeptide) không cho màu tím, Gly-Val-Ala (tripeptide) cho màu tím nên phân biệt được.",
+ /* Câu gốc 77 · Protein – enzyme */
+ "Insulin, albumin (có nhiều trong lòng trắng trứng) thuộc loại protein đơn giản.": "Insulin và albumin chỉ gồm các chuỗi amino acid nên là protein đơn giản.",
+ "Protein phức tạp là protein đơn giản liên kết với nhóm “phi protein” như đường, nucleic acid, lipid,…": "Protein phức tạp gồm protein đơn giản gắn thêm nhóm phi protein như đường, lipid.",
+ "Protein khi thủy phân chỉ cho hỗn hợp các α-amino acid được gọi là protein đơn giản.": "Thuỷ phân chỉ cho α-amino acid, không có phần phi protein, đúng là protein đơn giản.",
+ "Fibroin (có trong tơ tằm) thuộc loại protein phức tạp.": "Sai ở “protein phức tạp” → fibroin thuỷ phân chỉ cho amino acid nên là protein đơn giản.",
+ /* Câu gốc 78 · Protein – enzyme */
+ "Protein dạng hình sợi không tan trong nước.": "Protein dạng sợi (keratin, fibroin) không tan trong nước.",
+ "Protein dạng hình cầu có thể tan trong nước tạo dung dịch keo.": "Protein dạng cầu tan trong nước tạo dung dịch keo.",
+ "Hemoglobin, albumin (lòng trắng trứng) có thể tan trong nước tạo dung dịch keo. Hemoglobin, albumin thuộc protein dạng hình cầu.": "Hemoglobin và albumin đều là protein dạng cầu, tan tạo dung dịch keo.",
+ "Protein α-keratin (tóc, móng, da, sừng) có dạng hình cầu nên tan được trong nước.": "Sai ở “dạng hình cầu nên tan” → α-keratin dạng sợi, không tan trong nước.",
+ /* Câu gốc 79 · Protein – enzyme */
+ "Thủy phân đến cùng protein thu được các α-amino acid.": "Thuỷ phân đến cùng cắt hết liên kết peptide, thu được các α-amino acid.",
+ "Khi nấu canh cua thì thấy các mảng “riêu cua” nổi lên là do phản ứng thủy phân protein.": "Sai ở “phản ứng thủy phân” → riêu cua nổi lên do protein đông tụ khi đun nóng.",
+ "Khi cho giấm (acetic acid) vào sữa đậu nành thì sữa đậu nành bị vón cục là do phản ứng đông tụ protein.": "Acid trong giấm làm protein sữa đậu nành đông tụ, vón cục.",
+ "Protein tác dụng với dung dịch HNO₃ tạo thành hợp chất rắn có màu vàng.": "HNO₃ nitro hoá vòng thơm trong protein, tạo hợp chất rắn màu vàng.",
+ /* Câu gốc 80 · Protein – enzyme */
+ "Ở bước 2, lòng trắng trứng bị đông tụ khi đun trên đèn cồn.": "Đun nóng làm protein lòng trắng trứng đông tụ.",
+ "Ở bước 3, lòng trắng trứng tác dụng với dung dịch HNO 3 đặc tạo thành hợp chất rắn có màu vàng. Phản ứng này gọi là phản ứng màu biuret.": "Sai ở “phản ứng màu biuret” → màu vàng với HNO₃ đặc là phản ứng nitro hoá vòng thơm; biuret là màu tím với Cu(OH)₂/OH⁻.",
+ "Protein có thể bị đông tụ dưới tác dụng của nhiệt, acid, base hoặc ion kim loại nặng.": "Nhiệt, acid, base, ion kim loại nặng đều làm protein đông tụ.",
+ "Ở bước 3, màu vàng của sản phẩm là do phản ứng nitro hóa vòng thơm có trong protein.": "Màu vàng do HNO₃ nitro hoá vòng thơm của các gốc amino acid trong protein.",
+ /* Câu gốc 81 · Protein – enzyme */
+ "Ở bước 2, lòng trắng trứng bị đông tụ khi đun trên đèn cồn do xảy ra phản ứng thủy phân protein thành các α-amino acid.": "Sai ở “thủy phân thành α-amino acid” → đun nóng chỉ làm protein đông tụ (biến tính), không cắt thành amino acid.",
+ "Sự đông tụ xảy ra ở bước 2 do cấu trúc ban đầu của protein bị biến đổi.": "Đông tụ do cấu trúc ban đầu của protein bị biến đổi khi đun nóng.",
+ "Khi nấu canh cua thì thấy các mảng “riêu cua” nổi lên là do phản ứng đông tụ protein.": "Riêu cua nổi lên khi nấu là protein đông tụ.",
+ "Ở bước 2, nếu nhỏ vào vài giọt giấm ăn vẫn xảy ra hiện tượng đông tụ lòng trắng trứng.": "Giấm là acid, cũng làm protein lòng trắng trứng đông tụ.",
+ /* Câu gốc 110 · Polymer */
+ "Các polymer khi nóng chảy tạo thành chất lỏng nhớt, khi để nguội sẽ rắn lại được gọi là chất nhiệt dẻo (PE, PVC, PP,…).": "Nóng chảy thành lỏng nhớt, nguội rắn lại là chất nhiệt dẻo như PE, PVC, PP.",
+ "Một số polymer khi đun nóng không nóng chảy mà bị phân hủy được gọi là chất nhiệt rắn (PPF,…).": "Đun không nóng chảy mà phân huỷ là chất nhiệt rắn như PPF.",
+ "Polymer thường tan được trong nước, alcohol,… và các dung môi thích hợp.": "Sai ở “thường tan được trong nước, alcohol” → hầu hết polymer không tan trong nước, alcohol, chỉ tan hoặc trương nở trong dung môi thích hợp.",
+ "Cao su tan được trong các dung môi hữu cơ như xăng, toluene, xylene,... thu được dung dịch dạng keo (nhựa vá săm).": "Cao su tan trong xăng, toluene, xylene tạo dung dịch keo nhựa vá săm.",
+ /* Câu gốc 111 · Polymer */
+ "Poly(vinyl acetate) bị thủy phân trong môi trường kiềm thu được poly(vinyl alcohol) thuộc loại phản ứng cắt mạch polymer.": "Sai ở “cắt mạch” → thuỷ phân poly(vinyl acetate) chỉ đổi nhóm bên, mạch chính nguyên vẹn nên là phản ứng giữ nguyên mạch.",
+ "Các polymer có nhóm chức trong mạch dễ bị thủy phân, chẳng hạn tinh bột, cellulose, capron, nylon-6,6,... Phản ứng này thuộc loại phản ứng cắt mạch polymer.": "Thuỷ phân tinh bột, cellulose, capron, nylon-6,6 cắt đứt mạch chính nên là phản ứng cắt mạch.",
+ "Polystyrene bị nhiệt phân thu được styrene thuộc loại phản ứng cắt mạch polymer.": "Nhiệt phân polystyrene cắt mạch, trả lại monomer styrene nên là phản ứng cắt mạch.",
+ "Quá trình lưu hóa cao su xảy ra khi đun nóng cao su với sulfur thu được polymer có cấu trúc mạng không gian thuộc loại phản ứng tăng mạch polymer.": "Lưu hoá tạo cầu sulfur nối các mạch thành mạng không gian nên là phản ứng tăng mạch.",
+ /* Câu gốc 112 · Polymer */
+ "Điều kiện về cấu tạo để monomer tham gia phản ứng trùng ngưng là trong phân tử có ít nhất hai nhóm chức có khả năng phản ứng để tạo liên kết, chẳng hạn: H₂N[CH₂]₅COOH,...": "Monomer trùng ngưng cần ít nhất hai nhóm chức phản ứng được để nối mạch.",
+ "Trùng ngưng ε-aminocaproic acid thu được polycaproamide.": "Trùng ngưng ε-aminocaproic acid giải phóng nước, tạo polycaproamide (capron).",
+ "Nylon-6,6 thu được từ phản ứng trùng hợp adipic acid với hexamethylenediamine.": "Sai ở “trùng hợp” → adipic acid + hexamethylenediamine giải phóng nước nên là trùng ngưng tạo nylon-6,6.",
+ "Trùng ngưng HOOCC₆H₄COOH với HOCH₂CH₂OH thu được polyamide.": "Sai ở “polyamide” → diacid + diol tạo liên kết ester nên sản phẩm là polyester, không phải polyamide.",
+ /* Câu gốc 113 · Polymer */
+ "Phản ứng (1) thuộc loại phản ứng cắt mạch polymer.": "Sai ở “cắt mạch” → thuỷ phân chỉ đổi nhóm acetate thành –OH, mạch chính nguyên vẹn nên là phản ứng giữ nguyên mạch.",
+ "Những polymer có liên kết đôi trong mạch có thể tham gia phản ứng cộng vào liên kết đôi làm cắt mạch polymer.": "Sai ở “làm cắt mạch” → cộng vào liên kết đôi C=C không cắt mạch chính, thuộc phản ứng giữ nguyên mạch.",
+ "Polymer thu được có tên gọi là poly(vinyl alcohol).": "Sản phẩm thuỷ phân poly(vinyl acetate) trong kiềm là poly(vinyl alcohol).",
+ "Poly(vinyl alcohol) còn được điều chế bằng phản ứng trùng hợp vinyl alcohol.": "Sai ở “trùng hợp vinyl alcohol” → vinyl alcohol không bền nên poly(vinyl alcohol) được điều chế bằng thuỷ phân poly(vinyl acetate).",
+ /* Câu gốc 114 · Polymer */
+ "Theo nguồn gốc, polymer được chia thành 3 loại: polymer thiên nhiên, polymer tổng hợp và polymer bán tổng hợp.": "Theo nguồn gốc có 3 loại: thiên nhiên, tổng hợp, bán tổng hợp.",
+ "Theo phương pháp tổng hợp, polymer được chia thành 2 loại: polymer trùng hợp và polymer trùng ngưng.": "Theo phương pháp tổng hợp có 2 loại: trùng hợp và trùng ngưng.",
+ "Tơ visco, tơ acetate, cellulose là polymer thiên nhiên.": "Sai ở “tơ visco, tơ acetate… là polymer thiên nhiên” → visco và acetate là bán tổng hợp từ cellulose, chỉ cellulose là thiên nhiên.",
+ "PE, PVC, PS, tơ nitron là polymer trùng hợp.": "PE, PVC, PS, tơ nitron đều tạo từ monomer có liên kết đôi bằng phản ứng trùng hợp.",
+ /* Câu gốc 174 · Vật liệu polymer */
+ "Sợi carbon được dùng làm vật liệu cốt trong composite do độ bền cao, nhẹ, kháng hoá chất, chịu được nhiệt độ cao và giãn nở nhiệt thấp.": "Sợi carbon bền, nhẹ, kháng hoá chất, chịu nhiệt nên làm vật liệu cốt tốt.",
+ "Vật liệu nền là chất dẻo giúp các pha gián đoạn liên kết được với nhau để tạo một khối kết dính và thống nhất, giúp bảo vệ vật liệu cốt, ổn định màu sắc, giữ được độ dẻo dai,…": "Nền chất dẻo liên kết các pha, bảo vệ cốt và giữ khối vật liệu thống nhất.",
+ "Thành phần của các vật liệu composite gồm một vật liệu nền và một vật liệu cốt.": "Composite gồm vật liệu nền và vật liệu cốt phân tán trong nền.",
+ "Vật liệu composite với cốt là bột gỗ được sử dụng làm ván lát sàn, cánh cửa, tấm ốp trong nội thất.": "Composite cốt bột gỗ dùng làm ván sàn, cánh cửa, tấm ốp nội thất.",
+ /* Câu gốc 175 · Vật liệu polymer */
+ "Tơ nylon-6,6 và tơ capron thuộc loại tơ polyamide.": "Nylon-6,6 và capron đều chứa liên kết –CO–NH– nên là tơ polyamide.",
+ "Tơ nylon, tơ tằm, tơ visco đều bền với nhiệt độ.": "Sai ở “đều bền với nhiệt độ” → tơ tằm và tơ visco kém bền nhiệt, dễ bị phân huỷ khi đun nóng.",
+ "Quần áo được dệt bằng sợi len lông cừu, tơ tằm không nên giặt với xà phòng có độ kiềm cao.": "Len và tơ tằm là protein, xà phòng kiềm cao làm thuỷ phân, hỏng sợi.",
+ "Tơ capron và tơ olon đều có thành phần chứa nhóm –CO–NH–.": "Sai ở “tơ olon có –CO–NH–” → tơ olon là polyacrylonitrile, không có nhóm –CO–NH–; chỉ tơ capron có nhóm này.",
+ /* Câu gốc 176 · Vật liệu polymer */
+ "Cao su lưu hoá còn có tên gọi là cao su buna-S.": "Sai ở “cao su buna-S” → buna-S là cao su đồng trùng hợp butadiene với styrene; cao su lưu hoá là cao su đã tạo cầu sulfur.",
+ "Bản chất của việc lưu hoá cao su là tạo ra cầu nối disulfide –S–S– giữa các mạch cao su nên cao su lưu hoá có tính chất cơ lí nổi trội hơn.": "Lưu hoá tạo cầu nối –S–S– giữa các mạch nên cao su bền cơ lí hơn.",
+ "Trong mủ cao su thiên nhiên, polymer có tính đàn hồi là polyisoprene.": "Polymer đàn hồi trong mủ cao su thiên nhiên là polyisoprene.",
+ "Cao su lưu hoá có cấu trúc mạng không gian nên bền hơn cao su chưa lưu hoá.": "Cấu trúc mạng không gian giúp cao su lưu hoá bền hơn cao su chưa lưu hoá.",
+ /* Câu gốc 177 · Vật liệu polymer */
+ "Nhựa vá săm là dung dịch keo của cao su trong dung môi hữu cơ dùng để vá săm xe.": "Nhựa vá săm là cao su hoà tan trong dung môi hữu cơ, dùng vá săm xe.",
+ "Keo dán epoxy gồm hai thành phần là hợp chất có chứa hai nhóm epoxy ở hai đầu và chất đóng rắn.": "Keo epoxy gồm hợp chất hai nhóm epoxy và chất đóng rắn.",
+ "Bản chất của keo dán epoxy là tạo ra polymer có cấu trúc mạng không gian bền chắc, giúp gắn kết tốt hai vật liệu lại với nhau.": "Đóng rắn tạo polymer mạng không gian bền chắc, gắn kết hai vật liệu.",
+ "Khi sử dụng keo dán poly(urea-formaldehyde) cần bổ sung chất đóng rắn để tạo polymer có mạch phân nhánh.": "Sai ở “mạch phân nhánh” → chất đóng rắn tạo polymer có cấu trúc mạng không gian.",
+ /* Câu gốc 178 · Vật liệu polymer */
+ "Tơ được chế tạo từ PET thuộc loại tơ tổng hợp.": "PET tổng hợp từ terephthalic acid và ethylene glycol nên tơ PET là tơ tổng hợp.",
+ "Trong một mắt xích PET, phần trăm khối lượng carbon là 62,5%.": "Mắt xích PET là C₁₀H₈O₄, %C = 120/192 = 62,5%.",
+ "Phản ứng tổng hợp poly(ethylene terephthalate) từ terephthalic acid và ethylene glycol thuộc loại phản ứng trùng hợp.": "Sai ở “trùng hợp” → terephthalic acid + ethylene glycol giải phóng nước nên là phản ứng trùng ngưng.",
+ "Trong dung dịch, ethylene glycol phản ứng với Cu(OH)₂ tạo dung dịch màu xanh lam.": "Ethylene glycol có hai –OH kề nhau nên hoà tan Cu(OH)₂ tạo dung dịch xanh lam."
+};
+function tfExplainHtml(text){
+  var ex = TF_EXPLAIN[text];
+  return ex ? '<span class="tf-explain"><b>Giải thích:</b> ' + esc(ex) + '</span>' : "";
+}
 function shortExplainHtml(stem, cls){
   var ex = SHORT_EXPLAIN[stem];
   return ex ? '<span class="' + cls + '"><b>Giải thích:</b> ' + esc(ex) + '</span>' : "";
@@ -2914,6 +3113,9 @@ function applyExamChrome(exam){
   document.getElementById("labelChip").textContent = bio
     ? "Nhãn Câu gốc ở đầu câu"
     : "Nhãn bài + câu gốc ở đầu câu";
+  document.getElementById("examExitLbl").textContent = bio
+    ? "Quay về chọn số câu"
+    : practiceActive ? "Quay về tích chọn" : "Quay về thiết lập";
   document.getElementById("startBtn").title =
     "Bắt đầu tính giờ " + Math.round(exam.durationSec/60) + " phút";
   if(bio && exam.bioCount) syncBioCountUI(exam.bioCount);
@@ -3419,6 +3621,42 @@ function shortCorrect(q){
          String(q.answer).trim().toLowerCase().replace(/\s+/g,"");
 }
 
+/* Điều hướng quay về dùng chung cho kết quả / xem đáp án / đang làm bài.
+   Chỉ chuyển màn; bài đang làm dở được giữ nguyên, đồng hồ vẫn chạy. */
+function changeSetupLabel(ex){
+  if(isBioExam(ex)) return "Đổi số câu";
+  if(ex.mode === "practice" ||
+     (ex.mode === "retry" && ex.originMode === "practice"))
+    return "Đổi tích chọn";
+  return "Đổi mục";
+}
+function goChangeSetup(){
+  if(state && !isBioExam(state.exam)) showModePanel("practice");
+  setSubjectScreen("setup");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+function goSetupForExam(){
+  var ex = state ? state.exam : null;
+  if(ex && !isBioExam(ex))
+    showModePanel(ex.mode === "practice" ||
+      (ex.mode === "retry" && ex.originMode === "practice")
+      ? "practice" : "demo");
+  setSubjectScreen("setup");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+function requestExitExam(target){
+  var go = target === "home" ? backToSubjects : goSetupForExam;
+  if(!state || state.submitted || subjectScreen !== "exam"){ go(); return; }
+  var c = answeredCounts();
+  if(!state.started && c.total === 0){ go(); return; }
+  showModal("Thoát bài đang làm?",
+    "Đã làm " + c.total + "/" + totalQuestions(state.exam) +
+    " câu. Bài vẫn giữ nguyên để quay lại làm tiếp, đồng hồ vẫn chạy.",
+    [{label:"Ở lại làm tiếp", cls:"btn-ghost"},
+     {label: target === "home" ? "Về trang chủ" : "Quay về thiết lập",
+      cls:"btn-submit", fn:go}]);
+}
+
 /* Nút trong hộp điểm + panel xem lại: gắn lại được khi khôi phục lượt
    của môn vừa quay lại (innerHTML khôi phục không giữ listener cũ). */
 function bindScoreButtons(){
@@ -3435,11 +3673,7 @@ function bindScoreButtons(){
     doNewExam(ex.mode==="retry" ? (ex.originMode||"demo") : ex.mode);
   });
   var changeBtn = document.getElementById("changePickBtn");
-  if(changeBtn) changeBtn.addEventListener("click",function(){
-    if(!isBioExam(ex)) showModePanel("practice");
-    setSubjectScreen("setup");
-    window.scrollTo({top:0, behavior:"instant"});
-  });
+  if(changeBtn) changeBtn.addEventListener("click", goChangeSetup);
   var homeBtn = document.getElementById("scoreHomeBtn");
   if(homeBtn) homeBtn.addEventListener("click", backToSubjects);
   var viewBtn = document.getElementById("viewAnswersBtn");
@@ -3462,6 +3696,10 @@ function bindReviewButtons(){
     setSubjectScreen("result");
     window.scrollTo({top:0, behavior:"instant"});
   });
+  var changeBtn = document.getElementById("reviewChangeBtn");
+  if(changeBtn) changeBtn.addEventListener("click", goChangeSetup);
+  var homeBtn = document.getElementById("reviewHomeBtn");
+  if(homeBtn) homeBtn.addEventListener("click", backToSubjects);
 }
 
 function submitExam(auto){
@@ -3555,7 +3793,8 @@ function submitExam(auto){
         "Ý "+esc(it.letter)+": Bạn chọn <b>"+
         (picked===null ? "— chưa chọn" : picked==="Đ" ? "Đúng" : "Sai")+
         "</b> · Đáp án đúng: <b>"+(it.mark==="Đ"?"Đúng":"Sai")+"</b> → "+
-        (picked===null ? "○ Chưa làm" : ok ? "✓ Đúng" : "✗ Sai");
+        (picked===null ? "○ Chưa làm" : ok ? "✓ Đúng" : "✗ Sai") +
+        tfExplainHtml(it.text);
       Array.prototype.forEach.call(
         document.querySelectorAll('.tfbtn[data-q="'+i+'"][data-o="'+j+'"]'),function(x){
           var v = x.getAttribute("data-v");
@@ -3683,9 +3922,9 @@ function submitExam(auto){
           : IC("shuffle") + "Xáo lại bài đã tích") +
       '</button>' +
       '<button type="button" class="btn btn-submit" id="changePickBtn">' +
-        (bio ? IC("target") + "Đổi số câu"
-          : ex.mode==="demo" ? IC("target") + "Sang Mục 2"
-          : IC("checksq") + "Đổi tích chọn") +
+        IC(bio || ex.mode==="demo" ? "target" : "checksq") +
+        changeSetupLabel(ex) +
+        (ex.mode==="demo" ? " · Sang Mục 2" : "") +
       '</button>' +
     '</div>' +
     '<div class="actions2">' +
@@ -3700,8 +3939,15 @@ function submitExam(auto){
   var review = document.getElementById("reviewPanel");
   review.className = "review show";
   review.innerHTML =
-    '<button type="button" class="btn btn-ghost back-result" id="backToResultBtn">' +
-      IC("arrow-left") + 'Quay lại kết quả</button>' +
+    '<nav class="nav-row" aria-label="Quay lại từ xem đáp án">' +
+      '<button type="button" class="btn btn-shuffle back-result" id="backToResultBtn">' +
+        IC("arrow-left") + 'Quay lại kết quả</button>' +
+      '<button type="button" class="btn btn-ghost" id="reviewChangeBtn">' +
+        IC(bio ? "target" : "checksq") + changeSetupLabel(ex) +
+        (ex.mode==="demo" ? " · Sang Mục 2" : "") + '</button>' +
+      '<button type="button" class="btn btn-ghost" id="reviewHomeBtn">' +
+        IC("home") + 'Trang chủ</button>' +
+    '</nav>' +
     '<h3>' + IC("eye", "ic h-ic") + 'Xem đáp án — '+esc(ex.codeLabel)+'</h3>' +
     '<div class="filter-row" role="group" aria-label="Lọc câu xem lại">' +
       '<span class="filter-lbl">' + IC("filter") + 'Lọc:</span>' +
@@ -3975,6 +4221,7 @@ function historyQuestionHtml(q){
         '<span class="tf-verdict">Ý ' + esc(it.letter) + ': Bạn chọn <b>' + picked +
         '</b> · Đáp án đúng: <b>' + (it.mark==="Đ" ? "Đúng" : "Sai") + '</b> → ' +
         (it.status==="right" ? "✓ Đúng ý này" : it.status==="wrong" ? "✗ Sai ý này" : "○ Chưa làm ý này") +
+        tfExplainHtml(it.text) +
         '</span></div>';
     }).join("");
   } else {
@@ -3986,6 +4233,10 @@ function historyQuestionHtml(q){
       shortExplainHtml(q.stem, "hist-explain");
   }
   return html + '</article>';
+}
+function goHistoryHome(){
+  historyReturn = "home";
+  closeHistory();
 }
 function openHistoryDetail(id){
   var h = historyList.filter(function(x){ return x.id===id; })[0];
@@ -4012,8 +4263,10 @@ function openHistoryDetail(id){
   var detail = document.getElementById("historyDetail");
   detail.innerHTML =
     '<div class="history-toolbar">' +
-      '<button type="button" class="btn btn-ghost" id="detailBackBtn">' + IC("arrow-left") +
-        'Quay lại lịch sử</button><span class="spacer"></span>' +
+      '<button type="button" class="btn btn-shuffle" id="detailBackBtn">' + IC("arrow-left") +
+        'Quay lại lịch sử</button>' +
+      '<button type="button" class="btn btn-ghost" id="detailHomeBtnTop">' + IC("home") +
+        'Trang chủ</button><span class="spacer"></span>' +
       '<button type="button" class="btn btn-danger delete-history-btn">' + IC("trash") +
         'Xóa lịch sử</button></div>' +
     '<div class="history-panel">' +
@@ -4050,14 +4303,20 @@ function openHistoryDetail(id){
       '</div>' +
       '<div class="hist-empty" id="historyFilterEmpty" hidden></div>' +
       '<div id="historyQuestions">' + questionsHtml + '</div>' +
-      '<button type="button" class="btn btn-ghost" id="detailBackBtn2" style="width:100%;margin-top:8px">' +
-        IC("arrow-left") + 'Quay lại lịch sử</button>' +
+      '<nav class="nav-row history-bottom-nav" aria-label="Quay lại từ chi tiết lịch sử">' +
+        '<button type="button" class="btn btn-shuffle" id="detailBackBtn2">' +
+          IC("arrow-left") + 'Quay lại lịch sử</button>' +
+        '<button type="button" class="btn btn-ghost" id="detailHomeBtn">' +
+          IC("home") + 'Trang chủ</button>' +
+      '</nav>' +
     '</div>';
   document.getElementById("historyListWrap").hidden = true;
   detail.hidden = false;
   renderHistory(); /* cập nhật trạng thái nút xóa mới render trong chi tiết */
   document.getElementById("detailBackBtn").addEventListener("click", showHistoryList);
   document.getElementById("detailBackBtn2").addEventListener("click", showHistoryList);
+  document.getElementById("detailHomeBtnTop").addEventListener("click", goHistoryHome);
+  document.getElementById("detailHomeBtn").addEventListener("click", goHistoryHome);
   Array.prototype.forEach.call(detail.querySelectorAll(".hfilter-btn"),function(b){
     b.addEventListener("click",function(){
       applyHistoryFilter(b.getAttribute("data-hfilter"));
@@ -4110,10 +4369,11 @@ function openHistory(from, detailId){
   document.getElementById("subjectHome").hidden = true;
   document.getElementById("subjectView").hidden = true;
   document.getElementById("historyView").hidden = false;
-  document.getElementById("historyBackLbl").textContent =
-    historyReturn === "chem" ? "Quay lại môn Hóa"
+  var backLbl = historyReturn === "chem" ? "Quay lại môn Hóa"
     : historyReturn === "bio" ? "Quay lại môn Sinh"
     : "Quay lại trang chủ";
+  document.getElementById("historyBackLbl").textContent = backLbl;
+  document.getElementById("historyBackLbl2").textContent = backLbl;
   document.title = "Lịch sử làm bài · Ôn tập các môn";
   renderHistory();
   if(detailId) openHistoryDetail(detailId);
@@ -4172,9 +4432,9 @@ Array.prototype.forEach.call(
     });
   });
 document.getElementById("historyBackBtn").addEventListener("click", closeHistory);
-document.getElementById("historyCrumbHome").addEventListener("click",function(){
-  historyReturn = "home"; closeHistory();
-});
+document.getElementById("historyBackBtn2").addEventListener("click", closeHistory);
+document.getElementById("historyHomeBtn").addEventListener("click", goHistoryHome);
+document.getElementById("historyCrumbHome").addEventListener("click", goHistoryHome);
 
 function showModal(title,text,actions){
   document.getElementById("modalTitle").textContent = title;
@@ -4197,6 +4457,29 @@ document.getElementById("modal").addEventListener("click",function(e){
 document.getElementById("startBtn").addEventListener("click",ensureStarted);
 document.getElementById("shuffleBtn").addEventListener("click",function(){
   requestNewExam(currentMode);
+});
+document.getElementById("examExitBtn").addEventListener("click",function(){
+  requestExitExam("setup");
+});
+document.getElementById("examHomeBtn").addEventListener("click",function(){
+  requestExitExam("home");
+});
+Array.prototype.forEach.call(document.querySelectorAll(".setup-home"),function(b){
+  b.addEventListener("click", backToSubjects);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-step-target]"),function(b){
+  b.addEventListener("click",function(){
+    var t = document.getElementById(b.getAttribute("data-step-target"));
+    if(t) t.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
+document.getElementById("practiceBackDemo").addEventListener("click",function(){
+  showModePanel("demo");
+  document.getElementById("modeSec").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("demoGoPractice").addEventListener("click",function(){
+  showModePanel("practice");
+  document.getElementById("modeSec").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("runDemoBtn").addEventListener("click",function(){
   requestNewExam("demo");
@@ -4586,9 +4869,11 @@ document.getElementById("backBtn").addEventListener("click", function(){
   if(!document.getElementById("historyView").hidden){
     if(!document.getElementById("historyDetail").hidden) showHistoryList();
     else closeHistory();
-  } else backToSubjects();
+  } else requestExitExam("home");
 });
-document.getElementById("crumbHome").addEventListener("click", backToSubjects);
+document.getElementById("crumbHome").addEventListener("click", function(){
+  requestExitExam("home");
+});
 
 /* Điều hướng trên thanh tiêu đề: dùng lại đúng các hàm chuyển màn sẵn có.
    Khi ở môn Sinh, hai tab đầu là “Luyện trắc nghiệm” / “Chọn số câu”. */
@@ -4603,7 +4888,7 @@ function inBioSubject(){
     !document.getElementById("subjectView").hidden;
 }
 document.getElementById("topCrumbHome").addEventListener("click", function(){
-  if(document.getElementById("subjectHome").hidden) backToSubjects();
+  if(document.getElementById("subjectHome").hidden) requestExitExam("home");
   else window.scrollTo({top:0, behavior:"smooth"});
 });
 document.getElementById("topCrumbSubject").addEventListener("click", function(){
@@ -4751,28 +5036,15 @@ function dockButtons(){
       {icon: redo ? "redo" : "check",
        label: redo ? "Làm lại câu sai" : "Đã đúng hết",
        badge: redo || "", disabled: !redo, fn:startRetry}];
-    if(isBioExam(state.exam))
-      buttons.push({icon:"target", label:"Đổi số câu", fn:function(){
-        setSubjectScreen("setup");
-        window.scrollTo({top:0, behavior:"instant"});
-      }});
-    else if(currentMode==="practice")
-      buttons.push({icon:"checksq", label:"Đổi tích chọn", fn:function(){
-        showModePanel("practice");
-        setSubjectScreen("setup");
-        window.scrollTo({top:0, behavior:"instant"});
-      }});
-    else
-      buttons.push({icon:"shuffle", label:"Xáo đề mới",
-        fn:function(){ doNewExam("demo"); }});
-    buttons.push({icon:"history", label:"Lịch sử",
-      fn:function(){
-        openHistory(isBioExam(state.exam) ? "bio" : "chem");
-      }});
+    buttons.push({icon: isBioExam(state.exam) ? "target" : "checksq",
+      label: changeSetupLabel(state.exam), fn:goChangeSetup});
+    buttons.push({icon:"home", label:"Trang chủ", fn:backToSubjects});
     return buttons;
   }
   var left = state ? dockUnansweredIds().length : 0;
-  return [top,
+  return [{icon:"arrow-left", label:"Thoát", fn:function(){
+      requestExitExam("setup");
+    }},
     {icon:"grid", label:"Danh sách câu", fn:dockOpenNav},
     {icon:"target", label: left ? "Câu chưa làm" : "Đã làm đủ",
      badge: left || "", disabled: !left, fn:dockNextUnanswered},
@@ -4810,14 +5082,30 @@ function refreshDock(){
     var redo = dockRedoCount();
     var left = dockUnansweredIds().length;
     var endButtons = state.submitted
-      ? [{icon:"chev-up", label:"Lên đầu trang", cls:"btn-ghost", fn:dockScrollTop},
+      ? [subjectScreen === "review"
+          ? {icon:"arrow-left", label:"Quay lại kết quả", cls:"btn-shuffle",
+             fn:function(){
+               setSubjectScreen("result");
+               window.scrollTo({top:0, behavior:"instant"});
+             }}
+          : {icon:"eye", label:"Xem đáp án", cls:"btn-shuffle",
+             fn:function(){
+               setSubjectScreen("review");
+               window.scrollTo({top:0, behavior:"instant"});
+             }},
          {icon: redo ? "redo" : "check",
           label: redo ? "Làm lại câu sai (" + redo + ")"
                       : "Đã đúng hết",
           cls:"btn-retry", disabled: !redo, fn:startRetry},
-         {icon:"shuffle", label:"Xáo đề mới", cls:"btn-shuffle",
-          fn:function(){ doNewExam(currentMode); }}]
-      : [{icon:"chev-up", label:"Lên đầu trang", cls:"btn-ghost", fn:dockScrollTop},
+         {icon: isBioExam(state.exam) ? "target" : "checksq",
+          label: changeSetupLabel(state.exam), cls:"btn-submit",
+          fn:goChangeSetup},
+         {icon:"home", label:"Trang chủ", cls:"btn-ghost",
+          fn:backToSubjects}]
+      : [{icon:"arrow-left", label:"Quay về thiết lập", cls:"btn-ghost",
+          fn:function(){ requestExitExam("setup"); }},
+         {icon:"home", label:"Trang chủ", cls:"btn-ghost",
+          fn:function(){ requestExitExam("home"); }},
          {icon:"target",
           label: left ? "Câu chưa làm (" + left + ")"
                       : "Đã làm đủ",
@@ -4829,7 +5117,7 @@ function refreshDock(){
       (state.submitted ? "Làm gì tiếp?" : "Đã tới cuối đề") +
       "</h3><p>" +
       (state.submitted
-        ? "Làm lại câu sai hoặc xáo đề mới."
+        ? "Quay lại kết quả, đổi mục hoặc về trang chủ."
         : "Kiểm tra câu chưa làm rồi nộp.") +
       '</p><div class="exam-end-row"></div>';
     renderDockButtons(end.querySelector(".exam-end-row"), endButtons, "btn");
@@ -4868,10 +5156,22 @@ function ovList(){
       var base=g[0]+'|'+g[1]+'|'+ovNorm(q.topic||'')+'|'+ovNorm(q.__origStem||q.stem);
       var occ=seen[base]||0; seen[base]=occ+1;
       if(!q.__key){ q.__key=base+'|'+occ; q.__origStem=q.stem; }
-      list.push({key:q.__key,subject:g[0],part:g[1],q:q});
+      list.push({key:q.__key,subject:g[0],part:g[1],topic:ovNorm(q.topic||''),q:q});
     });
   });
   return list;
+}
+function ovApplyOne(q,o){
+  if(typeof o.stem==='string'&&o.stem) q.stem=o.stem;
+  if(Array.isArray(o.options)&&o.options.length===4) q.options=o.options.slice();
+  if(typeof o.answer==='string'&&o.answer) q.answer=o.answer;
+  if(Array.isArray(o.items)&&Array.isArray(q.items)){
+    o.items.forEach(function(it,i){
+      if(!q.items[i]||!it) return;
+      if(typeof it.text==='string'&&it.text) q.items[i].text=it.text;
+      if(it.mark==='Đ'||it.mark==='S') q.items[i].mark=it.mark;
+    });
+  }
 }
 window.applyOverrides=function(data){
   var ov=(data&&data.overrides)||{};
@@ -4879,18 +5179,10 @@ window.applyOverrides=function(data){
   (Array.isArray(data&&data.deleted)?data.deleted:Object.keys((data&&data.deleted)||{}))
     .forEach(function(k){ del[k]=1; });
   var entries=ovList();
+  /* Chỉ khớp khóa chính xác. */
   entries.forEach(function(e){
-    var o=ov[e.key]; if(!o) return; var q=e.q;
-    if(typeof o.stem==='string'&&o.stem) q.stem=o.stem;
-    if(Array.isArray(o.options)&&o.options.length===4) q.options=o.options.slice();
-    if(typeof o.answer==='string'&&o.answer) q.answer=o.answer;
-    if(Array.isArray(o.items)&&Array.isArray(q.items)){
-      o.items.forEach(function(it,i){
-        if(!q.items[i]||!it) return;
-        if(typeof it.text==='string'&&it.text) q.items[i].text=it.text;
-        if(it.mark==='Đ'||it.mark==='S') q.items[i].mark=it.mark;
-      });
-    }
+    var o=ov[e.key]; if(!o) return;
+    ovApplyOne(e.q,o);
   });
   /* Câu admin đã xóa: loại khỏi ngân hàng trước khi xáo/chấm.
      Khóa __key đã gắn sẵn nên lượt áp sau (fetch /api/overrides)
