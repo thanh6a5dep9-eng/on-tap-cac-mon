@@ -2455,6 +2455,141 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 @media print{body::before{display:none}body{background:#fff}.bar.topbar{box-shadow:none}}
 
+/* ===== RÀ SOÁT UI 22/12/2026 (UI UX Pro Max) — chỉ trình bày =====
+   Gọn banner/thẻ, hết che nội dung bởi thanh đáy, màn chuẩn bị không lộ
+   câu hỏi, giảm lặp điều hướng, chữ phụ/vùng bấm đạt chuẩn, mobile 390px.
+   Không đổi chức năng, ngân hàng, đáp án, cách chấm hay thứ tự/xáo đề. */
+:root{--muted:#475569}
+html{scroll-padding-bottom:128px}
+body{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 124px)}
+.wrap{padding-bottom:120px}
+.exam-layout{padding-bottom:88px}
+#examSec{padding-bottom:16px}
+
+/* Header gọn: trang chủ bỏ hàng tab Mục luyện + CTA Ôn Sinh học trùng thẻ;
+   lịch sử bỏ CTA trùng nút quay về/dock. Đường vào Lịch sử vẫn còn. */
+.bar.topbar[data-view="home"] .top-center{display:none}
+#topEnterBtn,#topHistoryEnterBtn{display:none!important}
+.bar.topbar .exam-name-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.bar.topbar .top-crumb{font-size:13px;color:#475569}
+.bar.topbar .top-crumb button{min-height:44px;padding:8px 7px;margin:-8px -7px}
+.top-tab{min-height:44px}
+.bar.topbar .timer small{font-size:12.5px;color:#bfdbfe}
+.bar.topbar #codeLbl{font-size:13px;color:#475569}
+
+/* Banner trang chủ thu gọn, một chip trạng thái */
+.home-hero{padding:22px 30px;gap:20px}
+.home-logo{width:64px;height:64px}
+.home-hero h1{font-size:clamp(28px,4vw,38px)}
+.home-hero p{margin-top:4px}
+.home-chips{margin-top:10px}
+.home-chip{font-size:14px;padding:5px 12px}
+
+/* Thẻ môn: dải gradient 80px, icon + badge nằm trên dải */
+.subject-card{min-height:0;padding:104px 28px 24px}
+.subject-card::before{height:80px}
+.subject-card::after{top:50px;height:52px}
+.subject-card .subject-top{top:16px;left:28px;right:28px}
+.subject-ic{width:52px;height:52px;border-radius:16px}
+.subject-ic .ic{width:27px;height:27px}
+.subject-status{font-size:13.5px;padding:6px 13px}
+.subject-card h3{font-size:clamp(26px,3.4vw,34px)}
+.subject-desc{color:#475569}
+
+/* Thẻ đề: dải 72px, số 01/02 lớn phân biệt hai đề */
+#bioSetup .mode-card{padding:96px 26px 24px}
+#bioSetup .mode-card::before{height:72px}
+#bioSetup .mode-tag{top:18px;left:26px;font-size:13.5px;padding:6px 13px}
+#bioSetup .exam-no{position:absolute;top:8px;right:22px;z-index:2;
+  font-size:46px;font-weight:800;line-height:1;color:rgba(255,255,255,.92);
+  text-shadow:0 0 22px rgba(103,232,249,.65);letter-spacing:-.02em}
+#bioSetup .bio-tx3-card .exam-no{text-shadow:0 0 22px rgba(240,171,252,.7)}
+#bioSetup .intro{padding:24px 30px}
+#bioSetup .intro h1{font-size:clamp(26px,3.6vw,36px)}
+
+/* Màn làm bài: một thanh trên cùng, bỏ lớp tiêu đề/giới thiệu trong thân */
+#subjectView.screen-exam #examSec>.sec-head,
+#subjectView.screen-exam #examSec>.exam-meta,
+#subjectView.screen-exam #practiceInfo,
+#subjectView.screen-exam .exam-nav-row{display:none!important}
+.bar.topbar #startBtn{display:none!important}
+.bar.topbar[data-screen="exam"][data-started="0"] #submitBtn{display:none!important}
+.q{border-color:#c7d2fe;box-shadow:0 12px 32px rgba(37,99,235,.10),0 2px 8px rgba(15,23,42,.05)}
+.qtop .topic,.qtop .chip{font-size:13.5px;color:#334155;font-weight:700}
+
+/* Màn chuẩn bị: chỉ thẻ thông tin, không lộ câu hỏi/phương án */
+.exam-prep{max-width:640px;margin:26px auto 0;background:rgba(255,255,255,.97);
+  border:1px solid rgba(125,211,252,.55);border-radius:24px;padding:30px 30px 26px;
+  text-align:center;box-shadow:0 24px 60px rgba(30,64,175,.16),inset 0 1px 0 #fff}
+.exam-prep .prep-ic{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;
+  display:grid;place-items:center;background:var(--grad-primary);color:#fff;
+  box-shadow:0 14px 32px rgba(109,40,217,.32)}
+.exam-prep .prep-ic .ic{width:30px;height:30px}
+.exam-prep h2{font-size:clamp(23px,3.4vw,30px);font-weight:800;letter-spacing:-.02em}
+.exam-prep .prep-facts{margin-top:10px;font-size:17px;font-weight:700;color:#334155}
+.exam-prep .prep-note{margin-top:6px;font-size:15px;color:#475569;line-height:1.6}
+.exam-prep .prep-actions{display:grid;gap:10px;margin-top:20px}
+.exam-prep .prep-actions .btn{width:100%;min-height:58px;font-size:17px}
+#subjectView.screen-exam.exam-not-started .exam-layout,
+#subjectView.screen-exam.exam-not-started .exam-end-actions{display:none!important}
+
+/* Chữ phụ + vùng bấm */
+.panel-note,.hist-meta,.top3-meta,.bio-note,.subject-meta{color:#475569}
+.panel-note{font-size:15px}
+.chip,.hist-count,.auth-badge{font-size:13.5px}
+#onlineSaveName{min-height:52px}
+.online-select,.hfilter-row select{min-height:48px}
+.hfilter-btn,.filter-btn{min-height:46px}
+.online-name{min-height:44px;padding:8px 4px}
+.dock-btn{font-size:13px;min-height:58px}
+
+/* Online/xếp hạng: trạng thái rỗng gọn, hai cột cân nhau */
+.online-wrap{align-items:stretch}
+.online-empty,.hist-empty,.filter-empty{padding:16px 18px;font-size:15.5px;
+  color:#475569;line-height:1.6}
+.online-empty .ic{display:block;width:30px;height:30px;margin:0 auto 8px;color:#7c3aed}
+.online-empty .empty-hint{display:block;margin-top:2px;font-size:14.5px}
+
+/* Lịch sử: điểm lớn ở phải, metadata một dòng, nhóm theo ngày */
+.hist-row{grid-template-columns:minmax(0,1fr) auto auto}
+.hist-row>.hist-main{grid-column:1;grid-row:1}
+.hist-row>:first-child{grid-column:2;grid-row:1;text-align:right}
+.hist-row>.hist-open{grid-column:3;grid-row:1}
+.hist-score{font-size:30px}
+.hist-meta{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-day{margin:18px 2px 4px;font-size:13.5px;font-weight:800;letter-spacing:.04em;
+  text-transform:uppercase;color:#475569}
+.hist-day:first-child{margin-top:4px}
+
+/* Điện thoại ~390px */
+@media(max-width:760px){
+  .wrap{padding:14px 12px 116px}
+  .home-hero{padding:20px;gap:14px}
+  .home-logo{width:56px;height:56px}
+  .home-hero h1{font-size:28px}
+  .subject-card{padding:98px 20px 22px}
+  .subject-card .subject-top{left:20px;right:20px}
+  #bioSetup .mode-card{padding:90px 20px 22px}
+  #bioSetup .mode-tag{left:20px}
+  #bioSetup .exam-no{right:18px;font-size:40px}
+  #bioSetup .intro{padding:22px 20px}
+  .bar.topbar .top-tab{min-height:44px;font-size:14px;padding:8px 11px}
+  .bar.topbar .exam-name-t{max-width:38vw}
+  .online-row .online-input{flex:1 1 150px}
+  .online-row .online-select{flex:1 1 130px;min-width:0}
+  #onlineSaveName{flex:none}
+  .exam-prep{padding:24px 20px 20px;margin-top:18px}
+  .hist-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .hist-row>.hist-open{display:none}
+  .hist-score{font-size:26px}
+  .dock-btn{min-height:56px;font-size:12.5px}
+}
+@media(max-width:430px){
+  .bar.topbar .exam-name-t{max-width:32vw;font-size:14.5px}
+  .home-hero p{font-size:15.5px}
+  .subject-stats span{font-size:13.5px;padding:6px 10px}
+}
+
 </style>
 </head>
 <body>
@@ -2589,7 +2724,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div>
         <h1>Web Azota 1.0 12b8</h1>
         <p>Chọn môn, xáo đề, bấm giờ, nộp chấm thang 10.</p>
-        <div class="home-chips"><span class="home-chip">1 môn đang mở</span><span class="home-chip">Sinh · Đề 1 · 40 câu + Đề 2 · tx 3</span><span class="home-chip" id="homeBankChip">Sẵn sàng</span></div>
+        <div class="home-chips"><span class="home-chip">Sinh học đang mở</span><span class="home-chip" id="homeBankChip" hidden>Sẵn sàng</span></div>
       </div>
     </div>
     <nav class="crumb" aria-label="Đường dẫn">
@@ -2785,12 +2920,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
   <section id="bioSetup" class="bio-only setup-block" hidden aria-label="Chọn đề Sinh học">
     <header class="intro">
-      <div class="intro-top"><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-leaf"></use></svg>Sinh 12 · Cuối kì I</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-checksq"></use></svg>Đề 1 · 40 câu</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg>Đề 2 · tx 3 · 28 câu</span></div>
+      <div class="intro-top"><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-leaf"></use></svg>Sinh 12 · Cuối kì I</span></div>
       <h1>Luyện <span class="hl">Sinh học</span> — chọn đề</h1>
-      <p class="sub"><b>Đề 1</b> đủ 40 câu xáo đề, <b>Đề 2</b> là Đề kiểm tra tx 3 cố định 28 câu. Chấm thang 10.</p>
+      <p class="sub">Chấm thang 10, hết giờ tự nộp.</p>
     </header>
     <div class="mode-card active bio-setup">
-      <span class="mode-tag">ĐỀ 1 · 40 CÂU</span>
+      <span class="mode-tag">40 CÂU · XÁO ĐỀ</span><span class="exam-no" aria-hidden="true">01</span>
       <h3><svg class="ic h-ic" aria-hidden="true"><use href="#i-target"></use></svg>Đề 1 — 40 câu trắc nghiệm</h3>
       <p>Đủ 40 câu, xáo thứ tự câu + phương án mỗi lượt, 45 phút.</p>
       <div class="pick-summary" id="bioSetupInfo" aria-live="polite"></div>
@@ -2798,7 +2933,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="bio-note">Đáp án theo file của cô (câu 3, 37 theo dặn dò).</p>
     </div>
     <div class="mode-card active bio-setup bio-tx3-card">
-      <span class="mode-tag">ĐỀ 2 · KIỂM TRA TX 3</span>
+      <span class="mode-tag">28 CÂU · ĐỀ CỐ ĐỊNH</span><span class="exam-no" aria-hidden="true">02</span>
       <h3><svg class="ic h-ic" aria-hidden="true"><use href="#i-file"></use></svg>Đề 2 — Đề kiểm tra tx 3</h3>
       <p>28 câu trắc nghiệm cố định, đúng thứ tự câu và phương án A–D gốc, không xáo, không tự luận, 35 phút.</p>
       <button class="btn btn-submit" id="runBioTx3Btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg>Làm Đề 2 · Đề kiểm tra tx 3</button>
@@ -2826,6 +2961,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="practice-info" id="practiceInfo"></div>
     <div class="score" id="scoreBox" aria-live="polite"></div>
     <div class="review" id="reviewPanel" aria-live="polite"></div>
+    <div class="exam-prep" id="examPrep" hidden>
+      <span class="prep-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+      <h2 id="examPrepTitle">Sẵn sàng làm bài</h2>
+      <p class="prep-facts" id="examPrepFacts"></p>
+      <p class="prep-note">Câu hỏi chỉ hiện sau khi bấm bắt đầu, đồng hồ tính từ lúc đó.</p>
+      <div class="prep-actions">
+        <button class="btn btn-submit" id="examPrepStartBtn" type="button"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"></use></svg>Bắt đầu làm bài</button>
+        <button class="btn btn-ghost" id="examPrepBackBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Quay về chọn đề</button>
+      </div>
+    </div>
     <div class="exam-layout">
       <div class="exam-main">
         <div class="filter-empty" id="filterEmpty"></div>
@@ -4322,12 +4467,37 @@ function firstUnanswered(){
   return null;
 }
 
+/* Màn chuẩn bị: chưa bấm Bắt đầu thì chỉ hiện thẻ thông tin đề,
+   câu hỏi/phương án và nút Nộp bài đều ẩn; bắt đầu rồi hiện như cũ. */
+function syncExamPrep(){
+  var view = document.getElementById("subjectView");
+  var prep = !!(view && subjectScreen === "exam" && state &&
+    !state.started && !state.submitted);
+  if(view) view.classList.toggle("exam-not-started", prep);
+  var bar = document.getElementById("bar");
+  if(bar) bar.setAttribute("data-started",
+    state && state.started ? "1" : "0");
+  var card = document.getElementById("examPrep");
+  if(!card) return;
+  card.hidden = !prep;
+  if(prep){
+    var ex = state.exam;
+    document.getElementById("examPrepTitle").textContent = ex.label || "Sẵn sàng làm bài";
+    document.getElementById("examPrepFacts").textContent =
+      totalQuestions(ex) + " câu · " + Math.round(ex.durationSec/60) +
+      " phút · thang 10" +
+      (ex.mode === "bio-tx3" ? " · đề cố định, không xáo"
+       : ex.mode === "bio" ? " · xáo câu + phương án" : "");
+  }
+}
 function updateBar(){
   var ex = state.exam, total = totalQuestions(ex);
   var c = answeredCounts();
   document.getElementById("progLbl").textContent = state.submitted
     ? "Đã nộp · xem lại bên dưới"
+    : !state.started ? "Chưa bắt đầu · " + total + " câu"
     : "Đã làm " + c.total + "/" + total + " câu";
+  syncExamPrep();
   document.getElementById("progFill").style.width = (total ? c.total/total*100 : 0) + "%";
   document.getElementById("timerText").textContent = fmtTime(state.remain);
   var lowAt = Math.min(300, Math.max(60, ex.durationSec*0.15));
@@ -4868,12 +5038,8 @@ function historyRowHtml(h, attemptNo, subjectFilter){
     '<span class="hist-main"><span class="hist-title">Lần ' + attemptNo + ' · ' +
       esc(h.subject || "Hóa học") + ' · ' + esc(h.modeLabel || h.label || "") +
       (isFixedHistory(h) ? ' ' + LEAK_BADGE : '') + '</span>' +
-    '<span class="hist-meta" style="display:block">' + esc(h.codeLabel || h.code || "") +
-      ' · Nộp lúc ' + fmtDateTime(h.submittedAt) + ' · Làm trong ' + usedLabel(h) +
-      (h.max && h.max!==10 ? ' · Điểm gốc ' + fmt(h.raw) + '/' + fmt(h.max) : '') +
-      (bio ? ' · Trắc nghiệm ' + fmt(h.p1||0) + ' điểm'
-           : ' · Phần I ' + fmt(h.p1||0) + ' · Phần II ' + fmt(h.p2||0) +
-             ' · Phần III ' + fmt(h.p3||0)) +
+    '<span class="hist-meta" style="display:block">Nộp lúc ' +
+      fmtDateTime(h.submittedAt) + ' · Làm trong ' + usedLabel(h) +
     '</span><span class="hist-counts">' + countsHtml(h) + '</span></span>' +
     '<span class="hist-open">' + IC("eye") + 'Xem quá trình</span></button>';
 }
@@ -4882,11 +5048,27 @@ function historyListHtml(subjectFilter){
   if(!list.length){
     var name = subjectFilter === "sinh-hoc" ? "Sinh học"
       : subjectFilter === "hoa" ? "Hóa học" : "";
-    return '<div class="empty">Chưa nộp lượt nào' + (name ? " môn " + name : "") + '.</div>';
+    return '<div class="online-empty">' + IC("history") + 'Chưa nộp lượt nào' +
+      (name ? " môn " + name : "") + '.' +
+      '<span class="empty-hint">Làm một đề rồi nộp, kết quả sẽ hiện ở đây.</span></div>';
   }
-  return list.map(function(h){
-    return historyRowHtml(h, historyList.length - historyList.indexOf(h), subjectFilter);
-  }).join("");
+  var dayKey = "", html = "";
+  list.forEach(function(h){
+    var d = new Date(h.submittedAt);
+    var key = isNaN(d) ? "" : d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+    if(key && key !== dayKey){
+      dayKey = key;
+      var today = new Date(), yday = new Date(Date.now() - 864e5);
+      var label = key === today.getFullYear() + "-" + today.getMonth() + "-" + today.getDate()
+        ? "Hôm nay"
+        : key === yday.getFullYear() + "-" + yday.getMonth() + "-" + yday.getDate()
+        ? "Hôm qua"
+        : "Ngày " + d.toLocaleDateString("vi-VN");
+      html += '<div class="hist-day">' + label + '</div>';
+    }
+    html += historyRowHtml(h, historyList.length - historyList.indexOf(h), subjectFilter);
+  });
+  return html;
 }
 function top3Html(subjectFilter){
   var top = topHistory(3, subjectFilter), html = '<div class="top3-grid">';
@@ -4940,8 +5122,7 @@ function renderHistory(){
     if(historyList.length){
       var best = topHistory(1)[0];
       summary.innerHTML = "Đã lưu <b>" + historyList.length + " lần</b> · " +
-        "điểm cao nhất <b>" + fmt(best.total) + "/10</b> (" +
-        esc(best.subject || "Hóa học") + " · " + esc(best.modeLabel || "") + ").";
+        "Cao nhất <b>" + fmt(best.total) + "/10</b>";
     } else {
       summary.textContent = "Chưa có lần làm nào.";
     }
@@ -5234,6 +5415,10 @@ document.getElementById("modal").addEventListener("click",function(e){
 });
 
 document.getElementById("startBtn").addEventListener("click",ensureStarted);
+document.getElementById("examPrepStartBtn").addEventListener("click",ensureStarted);
+document.getElementById("examPrepBackBtn").addEventListener("click",function(){
+  requestExitExam("setup");
+});
 document.getElementById("shuffleBtn").addEventListener("click",function(){
   requestNewExam(currentMode);
 });
@@ -5419,7 +5604,11 @@ function syncTopBar(){
     sub = "";
     crumbSubject = "Chọn môn học"; crumbCurrent = "";
   } else if(view === "subject" && bio){
-    titleFull = "Sinh học 12 · Cuối kì I"; titleShort = "Sinh học 12";
+    titleFull = titleShort = "Sinh học 12";
+    if(subjectScreen !== "setup" && state && state.exam && isBioExam(state.exam)){
+      titleFull = titleShort = state.exam.mode === "retry" ? "Làm lại câu sai"
+        : state.exam.mode === "bio-tx3" ? "Đề 2 · Kiểm tra tx 3" : "Đề 1 · 40 câu";
+    }
     sub = "Đề 1 · 40 câu + Đề 2 · tx 3 · thang 10";
     backLbl = "Chọn môn"; backTitle = "Quay lại trang chọn môn";
     crumbSubject = "Sinh học";
@@ -5428,7 +5617,7 @@ function syncTopBar(){
       : subjectScreen === "exam" ? (retrying ? "Làm lại câu sai" : "Luyện trắc nghiệm")
       : "Chọn đề";
   } else if(view === "subject"){
-    titleFull = "Hóa học 12 · Cuối kì 1"; titleShort = "Hóa học 12";
+    titleFull = titleShort = "Hóa học 12";
     sub = "6 bài nồng cốt · thang 10";
     backLbl = "Chọn môn"; backTitle = "Quay lại trang chọn môn";
     crumbSubject = "Hóa học";
@@ -5548,7 +5737,7 @@ var SUBJECTS = [
    }},
   {id:"sinh-hoc", name:"Sinh học", icon:"leaf", status:"open",
    meta:"Cuối kì I · Lớp 12", tint:"#e6f4ec", ink:"#178a4c",
-   desc:"Đề 1 · 40 câu xáo đề + Đề 2 · Đề kiểm tra tx 3 · 28 câu.",
+   desc:"Đề 1 xáo đề + Đề 2 kiểm tra tx 3.",
    stats:function(){
      return ["Đề 1 · 40 câu", "Đề 2 · tx 3 · 28 câu", "Thang 10", "Xáo đề"];
    }}
@@ -5865,13 +6054,11 @@ function dockButtons(){
       cls:"primary", fn:closeHistory}];
   }
   if(!document.getElementById("subjectHome").hidden){
+    /* CTA chính nằm trong thẻ Sinh; dock chỉ giữ lối Lịch sử (header ẩn
+       nút này trên điện thoại) để không lặp ba đường vào cùng một chỗ. */
     return [top,
-      {icon:"history", label:"Lịch sử",
-        fn:function(){ openHistory("home"); }},
-      {icon:"leaf", label:"Ôn Sinh học", cls:"primary", fn:function(){
-        var sinh = SUBJECTS.filter(function(x){ return x.id==="sinh-hoc"; })[0];
-        if(sinh) enterSubject(sinh);
-      }}];
+      {icon:"history", label:"Lịch sử", cls:"primary",
+        fn:function(){ openHistory("home"); }}];
   }
   if(subjectScreen === "setup"){
     return [top,
@@ -5902,11 +6089,13 @@ function dockButtons(){
     buttons.push({icon:"home", label:"Trang chủ", fn:backToSubjects});
     return buttons;
   }
+  if(state && !state.started && !state.submitted){
+    /* Thoát đã có nút Trở lại trên thanh + nút trong thẻ chuẩn bị. */
+    return [{icon:"play", label:"Bắt đầu làm bài", cls:"primary", fn:ensureStarted}];
+  }
   var left = state ? dockUnansweredIds().length : 0;
-  return [{icon:"arrow-left", label:"Thoát", fn:function(){
-      requestExitExam("setup");
-    }},
-    {icon:"grid", label:"Danh sách câu", fn:dockOpenNav},
+  /* Một nút thoát duy nhất: Trở lại trên thanh tiêu đề. */
+  return [{icon:"grid", label:"Danh sách câu", fn:dockOpenNav},
     {icon:"target", label: left ? "Câu chưa làm" : "Đã làm đủ",
      badge: left || "", disabled: !left, fn:dockNextUnanswered},
     {icon:"send", label:"Nộp bài", cls:"submit", fn:function(){
@@ -5933,7 +6122,7 @@ function refreshDock(){
       ? (document.getElementById("historyDetail").hidden ? "history" : "detail")
     : !document.getElementById("subjectHome").hidden ? "home" : "subject";
   var sig = [view, historyReturn, currentMode, activeSubjectId, bioTab, subjectScreen,
-    state.submitted ? "done" : "doing",
+    state.submitted ? "done" : state.started ? "doing" : "prep",
     state.submitted ? dockRedoCount() : dockUnansweredIds().length].join("|");
   if(sig === dockSig) return;
   dockSig = sig;
@@ -6132,7 +6321,8 @@ newExam("demo", "setup");
         (u.picture ? '<img class="google-avatar-sm" src="' + escO(u.picture) + '" alt="" referrerpolicy="no-referrer">' : '') +
         '<b>' + escO(u.name) + '</b>' + authBadge(u.authType) +
         '<span style="color:var(--muted)">· ' + escO(u.page || '') + (u.mine ? ' · bạn' : '') + '</span></div>';
-    }).join('') : '<p class="panel-note">Chưa có ai online.</p>';
+    }).join('') : '<div class="online-empty">' + IC('globe') + 'Chưa có ai online.' +
+      '<span class="empty-hint">Bạn bè vào web sẽ hiện ở đây.</span></div>';
     bindOnline();
   }
   function heartbeat(){
@@ -6144,7 +6334,9 @@ newExam("demo", "setup");
     list = list || [];
     if(!list.length){
       $('onlinePodium').innerHTML = '';
-      $('onlineLeaderboard').innerHTML = '<div class="online-empty">Chưa có thành tích nào. Làm một đề để mở bảng xếp hạng chung.</div>';
+      $('onlineLeaderboard').innerHTML = '<div class="online-empty">' + IC('trophy') +
+        'Chưa có thành tích nào.' +
+        '<span class="empty-hint">Làm một đề để mở bảng xếp hạng chung.</span></div>';
       return;
     }
     var top = list.slice(0,3);
@@ -6183,7 +6375,9 @@ newExam("demo", "setup");
         '<span class="hist-count wrong">✗ ' + a.wrong + ' sai</span>' +
         '<span class="hist-count blank">○ ' + a.blank + ' chưa làm</span></span></span>' +
         '<span class="hist-open">Xem quá trình</span></button>';
-    }).join('') : '<div class="online-empty">Chưa có lần làm nào của bạn khớp bộ lọc.</div>';
+    }).join('') : '<div class="online-empty">' + IC('history') +
+      'Chưa có lần làm nào của bạn khớp bộ lọc.' +
+      '<span class="empty-hint">Đổi bộ lọc hoặc làm một đề mới.</span></div>';
     bindOnline();
   }
   function loadMyHistory(){
