@@ -2790,12 +2790,12 @@ html.anim-off{scroll-behavior:auto}
     <div class="top-zone top-right">
       <div class="top-exam-tools" id="topExamTools" hidden>
         <div class="progress">
-          <div class="lbl"><span id="progLbl">Đã làm 0/28 câu</span><span id="codeLbl"></span></div>
+          <div class="lbl"><span id="progLbl">Đã làm 0/31 câu</span><span id="codeLbl"></span></div>
           <div class="track"><div class="fill" id="progFill"></div></div>
         </div>
-        <div class="timer" id="timer"><small><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>THỜI GIAN</small><span id="timerText">45:00</span></div>
+        <div class="timer" id="timer"><small><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>THỜI GIAN</small><span id="timerText">30:00</span></div>
         <button class="btn btn-ghost" id="startBtn" type="button" title="Bắt đầu tính giờ 45 phút"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"></use></svg>Bắt đầu</button>
-        <button class="btn btn-shuffle" id="shuffleBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"></use></svg>Xáo đề mới</button>
+        <button class="btn btn-shuffle" id="shuffleBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-redo"></use></svg>Làm lại phần này</button>
         <button class="btn btn-submit" id="submitBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-send"></use></svg>Nộp bài</button>
       </div>
       <span class="home-top-status"><span class="pulse-dot" aria-hidden="true"></span>Cuối kì 1 · còn 2 môn</span>
@@ -2923,13 +2923,13 @@ html.anim-off{scroll-behavior:auto}
       <button class="btn btn-ghost" id="examHomeBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
     </nav>
     <div class="sec-head">
-      <h2 id="examTitle"><span class="sec-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg></span>Luyện Tiếng Anh</h2>
+      <h2 id="examTitle"><span class="sec-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg></span>Luyện Tiếng Anh · Phần 1 · 31 câu</h2>
       <span class="note" id="examNote">Bấm “Bắt đầu” để tính giờ. Hết giờ tự nộp.</span>
     </div>
     <div class="exam-meta">
       <span class="code" id="examCode">Mã đề —</span>
       <span class="chip" id="modeChip">Tiếng Anh · 30 phút/phần · thang 10</span>
-      <span class="chip" id="bankChip">Tiếng Anh HKI: <b>94</b> câu · 3 phần (31/32/31)</span>
+      <span class="chip" id="bankChip">Tiếng Anh HKI: <b>94</b> câu · 3 phần (31/32/31) · thiếu câu 12 · Nguồn / Tác giả: <b>Trần Phan Phi Long — 12B8</b></span>
       <span class="chip" id="labelChip">Đúng thứ tự câu gốc · không xáo A–D</span>
     </div>
     <div class="practice-info" id="practiceInfo"></div>
@@ -3110,7 +3110,8 @@ function fmtTime(sec){ sec=Math.max(0,sec); var m=Math.floor(sec/60), s=sec%60;
 
 var state = null;
 var historyList = [];
-var HISTORY_KEY = "on-tap-cac-mon:history:v1";
+var HISTORY_KEY = "on-tap-cac-mon:history:v2-eng94";
+var LEGACY_HISTORY_KEY = "on-tap-cac-mon:history:v1";
 var historyReturn = "home";
 var currentHistoryId = null;
 var historyDetailFilter = "all";
@@ -3261,7 +3262,21 @@ function setSubjectScreen(screen){
   dockSig = "";
   if(state) refreshDock();
 }
+function examCompatible(exam){
+  if(!exam || exam.subjectId !== "tieng-anh") return false;
+  var def = engPartDef(exam.engPart || 0);
+  if(!exam.engPart || def.part !== exam.engPart) return false;
+  if(exam.durationSec !== def.minutes*60) return false;
+  if(!Array.isArray(exam.mcq) || !exam.mcq.length) return false;
+  if(exam.mode !== "retry" && exam.mcq.length !== engPartQuestions(def.part).length) return false;
+  return exam.mcq.every(function(q){
+    var src = ENG_BANK.filter(function(x){ return x.n === q.sourceNo; })[0];
+    return !!src && src.stem === q.stem && q.sourceNo >= def.from && q.sourceNo <= def.to;
+  });
+}
 function startExam(exam, screen){
+  /* Trạng thái cũ (28 câu/45 phút/môn khác) không khớp bản mới: bỏ, dựng lại đúng phần. */
+  if(!examCompatible(exam)) exam = buildEngExam(exam && exam.engPart ? exam.engPart : selectedEngPart());
   /* Chỉ dừng đồng hồ của lượt cũ khi thay lượt trong cùng một môn;
      chuyển môn thì lượt môn kia vẫn chạy giờ trong snapshot. */
   if(state && subjectIdOfExam(state.exam) === subjectIdOfExam(exam)) stopTimer(state);
@@ -4013,14 +4028,42 @@ function submitExam(auto){
 
 
 /* ===== Lịch sử làm bài lưu trên trình duyệt (localStorage) ===== */
+function historyRecordCompatible(h){
+  if(!h || !h.id || !Array.isArray(h.questions) || !h.questions.length) return false;
+  if(h.subjectId !== "tieng-anh" && h.subject !== "Tiếng Anh") return false;
+  var part = h.engPart || (String(h.code || "").match(/^TA-P([123])$/) || [])[1];
+  part = parseInt(part, 10);
+  if(!(part >= 1 && part <= 3)) return false;
+  var def = engPartDef(part);
+  if(h.durationSec !== def.minutes*60) return false;
+  if(h.mode !== "retry" && h.questions.length !== engPartQuestions(part).length) return false;
+  return h.questions.every(function(q){
+    if(!q || q.part !== "i" || !Array.isArray(q.options) || q.options.length !== 4) return false;
+    var src = ENG_BANK.filter(function(x){ return x.n === q.sourceNo; })[0];
+    return !!src && src.stem === q.stem && q.sourceNo >= def.from && q.sourceNo <= def.to;
+  });
+}
 function loadHistory(){
   try{
+    /* Dọn khóa dữ liệu web cũ gây xung đột (demo Sinh 28 câu...), giữ uid/tên online. */
+    ["on-tap-cac-mon:demo-history:v2","on-tap-cac-mon:last-demo:v1"].forEach(function(k){
+      try{ window.localStorage.removeItem(k); }catch(e){}
+    });
     var raw = window.localStorage.getItem(HISTORY_KEY);
+    var legacy = false;
+    if(!raw){ raw = window.localStorage.getItem(LEGACY_HISTORY_KEY); legacy = !!raw; }
     var parsed = raw ? JSON.parse(raw) : [];
-    historyList = Array.isArray(parsed) ? parsed.filter(function(h){
-      return h && h.id && Array.isArray(h.questions) &&
-        (h.subjectId === "tieng-anh" || h.subject === "Tiếng Anh");
-    }) : [];
+    historyList = Array.isArray(parsed) ? parsed.filter(historyRecordCompatible) : [];
+    if(!legacy && raw && Array.isArray(parsed) && parsed.length !== historyList.length){
+      try{ window.localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList)); }catch(e){}
+    }
+    if(legacy){
+      /* Chỉ chuyển bản ghi khớp 31/32/31 câu + 30 phút sang khóa mới, còn lại bỏ. */
+      try{
+        window.localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList));
+        window.localStorage.removeItem(LEGACY_HISTORY_KEY);
+      }catch(e){}
+    }
   }catch(e){ historyList = []; }
   return historyList;
 }
@@ -4076,7 +4119,7 @@ function buildHistoryRecord(d){
   return {
     id:"h" + Date.now().toString(36) + Math.random().toString(36).slice(2,8),
     subjectId:subjectIdOfExam(ex), subject:ex.subjectName || "Tiếng Anh",
-    mode:ex.mode, originMode:ex.originMode || null,
+    mode:ex.mode, originMode:ex.originMode || null, engPart:ex.engPart || null,
     modeLabel:modeLabelOf(ex), label:ex.label, shortLabel:ex.shortLabel,
     code:ex.code, codeLabel:ex.codeLabel,
     topics:(ex.topics || []).slice(), parts:(ex.parts || []).slice(),
@@ -4838,6 +4881,10 @@ function snapshotCurrentSubject(){
 function restoreSubjectSnapshot(id){
   var snap = subjectSnapshots[id];
   if(!snap) return false;
+  if(!snap.state || !examCompatible(snap.state.exam)){
+    delete subjectSnapshots[id];
+    return false;
+  }
   state = snap.state;
   currentMode = snap.currentMode;
   subjectScreen = snap.screen || (state.submitted ? "result" : "exam");
@@ -5216,12 +5263,16 @@ document.addEventListener("focusout", function(e){
   }
 });
 
-loadHistory();
-renderSubjects();
-renderHistory();
-
+try{ loadHistory(); }catch(e){ historyList = []; }
+try{ renderSubjects(); }catch(e){}
+try{ renderHistory(); }catch(e){}
 syncEngPartUI(1);
 newExam("eng", "setup");
+/* Tự kiểm tra sau khởi tạo: sai môn/phần/số câu/thời gian thì dựng lại Phần 1. */
+if(!state || !examCompatible(state.exam) || totalQuestions(state.exam) !== 31 ||
+   state.remain !== 30*60){
+  startExam(buildEngExam(1), "setup");
+}
 </script>
 <script>
 /* Animation toàn web: mặc định BẬT, nút nổi bật/tắt (delay so le do CSS
