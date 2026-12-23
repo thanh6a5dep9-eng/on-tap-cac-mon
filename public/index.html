@@ -1799,6 +1799,30 @@ body:has(.modal.show) .action-dock{transform:translateY(calc(100% + 24px));opaci
 .bio-count-btn.active .bc-t,.eng-part-btn.active .bc-t{color:#dbeafe}
 .bio-setup .btn,.eng-setup .btn{width:100%;margin-top:12px;min-height:56px;font-size:17px}
 .bio-note,.eng-note{color:var(--muted);font-size:14.5px;margin-top:12px}
+/* Đề mã 101225 trong màn Tiếng Anh: thẻ trắng như thẻ 94 câu, lưới chọn 2x2 */
+.eng101-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 6px}
+.eng101-part-btn{min-height:76px;border:2px solid var(--blue-line);background:#fff;border-radius:14px;
+  padding:12px 10px;color:var(--navy);text-align:center}
+.eng101-part-btn .bc-n{display:block;font-size:21px;font-weight:800;line-height:1.2}
+.eng101-part-btn .bc-t{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:3px}
+.eng101-part-btn.active{background:var(--teal);border-color:var(--teal-dark);color:#fff}
+.eng101-part-btn.active .bc-t{color:#dbeafe}
+@media(max-width:560px){
+  .eng101-parts{gap:8px}
+  .eng101-part-btn{min-height:70px;padding:10px 6px}
+  .eng101-part-btn .bc-n{font-size:18px}
+  .eng101-part-btn .bc-t{font-size:13px}
+}
+/* Đọc hiểu 101225: thẻ đoạn văn trên câu hỏi */
+.eng101-passage{background:#fffbeb;border:1.5px solid #f2dfae;border-radius:17px;
+  padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow)}
+.eng101-passage h3{font-size:18px;font-weight:900;margin-bottom:8px}
+.eng101-passage p{margin-top:10px;font-size:16.5px;line-height:1.65}
+.eng101-passage .pn{font-weight:900;color:#92580a}
+/* Tự luận 101225: ô nhập cả câu trong engine chung */
+.writing-hint{color:var(--muted);font-weight:700;margin-top:8px;font-size:16px}
+.shortrow.writing-row label{flex:none}
+.shortrow input.writing-input{flex:1 1 320px;width:auto;min-width:0;font-size:17px;font-weight:600}
 .history-subject-filter{margin:0 0 16px}
 @media(max-width:560px){
   .bio-counts,.eng-parts{gap:8px}
@@ -2619,7 +2643,7 @@ html.anim-on body::after{animation:glowPulse 5s ease-in-out infinite alternate!i
 /* --- xuất hiện so le khi tải / chuyển màn / dựng đề (delay --d do JS gán) --- */
 html.anim-on .home-command,html.anim-on .home-hero,html.anim-on .subject-card,
 html.anim-on .subject-section-head,html.anim-on .next-step,html.anim-on .intro,
-html.anim-on .mode-card,html.anim-on .eng-part-btn,html.anim-on .bio-count-btn,
+html.anim-on .mode-card,html.anim-on .eng-part-btn,html.anim-on .eng101-part-btn,html.anim-on .bio-count-btn,
 html.anim-on .part-head,html.anim-on .q,html.anim-on .nav-panel,
 html.anim-on .exam-meta .chip,html.anim-on .exam-nav-row .btn,
 html.anim-on .hero-btn,html.anim-on .az-card,html.anim-on .top3-card,
@@ -2645,6 +2669,10 @@ html.anim-on .hero-actions>*:nth-child(2){--d:.42s}
 html.anim-on .eng-parts>*:nth-child(1),html.anim-on .bio-counts>*:nth-child(1){--d:.25s}
 html.anim-on .eng-parts>*:nth-child(2),html.anim-on .bio-counts>*:nth-child(2){--d:.36s}
 html.anim-on .eng-parts>*:nth-child(3),html.anim-on .bio-counts>*:nth-child(3){--d:.47s}
+html.anim-on .eng101-parts>*:nth-child(1){--d:.25s}
+html.anim-on .eng101-parts>*:nth-child(2){--d:.36s}
+html.anim-on .eng101-parts>*:nth-child(3){--d:.47s}
+html.anim-on .eng101-parts>*:nth-child(4){--d:.58s}
 html.anim-on .exam-nav-row>*:nth-child(2){--d:.1s}
 html.anim-on .exam-meta>*:nth-child(2){--d:.07s}
 html.anim-on .exam-meta>*:nth-child(3){--d:.14s}
@@ -3019,7 +3047,7 @@ html.anim-on .online-item{animation:riseIn .45s cubic-bezier(.22,1.25,.36,1) bac
       <div class="hero-copy">
         <p class="hero-status"><span class="pulse-dot" aria-hidden="true"></span>2 môn chưa thi · Vật lí + Tiếng Anh</p>
         <h1>Hai môn còn lại.<br><span>Một chặng ôn tập rõ ràng.</span></h1>
-        <p class="hero-sub"><b>Tiếng Anh</b> đã có <b>94 câu</b> ôn tập HKI chia 3 phần để học nhẹ từng phần, chấm thang 10. <b>Vật lí</b> vẫn chờ đề.</p>
+        <p class="hero-sub"><b>Tiếng Anh</b> đã có <b>94 câu</b> ôn tập HKI chia 3 phần + <b>Đề 101225</b> tách 4 phần (trắc nghiệm · tự luận · đọc hiểu), chấm thang 10. <b>Vật lí</b> vẫn chờ đề.</p>
         <div class="hero-actions">
           <button type="button" class="hero-btn hero-btn-ly" data-focus-subject="vat-li"><svg class="ic" aria-hidden="true"><use href="#i-atom"></use></svg>Ôn Vật lí</button>
           <button type="button" class="hero-btn hero-btn-anh" data-focus-subject="tieng-anh"><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg>Ôn Tiếng Anh</button>
@@ -3039,14 +3067,14 @@ html.anim-on .online-item{animation:riseIn .45s cubic-bezier(.22,1.25,.36,1) bac
       <div class="subject-section-head">
         <div>
           <h2>Môn chưa thi</h2>
-          <p>Tiếng Anh luyện ngay 3 phần; Vật lí chờ đề.</p>
+          <p>Tiếng Anh luyện ngay 94 câu + Đề 101225; Vật lí chờ đề.</p>
         </div>
         <span class="result-count"><svg class="ic" aria-hidden="true"><use href="#i-grid"></use></svg><span id="homeResultCount">Đang hiển thị 2/2 môn</span></span>
       </div>
       <div class="subject-grid" id="subjectGrid"></div>
       <div class="home-empty" id="homeEmpty" hidden>
         <strong>Không tìm thấy môn phù hợp</strong>
-        <p>Thử tìm “Vật lí” hoặc “Tiếng Anh”, hoặc chọn lại “Tất cả”.</p>
+        <p>Thử tìm “Vật lí”, “Tiếng Anh” hoặc “101225”, hoặc chọn lại “Tất cả”.</p>
       </div>
       <div class="subject-notice" id="subjectNotice" role="status" aria-live="polite"></div>
     </div>
@@ -3054,10 +3082,10 @@ html.anim-on .online-item{animation:riseIn .45s cubic-bezier(.22,1.25,.36,1) bac
     <div class="next-step">
       <div class="next-step-head">
         <div>
-          <h2>Tiếng Anh: học 3 phần, đừng ôm 94 câu một lượt</h2>
-          <p>Phần 1 câu gốc 1–32 (31 câu, thiếu câu 12 trong bản Azota) · Phần 2 câu 33–64 (32 câu) · Phần 3 câu 65–95 (31 câu). Giữ nguyên thứ tự câu, phương án A–D và đáp án gốc.</p>
+          <h2>Tiếng Anh: 94 câu học 3 phần + Đề 101225 tách 4 phần</h2>
+          <p>94 câu: Phần 1 câu gốc 1–32 (31 câu, thiếu câu 12 trong bản Azota) · Phần 2 câu 33–64 (32 câu) · Phần 3 câu 65–95 (31 câu). Đề 101225: Trắc nghiệm 1 (30 câu) · Trắc nghiệm 2 (56 câu) · Tự luận viết lại câu (10 câu) · Đọc hiểu (8 câu). Giữ nguyên thứ tự câu, phương án A–D và đáp án gốc.</p>
         </div>
-        <span class="next-step-badge"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg>94 câu · thang 10</span>
+        <span class="next-step-badge"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg>94 câu + Đề 101225 · thang 10</span>
       </div>
       <div class="next-steps">
         <div><span class="step-no">1</span><h3>Phần 1 · 31 câu</h3><p>Câu gốc 1–32, thiếu câu 12. Không giới hạn thời gian.</p></div>
@@ -3254,9 +3282,9 @@ html.anim-on .online-item{animation:riseIn .45s cubic-bezier(.22,1.25,.36,1) bac
 
   <section id="engSetup" class="eng-only setup-block" hidden aria-label="Chọn phần luyện Tiếng Anh">
     <header class="intro">
-      <div class="intro-top"><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg>Tiếng Anh 12 · HKI</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-checksq"></use></svg>94 câu · 3 phần</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>Không giới hạn thời gian · thang 10</span></div>
+      <div class="intro-top"><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg>Tiếng Anh 12 · HKI</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-checksq"></use></svg>94 câu · 3 phần + Đề 101225</span><span class="intro-badge"><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>Không giới hạn thời gian · thang 10</span></div>
       <h1>Luyện <span class="hl">Tiếng Anh</span> — chọn phần</h1>
-      <p class="sub">Ôn Tập HKI - Tiếng Anh - 12B8: <b>94 câu</b> chia 3 phần, giữ nguyên thứ tự câu, phương án A–D và đáp án gốc. <b>Bản Azota thiếu câu 12</b> nên Phần 1 có 31 câu.</p>
+      <p class="sub">Ôn Tập HKI - Tiếng Anh - 12B8: <b>94 câu</b> chia 3 phần, giữ nguyên thứ tự câu, phương án A–D và đáp án gốc. <b>Bản Azota thiếu câu 12</b> nên Phần 1 có 31 câu. Ngay dưới là <b>Đề 101225</b> tách 4 phần riêng: Trắc nghiệm 1 · Trắc nghiệm 2 · Tự luận viết lại câu · Đọc hiểu.</p>
       <p class="author-credit"><svg class="ic" aria-hidden="true"><use href="#i-pen"></use></svg>Nguồn / Tác giả: <b>Trần Phan Phi Long — 12B8</b></p>
     </header>
     <div class="mode-card active eng-setup">
@@ -3274,6 +3302,20 @@ html.anim-on .online-item{animation:riseIn .45s cubic-bezier(.22,1.25,.36,1) bac
         <button class="btn btn-ghost setup-home" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>Trang chủ</button>
       </div>
       <p class="eng-note">Nguồn / Tác giả: <b>Trần Phan Phi Long — 12B8</b> (Azota “Ôn Tập HKI - Tiếng Anh - 12B8”). Thiếu câu 12 trong bản gốc, tổng 94 câu (31/32/31). Đáp án giữ nguyên theo bản gốc.</p>
+    </div>
+    <div class="mode-card active eng-setup eng101-setup">
+      <span class="mode-tag">ĐỀ MÃ 101225 · TÁCH 4 PHẦN</span>
+      <h3>🗎 Đề 101225 · trắc nghiệm · tự luận · đọc hiểu</h3>
+      <p>Đề mã 101225 tách 4 phần riêng, học từng phần cho nhẹ. Không xáo câu, không xáo phương án, đúng thứ tự đề gốc.</p>
+      <div class="eng101-parts" role="group" aria-label="Chọn phần Đề 101225">
+        <button type="button" class="eng101-part-btn active" data-eng101-part="p1" aria-pressed="true"><span class="bc-n">Trắc nghiệm 1</span><span class="bc-t">Câu 1–30 · 30 câu</span></button>
+        <button type="button" class="eng101-part-btn" data-eng101-part="p2" aria-pressed="false"><span class="bc-n">Trắc nghiệm 2</span><span class="bc-t">Câu 1–56 · 56 câu</span></button>
+        <button type="button" class="eng101-part-btn" data-eng101-part="writing" aria-pressed="false"><span class="bc-n">Tự luận viết lại câu</span><span class="bc-t">Câu 1–10 · 10 câu</span></button>
+        <button type="button" class="eng101-part-btn" data-eng101-part="reading" aria-pressed="false"><span class="bc-n">Đọc hiểu</span><span class="bc-t">Câu 23–30 · 8 câu + đoạn văn</span></button>
+      </div>
+      <div class="pick-summary" id="eng101SetupInfo" aria-live="polite"></div>
+      <button class="btn btn-submit" id="runEng101Btn" type="button">▶ Làm Trắc nghiệm 1 (30 câu)</button>
+      <p class="eng-note">Mã đề <b>101225</b> · đáp án + giải thích do <b>Harbor tự làm</b> (đề gốc không kèm đáp án) · Trắc nghiệm 2 có nhiều câu trùng/gần trùng Trắc nghiệm 1 — giữ riêng hai phần như đề gốc, không trộn. Không giới hạn thời gian, chấm thang 10.</p>
     </div>
   </section>
 
@@ -4077,7 +4119,7 @@ function buildEngExam(part, onlyNos){
    31 câu/30 phút, không bao giờ hiện 0/28 hay 45:00. Lượt làm lại
    câu sai (retry) giữ nguyên vì số câu của nó vốn ít hơn cả phần. */
 function healEngExam(exam){
-  if(!isEngExam(exam) || exam.mode === "retry") return exam;
+  if(!isEngExam(exam) || exam.mode === "retry" || isEng101Exam(exam)) return exam;
   var def = engPartDef(exam.engPart || 1);
   var expected = engPartQuestions(def.part);
   var bad = !Array.isArray(exam.mcq) ||
@@ -4089,6 +4131,82 @@ function healEngExam(exam){
         !q.stem || !isFinite(q.correct);
     });
   return bad ? buildEngExam(def.part) : exam;
+}
+
+/* Đề mã 101225 (23/12/2026): tách 4 phần riêng ngay trong màn Tiếng Anh,
+   dùng CHUNG engine làm bài/lịch sử với bộ 94 câu — không màn riêng,
+   không khóa lịch sử riêng. Đáp án + giải thích Harbor tự làm.
+   Trắc nghiệm 2 trùng/gần trùng Trắc nghiệm 1: giữ riêng như đề gốc. */
+var ENG101_DATA = {"p1": [{"n": 1, "q": "The city's struggled to keep up with the growing population.", "opts": ["leisure", "convenience", "infrastructure", "unemployment"], "ans": 2, "why": "C. infrastructure — infrastructure (cơ sở hạ tầng theo kịp dân số)"}, {"n": 2, "q": "Urbanization is occurring so that it's hard for public services to maintain pace.", "opts": ["reliably", "affordably", "conveniently", "rapidly"], "ans": 3, "why": "D. rapidly — rapidly (xảy ra nhanh)"}, {"n": 3, "q": "Environmental are increasing as urban areas continue to expand.", "opts": ["concerns", "residents", "unemployment", "Infrastructure"], "ans": 0, "why": "A. concerns — concerns (mối lo môi trường tăng)"}, {"n": 4, "q": "The urban has led to the loss of green spaces in many cities.", "opts": ["unemployment", "housing", "leisure", "sprawl"], "ans": 3, "why": "D. sprawl — sprawl (urban sprawl = đô thị lan rộng)"}, {"n": 5, "q": "Urbanization often attracts _____looking for better employment opportunities and improved living conditions.", "opts": ["housings", "displays", "stores", "residents"], "ans": 3, "why": "D. residents — residents (cư dân tìm việc)"}, {"n": 6, "q": "The rapid growth of cities can lead to _____, with wealthier areas receiving more resources than poorer ones.", "opts": ["migrant", "sanitation", "inequality", "slum"], "ans": 2, "why": "C. inequality — inequality (bất bình đẳng giàu/nghèo)"}, {"n": 7, "q": "Environmental is growing as urban areas struggle to manage waste and pollution effectively.", "opts": ["unemployment", "concern", "trend", "grid"], "ans": 1, "why": "B. concern — concern (mối lo môi trường)"}, {"n": 8, "q": "Living in the city is often more, with easy access to shops, services, and entertainment.", "opts": ["high-rise", "sharp", "steady", "convenient"], "ans": 3, "why": "D. convenient — convenient (tiện lợi)"}, {"n": 9, "q": "A is essential in urban areas, where the cost of living is typically higher than in rural regions.", "opts": ["population density", "living wage", "convenience store", "urban sprawl"], "ans": 1, "why": "B. living wage — living wage (lương đủ sống)"}, {"n": 10, "q": "Despite the prosperity of cities, remains a significant challenge, affecting millions of urban dwellers.", "opts": ["fine", "poverty", "density", "leisure"], "ans": 1, "why": "B. poverty — poverty (nghèo đói)"}, {"n": 11, "q": "Many -move to cities in search of a better life, but they can face challenges such as discrimination and social isolation.", "opts": ["migrants", "slums", "stores", "concerns"], "ans": 0, "why": "A. migrants — migrants (người di cư)"}, {"n": 12, "q": "rates can soar in cities when there is a mismatch between the skills of workers and the jobs available.", "opts": ["Infrastructure", "Resident", "Unemployment", "Sanitation"], "ans": 2, "why": "C. Unemployment — Unemployment (tỉ lệ thất nghiệp)"}, {"n": 13, "q": "The city 's ofpublic transportation systems has made commuting much easier for its growing population.", "opts": ["fluctuate", "upgrade", "seek", "afford"], "ans": 1, "why": "B. upgrade — upgrade (nâng cấp hệ thống giao thông)"}, {"n": 14, "q": "As urbanization continues, the skyline is increasingly dominated by apartment buildings to accommodate more residents.", "opts": ["urban", "convenient", "high-rise", "colonial"], "ans": 2, "why": "C. high-rise — high-rise (nhà cao tầng)"}, {"n": 15, "q": "One of the challenges of urbanization is ensuring that housing remains for all income levels.", "opts": ["gradual", "affordable", "crowded", "sharp"], "ans": 1, "why": "B. affordable — affordable (giá phải chăng)"}, {"n": 16, "q": "A network of services, including electricity and water supply, is essential for the functioning of densely populated urban areas.", "opts": ["colonial", "crowded", "urban", "reliable"], "ans": 3, "why": "D. reliable — reliable (mạng lưới đáng tin cậy)"}, {"n": 17, "q": "Traffic in the is a nightmare for commuters.", "opts": ["resident", "Rush hour", "urbanisation", "concern"], "ans": 1, "why": "B. Rush hour — Rush hour (giờ cao điểm)"}, {"n": 18, "q": "There's a(n) store on every corner, making it easy to buy essentials.", "opts": ["convenient", "convenience", "inconvenient", "inconveniently"], "ans": 1, "why": "B. convenience — convenience (convenience store)"}, {"n": 19, "q": "has rapidly transformed those small towns into bustling cities.", "opts": ["Urbanizing", "Urban", "Urbanisation", "Urbanize"], "ans": 2, "why": "C. Urbanisation — Urbanisation (đô thị hoá biến thị trấn)"}, {"n": 20, "q": "The city has many beautiful constructions that attract tourists.", "opts": ["colonization", "colonize", "colony", "colonial"], "ans": 3, "why": "D. colonial — colonial (kiến trúc thuộc địa)"}, {"n": 21, "q": "I realise that a rigid schedule isn’t suitable for me.", "opts": ["responsible", "enthusiastic", "nine-to-five", "hard-working"], "ans": 2, "why": "C. nine-to-five — nine-to-five (lịch giờ hành chính)"}, {"n": 22, "q": "The company hopes to fill a for the head of the development team.", "opts": ["bonus", "vacancy", "wage", "review"], "ans": 1, "why": "B. vacancy — vacancy (vị trí trống)"}, {"n": 23, "q": "Teaching young minds, though low-paid, can be a very career for some.", "opts": ["stressful", "challenging", "responsible", "rewarding"], "ans": 3, "why": "D. rewarding — rewarding (nghề ý nghĩa)"}, {"n": 24, "q": "The store owner decided to increase the minimum_____for workers to address concerns about living expenses.", "opts": ["fare", "pension", "wage", "fine"], "ans": 2, "why": "C. wage — wage (minimum wage)"}, {"n": 25, "q": "As a leader, Sam is responsible for his team’s progress and ensuring that project deadlines are met.", "opts": ["attending", "shifting", "employing", "supervising"], "ans": 3, "why": "D. supervising — supervising (giám sát đội)"}, {"n": 26, "q": "The ability to actually hinders your progress and overall performance.", "opts": ["interfere", "multitask", "endure", "demand"], "ans": 1, "why": "B. multitask — multitask (làm nhiều việc cùng lúc)"}, {"n": 27, "q": "Staff members were given a_____ for finishing the project on schedule.", "opts": ["wage", "bonus", "money", "salary"], "ans": 1, "why": "B. bonus — bonus (tiền thưởng)"}, {"n": 28, "q": "If you are interested in the job, please write your letter and send it to me.", "opts": ["application", "apply", "applicant", "applied"], "ans": 0, "why": "A. application — application (application letter = thư xin việc)"}, {"n": 29, "q": "My father's company currently 50 workers in total.", "opts": ["employee", "employer", "employs", "employment"], "ans": 2, "why": "C. employs — employs (công ty thuê 50 người, động từ)"}, {"n": 30, "q": "You don't need to have qualifications for this job, but you need to have work experience.", "opts": ["academy", "academically", "academician", "academic"], "ans": 3, "why": "D. academic — academic (academic qualifications)"}], "p2": [{"n": 1, "q": "An influx of move to the capital city in the hope of getting a better job.", "opts": ["migrants", "slums", "stores", "concerns"], "ans": 0, "why": "A. migrants — migrants"}, {"n": 2, "q": "The government has been trying to address the problem of youth.", "opts": ["infrastructure", "resident", "unemployment", "sanitation"], "ans": 2, "why": "C. unemployment — unemployment"}, {"n": 3, "q": "There is an urgent need to _____ the city’s leisure and sport facilities.", "opts": ["fluctuate", "upgrade", "seek", "afford"], "ans": 1, "why": "B. upgrade — upgrade (nâng cấp cơ sở)"}, {"n": 4, "q": "office buildings have mushroomed in recent years as a result of urbanisation.", "opts": ["Urban", "Convenient", "High-rise", "Colonial"], "ans": 2, "why": "C. High-rise — High-rise"}, {"n": 5, "q": "Residents on low incomes struggle to find housing in urban areas.", "opts": ["gradual", "affordable", "crowded", "sharp"], "ans": 1, "why": "B. affordable — affordable"}, {"n": 6, "q": "City dwellers prefer to travel by bus and train because the public transport system in the cityis.", "opts": ["colonial", "crowded", "urban", "reliable"], "ans": 3, "why": "D. reliable — reliable (giao thông đáng tin cậy)"}, {"n": 7, "q": "During the, the main streets are crowded with commuters trying to get to the officeon time.", "opts": ["rush hour", "convenience store", "urbanisation", "density"], "ans": 0, "why": "A. rush hour — rush hour"}, {"n": 8, "q": "The population of the city is much higher compared to the countryside.", "opts": ["fine", "trend", "grid", "density"], "ans": 3, "why": "D. density — density (population density)"}, {"n": 9, "q": "Traffic congestion since the city built a new overpass.", "opts": ["is reduced", "will be reduced", "has been reduced", "had been reduced"], "ans": 2, "why": "C. has been reduced — has been reduced (since + mốc quá khứ → hiện tại hoàn thành bị động)"}, {"n": 10, "q": "This is the most interesting article about urbanisation that she.", "opts": ["ever reads", "has ever read", "ever read", "had ever read"], "ans": 1, "why": "B. has ever read — has ever read (the most... that she has ever read)"}, {"n": 11, "q": "People believe that urbanisation is likely to exacerbate social.", "opts": ["migrant", "sanitation", "inequality", "slum"], "ans": 2, "why": "C. inequality — inequality"}, {"n": 12, "q": "Fine dust is a growing for city dwellers because it negatively affects their health.", "opts": ["unemployment", "concern", "trend", "grid"], "ans": 1, "why": "B. concern — concern"}, {"n": 13, "q": "Travelling by double-decker is a more way to explore the old town.", "opts": ["high-rise", "sharp", "steady", "convenient"], "ans": 3, "why": "D. convenient — convenient"}, {"n": 14, "q": "Many single parents have to take on two jobs to earn a(n).", "opts": ["population density", "living wage", "convenience store", "urban sprawl"], "ans": 1, "why": "B. living wage — living wage"}, {"n": 15, "q": "The government is implementing a programme to alleviate _____ _____ and improve living standards across the state.", "opts": ["fine", "poverty", "density", "leisure"], "ans": 1, "why": "B. poverty — poverty (alleviate poverty)"}, {"n": 16, "q": "Rural dwellers migrate to big cities to better job opportunities.", "opts": ["seek", "afford", "modernise", "upgrade"], "ans": 0, "why": "A. seek — seek (tìm cơ hội việc)"}, {"n": 17, "q": "Few newlyweds can to buy their own house in big cities.", "opts": ["fluctuate", "upgrade", "expand", "afford"], "ans": 3, "why": "D. afford — afford (đủ tiền mua nhà)"}, {"n": 18, "q": "Property prices are getting _____ expensive.", "opts": ["more and more", "more and most", "most and more", "most and most"], "ans": 0, "why": "A. more and more — more and more (ngày càng đắt)"}, {"n": 19, "q": "The more houses we build, _____ space we have for planting trees.", "opts": ["the least", "the less than", "less", "the less"], "ans": 3, "why": "D. the less — the less (The more..., the less...)"}, {"n": 20, "q": "The city’s needs upgrading to meet the demands from its citizens.", "opts": ["leisure", "convenience", "infrastructure", "unemployment"], "ans": 2, "why": "C. infrastructure — infrastructure"}, {"n": 21, "q": "Youth crime in the inner city has increased _____in recent months, requiring tightened security.", "opts": ["reliably", "affordably", "conveniently", "rapidly"], "ans": 3, "why": "D. rapidly — rapidly"}, {"n": 22, "q": "Air pollution and traffic congestion are two major among city dwellers.", "opts": ["concerns", "residents", "unemployment", "infrastructure"], "ans": 0, "why": "A. concerns — concerns"}, {"n": 23, "q": "The urban can threaten the unique charm of the countryside.", "opts": ["unemployment", "housing", "leisure", "sprawl"], "ans": 3, "why": "D. sprawl — sprawl"}, {"n": 24, "q": "Traffic in the is a nightmare for commuters.", "opts": ["resident", "rush hour", "urbanisation", "concern"], "ans": 1, "why": "B. rush hour — rush hour"}, {"n": 25, "q": "Many fresh graduates are struggling to a nine-to-five job.", "opts": ["expand", "seek", "afford", "modernise"], "ans": 1, "why": "B. seek — seek (tìm việc nine-to-five)"}, {"n": 26, "q": "The municipal authority is implementing new policies to address affordable_____shortages.", "opts": ["housing", "resident", "concern", "infrastructure"], "ans": 0, "why": "A. housing — housing (affordable housing shortages)"}, {"n": 27, "q": "This is the first time Henry Ho Chi Minh’s Mausoleum.", "opts": ["visited", "visits", "has visited", "had visited"], "ans": 2, "why": "C. has visited — has visited (This is the first time + hiện tại hoàn thành)"}, {"n": 28, "q": "The well is getting polluted, forcing villagers to seek alternative clean water sources.", "opts": ["much and more", "much and much", "most and most", "more and more"], "ans": 3, "why": "D. more and more — more and more (getting more and more polluted)"}, {"n": 29, "q": "The higher property prices are, city dwellers can afford.", "opts": ["the fewest", "fewer than", "the fewer", "the fewer than"], "ans": 2, "why": "C. the fewer — the fewer (The higher..., the fewer...)"}, {"n": 30, "q": "During your first week of probation, you will be by one of our experienced managers.", "opts": ["endured", "supervised", "waited", "interfered"], "ans": 1, "why": "B. supervised — supervised (bị giám sát, bị động)"}, {"n": 31, "q": "Voluntary work is often, but it equips you with essential life skills.", "opts": ["adaptable", "patient", "unpaid", "well-paid"], "ans": 2, "why": "C. unpaid — unpaid (việc tình nguyện không lương)"}, {"n": 32, "q": "Henry is a employee; he always tries to finish his tasks before deadlines.", "opts": ["reliable", "demanding", "repetitive", "stressful"], "ans": 0, "why": "A. reliable — reliable (nhân viên đáng tin cậy)"}, {"n": 33, "q": "labourers who work outdoors often expose themselves to unpleasant weatherconditions.", "opts": ["Tiring", "Repetitive", "Organised", "Casual"], "ans": 3, "why": "D. Casual — Casual (casual labourers = lao động thời vụ)"}, {"n": 34, "q": "Not only managers but also employees need to be _____ and able to quickly adjust to new conditions.", "opts": ["unpaid", "organised", "confident", "adaptable"], "ans": 3, "why": "D. adaptable — adaptable (thích nghi nhanh)"}, {"n": 35, "q": "The ability to actually hinders your progress and overall performance.", "opts": ["interfere", "multitask", "endure", "demand"], "ans": 1, "why": "B. multitask — multitask"}, {"n": 36, "q": "One of the of working for this company is free access to the gym.", "opts": ["perks", "responsibilities", "positions", "apprenticeships"], "ans": 0, "why": "A. perks — perks (đặc quyền/phúc lợi)"}, {"n": 37, "q": "you are proficient in Japanese, you will stand a better chance of getting the job.", "opts": ["However", "Although", "While", "Because"], "ans": 3, "why": "D. Because — Because (vì giỏi tiếng Nhật nên cơ hội cao)"}, {"n": 38, "q": "My brother pursued higher education he could get a better job.", "opts": ["not only", "so that", "either", "even though"], "ans": 1, "why": "B. so that — so that (học để có việc tốt)"}, {"n": 39, "q": "I realise that a rigid schedule isn’t suitable for me.", "opts": ["responsible", "enthusiastic", "nine-to-five", "hard-working"], "ans": 2, "why": "C. nine-to-five — nine-to-five"}, {"n": 40, "q": "The company hopes to fill a _____ for the head of the development team.", "opts": ["bonys", "vacancy", "wage", "review"], "ans": 1, "why": "B. vacancy — vacancy"}, {"n": 41, "q": "Apprentices will be provided with valuable training.", "opts": ["on-the-job", "nine-to-five", "stressful", "tiring"], "ans": 0, "why": "A. on-the-job — on-the-job (đào tạo tại chỗ)"}, {"n": 42, "q": "Teaching young minds, though low-paid, can be a very career for some.", "opts": ["stressful", "challenging", "responsible", "rewarding"], "ans": 3, "why": "D. rewarding — rewarding"}, {"n": 43, "q": "The store owner decided to increase the minimum for workers to address concernsabout living expenses.", "opts": ["fare", "pension", "wage", "fine"], "ans": 2, "why": "C. wage — wage"}, {"n": 44, "q": "He left school without formal qualifications, he couldn’t find a good job.", "opts": ["but", "so", "or", "yet"], "ans": 1, "why": "B. so — so (không bằng cấp nên không tìm được việc)"}, {"n": 45, "q": "Henry tried to hone his business English skills he could enhance his employability.", "opts": ["if", "though", "so that", "moreover"], "ans": 2, "why": "C. so that — so that (rèn tiếng Anh để tăng cơ hội việc)"}, {"n": 46, "q": "Working the night at the hospital can be very tiring for some nurses.", "opts": ["overtime", "shift", "bonus", "qualification"], "ans": 1, "why": "B. shift — shift (night shift = ca đêm)"}, {"n": 47, "q": "There’s still a for a customer service representative at the car repair shop.", "opts": ["responsibility", "review", "wage", "vacancy"], "ans": 3, "why": "D. vacancy — vacancy"}, {"n": 48, "q": "Recent recruits will undergo training to acquaint themselves with company procedures.", "opts": ["well-paid", "rewarding", "on-the-job", "challenging"], "ans": 2, "why": "C. on-the-job — on-the-job"}, {"n": 49, "q": "Due to the increased demand, employees had to work to meet the deadlines.", "opts": ["qualification", "vacancy", "overtime", "shift"], "ans": 2, "why": "C. overtime — overtime (làm thêm giờ)"}, {"n": 50, "q": "Automation is likely to the loss of many manual jobs.", "opts": ["give rise to", "wait on", "interfere with", "apply for"], "ans": 0, "why": "A. give rise to — give rise to (gây ra mất việc)"}, {"n": 51, "q": "Sarah prefers to find a(n) job with a stable income.", "opts": ["nine-to-five", "on-the-job", "ill-paid", "tiring"], "ans": 0, "why": "A. nine-to-five — nine-to-five (việc giờ hành chính ổn định)"}, {"n": 52, "q": "Those who have exceptional performance throughout the year will be awarded a year-end……", "opts": ["overtime", "bonus", "duty", "qualification"], "ans": 1, "why": "B. bonus — bonus (thưởng cuối năm)"}, {"n": 53, "q": "Candidates must have necessary and at least two years of experience working as a sales representative.", "opts": ["vacancies", "shifts", "reviews", "qualifications"], "ans": 3, "why": "D. qualifications — qualifications"}, {"n": 54, "q": "He found a well-paid job he had no formal academic qualifications.", "opts": ["though", "because", "unless", "if"], "ans": 0, "why": "A. though — though (dù không bằng cấp vẫn có việc lương cao)"}, {"n": 55, "q": "Lucy was an outstanding employee, she got a promotion.", "opts": ["and", "but", "so", "or"], "ans": 2, "why": "C. so — so (xuất sắc nên được thăng chức)"}, {"n": 56, "q": "As a leader, Sam is responsible for _____his team’s progress and ensuring that project deadlines are met", "opts": ["Employing", "supervising", "shifting", "attending"], "ans": 1, "why": "B. supervising — supervising"}], "writing": [{"n": 1, "q": "I last saw him when I was a student.", "hint": "I _____", "model": "I haven't seen him since I was a student.", "why": "last saw...when → haven't seen...since", "accept": ["I haven't seen him since I was a student."]}, {"n": 2, "q": "Mary started to chat with her friends five minutes ago.", "hint": "Mary _____", "model": "Mary has been chatting with her friends for five minutes.", "why": "started...ago → has been V-ing for + khoảng thời gian; \"has chatted\" cũng chấp nhận", "accept": ["Mary has been chatting with her friends for five minutes.", "Mary has chatted with her friends for five minutes."]}, {"n": 3, "q": "The last time I talked to Rose was three years ago.", "hint": "I_____", "model": "I haven't talked to Rose for three years.", "why": "The last time...was...ago → haven't V3 for...", "accept": ["I haven't talked to Rose for three years."]}, {"n": 4, "q": "They canceled all flights because of fog.", "hint": "All flights _____", "model": "All flights were canceled because of fog.", "why": "bị động quá khứ đơn; cancelled cũng đúng", "accept": ["All flights were canceled because of fog.", "All flights were cancelled because of fog."]}, {"n": 5, "q": "They are building a new highway around the city.", "hint": "A new _____", "model": "A new highway is being built around the city.", "why": "bị động hiện tại tiếp diễn: is being + V3", "accept": ["A new highway is being built around the city."]}, {"n": 6, "q": "They have just built a new primary school in my village.", "hint": "A new primary _____", "model": "A new primary school has just been built in my village.", "why": "bị động hiện tại hoàn thành: has been + V3", "accept": ["A new primary school has just been built in my village."]}, {"n": 7, "q": "I do my homework every evening.", "hint": "My homework _____", "model": "My homework is done every evening.", "why": "bị động hiện tại đơn; thêm \"by me\" cũng được", "accept": ["My homework is done every evening.", "My homework is done by me every evening."]}, {"n": 8, "q": "I would rather watch TV at home than go to the cinema.", "hint": "I prefer _____", "model": "I prefer watching TV at home to going to the cinema.", "why": "prefer V-ing to V-ing", "accept": ["I prefer watching TV at home to going to the cinema."]}, {"n": 9, "q": "It takes Thanh 3 hours a day to do her homework.", "hint": "Thanh spends _____", "model": "Thanh spends 3 hours a day doing her homework.", "why": "It takes sb time to V → sb spends time V-ing", "accept": ["Thanh spends 3 hours a day doing her homework."]}, {"n": 10, "q": "I wish I hadn’t told him the truth.", "hint": "I regret_____.", "model": "I regret telling him the truth.", "why": "regret V-ing = hối hận đã làm; \"regret having told\" cũng đúng", "accept": ["I regret telling him the truth.", "I regret having told him the truth."]}], "passage": ["Since 2014, Milan has had a really interesting system: for every day that residents leave their car at home, they get a voucher for the value of a ticket on the train or bus! And in Copenhagen, around half of all workers commute by bike on a huge, safe network of bike lanes. Perhaps London should try to do the same. Traffic there moves more slowly than the average bike rider, but the streets are far more dangerous on two wheels!", "In some countries, town planners working on new towns and cities are trying to reduce the use of cars to a bare minimum before they’ve even been built. For example, one new town in China, with a planned population of 80,000, is being designed so that all its stores, entertainment venues, work places, etc. are within a fifteen-minute walk from where residents live. And there’ll be fast public transportation connections to the nearest big city of Chengdu.", "In Helsinki, local authorities are using phone apps to reduce car numbers. The city has several schemes for people to share the use of bikes and cars. The app enables anyone to quickly find the nearest shared bike, car, or taxi, or tells them the best and fastest bus or train route. Planners there hope that within ten years no one will need to drive in the city at all.", "Sadly, not all cities are encouraging car-free trips. It’s true that 60% of people living in Paris don’t own a car, but many U.S. towns and cities are designed specifically for the use of cars. And there aren’t any alternatives yet. And in car-loving Sydney, things seem to be going backwards. There are plans to get rid of pedestrian space to make room for even more cars!"], "reading": [{"n": 23, "q": "Which of the following is NOT mentioned as a city that tries to reduce cars?", "opts": ["Chengdu", "Helsinki", "Milan", "Copenhagen"], "ans": 0, "why": "A. Chengdu — Chengdu (thị trấn mới GẦN Chengdu giảm xe, không phải chính Chengdu)"}, {"n": 24, "q": "The word “commute” in paragraph 1 can be best replaced by _____.", "opts": ["propose", "accept", "travel", "explore"], "ans": 2, "why": "C. travel — travel (commute = đi lại hằng ngày)"}, {"n": 25, "q": "The word “they” in paragraph 2 refers to _____.", "opts": ["town planners", "residents", "new towns and cities", "cars"], "ans": 2, "why": "C. new towns and cities — “they” chỉ các thị trấn và thành phố mới đang được quy hoạch ở đoạn 2 (chúng được thiết kế để giảm ô tô tới mức tối thiểu trước khi xây)."}, {"n": 26, "q": "The word “enables” in paragraph 3 is opposite in meaning to _____.", "opts": ["requires", "allows", "prevents", "violates"], "ans": 2, "why": "C. prevents — prevents (enables = cho phép, trái nghĩa prevents)"}, {"n": 27, "q": "Which of the following best paraphrases the underlined sentence in paragraph 3? Planners there hope that within ten years no one will need to drive in the city at all.", "opts": ["City planners aim for a future where driving becomes unnecessary within the next decade.", "City planners expect that people will prefer not to drive in the city over the next ten years.", "Officials are sure that cars will become less essential in the city for at least another decade.", "Planners believe that within ten years, fewer city residents will use their cars."], "ans": 0, "why": "A. City planners aim for a future where driving becomes unnecessary within the next decade. — (paraphrase: trong 10 năm lái xe không còn cần thiết)"}, {"n": 28, "q": "Which of the following is TRUE according to the passage?", "opts": ["The city of Chengdu is designed to minimise the necessity of cars from the outset.", "Both Copenhagen and Milan offer vouchers for train or bus tickets to reduce car use.", "In Sydney, cars have been banned to facilitate the expansion of pedestrian space.", "Despite the slow-moving traffic, cycling in London is presented as more dangerous."], "ans": 3, "why": "D. Despite the slow-moving traffic, cycling in London is presented as more dangerous. — (London giao thông chậm hơn xe đạp nhưng đạp xe nguy hiểm hơn)"}, {"n": 29, "q": "In which paragraph does the writer highlight car-dependent urban design?", "opts": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "ans": 3, "why": "D. Paragraph 4 — Paragraph 4 (thiết kế phụ thuộc ô tô ở Mỹ/Sydney)"}, {"n": 30, "q": "In which paragraph does the writer mention carpooling?", "opts": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "ans": 2, "why": "C. Paragraph 3 — Paragraph 3 (Helsinki chia sẻ xe/đi chung)"}]};
+var ENG101_PARTS = [
+  {key:"p1", label:"Trắc nghiệm 1", range:"Câu 1–30", count:30, kind:"mcq",
+   desc:"30 câu từ vựng đô thị hoá + việc làm, đúng thứ tự đề gốc."},
+  {key:"p2", label:"Trắc nghiệm 2", range:"Câu 1–56", count:56, kind:"mcq",
+   desc:"56 câu từ vựng + ngữ pháp, đánh số lại từ 1 như đề gốc; nhiều câu trùng/gần trùng Trắc nghiệm 1, giữ riêng không trộn."},
+  {key:"writing", label:"Tự luận viết lại câu", range:"Câu 1–10", count:10, kind:"writing",
+   desc:"Nhập cả câu viết lại; chấm so khớp đáp án mẫu + biến thể, bỏ qua hoa/thường, khoảng trắng và dấu chấm cuối."},
+  {key:"reading", label:"Đọc hiểu", range:"Câu 23–30", count:8, kind:"mcq",
+   desc:"Đoạn văn 4 đoạn + 8 câu; câu hiển thị 1–8 kèm pill Câu gốc 23–30 như đề gốc."}
+];
+function eng101Def(key){
+  return ENG101_PARTS.filter(function(d){ return d.key === key; })[0] || ENG101_PARTS[0];
+}
+function isEng101Exam(ex){ return !!ex && !!ex.eng101Part; }
+function selectedEng101Part(){
+  var b = document.querySelector(".eng101-part-btn.active");
+  return eng101Def(b ? b.getAttribute("data-eng101-part") : "p1").key;
+}
+function syncEng101PartUI(key){
+  var def = eng101Def(key);
+  Array.prototype.forEach.call(document.querySelectorAll(".eng101-part-btn"),function(b){
+    var on = b.getAttribute("data-eng101-part") === def.key;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var info = document.getElementById("eng101SetupInfo");
+  if(info) info.innerHTML = "<b>Đề mã 101225 · " + def.label + " · " + def.range +
+    "</b> · <b>" + def.count + " câu</b> · <b>không giới hạn thời gian</b> · thang <b>10</b> · mỗi câu " +
+    fmt(10/def.count) + " điểm · không xáo câu/A–D. " + esc(def.desc);
+  var btn = document.getElementById("runEng101Btn");
+  if(btn) btn.textContent = "▶ Làm " + def.label + " (" + def.count + " câu)";
+}
+function buildEng101Exam(key, onlyNos){
+  var def = eng101Def(key);
+  var items = ENG101_DATA[def.key].slice();
+  if(onlyNos) items = items.filter(function(q){ return onlyNos.indexOf(q.n) >= 0; });
+  var topic = "Tiếng Anh · Đề mã 101225 · " + def.label;
+  var mcq = [], short = [];
+  if(def.kind === "writing"){
+    short = items.map(function(q){
+      return {topic:topic, sourceNo:q.n, stem:q.q, hint:q.hint, level:null,
+        answer:q.model, accept:(q.accept || [q.model]).slice(),
+        explain:q.why, value:""};
+    });
+  } else {
+    mcq = items.map(function(q){
+      return {topic:topic, sourceNo:q.n, stem:q.q, level:null,
+        options:q.opts.slice(), correct:q.ans, explain:q.why, chosen:-1};
+    });
+  }
+  var total = mcq.length + short.length;
+  return {mcq:mcq, tf:[], short:short,
+    code:"101225",
+    codeLabel:"Tiếng Anh · Đề mã 101225 · " + def.label + " · " + def.range,
+    mode:"eng101", subjectId:"tieng-anh", subjectName:"Tiếng Anh",
+    engPart:null, eng101Part:def.key,
+    passage:def.key === "reading" ? ENG101_DATA.passage.slice() : null,
+    topics:["Tiếng Anh 12"], parts:[def.kind === "writing" ? "iii" : "i"],
+    label:"Tiếng Anh · Đề mã 101225 · " + def.label + " (" + def.range.toLowerCase() + ")",
+    shortLabel:"Đề 101225 · " + def.label + " · " + total + " câu",
+    maxScore:10,
+    mcqPoints:mcq.length ? 10/mcq.length : 0,
+    shortPoints:short.length ? 10/short.length : 0,
+    durationSec:30*60, missing:[]};
+}
+function eng101Norm(s){
+  return String(s || "").toLowerCase().replace(/[’‘]/g, "'")
+    .replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1")
+    .trim().replace(/[.!?]+$/, "").trim();
 }
 
 /* Phần cố định: đề cố định chép từ ảnh đề "ÔN TẬP HỌC KÌ 1 (3)" Huynh gửi
@@ -4235,7 +4353,17 @@ function buildFormulaExam(){
 function updateExamInfo(){
   var ex = state.exam;
   var info = document.getElementById("practiceInfo");
-  if(isEngExam(ex)){
+  if(isEng101Exam(ex)){
+    var d101 = eng101Def(ex.eng101Part);
+    info.className = "practice-info show";
+    info.innerHTML = "<h3>" + IC(ex.mode==="retry" ? "redo" : "globe", "ic h-ic") +
+      esc(ex.label) + "</h3>" +
+      "<p>" + totalQuestions(ex) + " câu · thang 10 · " +
+      "không giới hạn thời gian · giữ nguyên thứ tự câu gốc " +
+      d101.range.replace("Câu ", "") + " và phương án A–D · đáp án Harbor tự làm." +
+      (ex.mode==="retry" ? " Câu sai/chưa làm, vẫn đúng thứ tự gốc." : "") +
+      "</p>";
+  } else if(isEngExam(ex)){
     var edef = engPartDef(ex.engPart || 1);
     info.className = "practice-info show";
     info.innerHTML = "<h3>" + IC(ex.mode==="retry" ? "redo" : "globe", "ic h-ic") +
@@ -4334,7 +4462,8 @@ function applyExamChrome(exam){
     : IC("shuffle") + (bio || currentMode==="demo" ? "Xáo đề mới" : "Xáo lại");
   document.getElementById("examTitle").innerHTML =
     '<span class="sec-ic">' + IC(exam.mode==="retry" ? "redo" : eng ? "globe" : bio ? "leaf" : "file") + "</span>" +
-    (exam.mode==="retry" ? "Làm lại câu sai" + (eng ? " · Tiếng Anh Phần " + (exam.engPart || 1) : bio ? " · Môn ẩn 2" : "")
+    (exam.mode==="retry" ? "Làm lại câu sai" + (isEng101Exam(exam) ? " · Đề 101225 · " + eng101Def(exam.eng101Part).label : eng ? " · Tiếng Anh Phần " + (exam.engPart || 1) : bio ? " · Môn ẩn 2" : "")
+    : isEng101Exam(exam) ? "Tiếng Anh · Đề mã 101225 · " + eng101Def(exam.eng101Part).label + " · " + totalQuestions(exam) + " câu"
     : eng ? "Luyện Tiếng Anh · Phần " + (exam.engPart || 1) + " · " + exam.mcq.length + " câu"
     : bio ? "Luyện Môn ẩn 2 · " + exam.bioCount + " câu"
     : exam.mode==="fixed3" ? "Phần cố định · Ôn tập cuối học kì 1 (3)"
@@ -4356,7 +4485,10 @@ function applyExamChrome(exam){
     ? "Mục 2 · Vật liệu ẩn · Chỉ công thức cấu tạo · Không giới hạn thời gian · thang 10"
     : (exam.mode==="retry" ? "" : "Mục 2 · ") + exam.shortLabel +
       " · Không giới hạn thời gian";
-  document.getElementById("bankChip").innerHTML = eng
+  document.getElementById("bankChip").innerHTML = isEng101Exam(exam)
+    ? "Đề mã <b>101225</b> · " + eng101Def(exam.eng101Part).label + " · " +
+      eng101Def(exam.eng101Part).range + " · đáp án Harbor tự làm"
+    : eng
     ? "Tiếng Anh HKI: <b>94</b> câu · 3 phần (31/32/31) · thiếu câu 12 · Nguồn / Tác giả: <b>Trần Phan Phi Long — 12B8</b>"
     : bio
     ? "Ngân hàng Sinh: <b>40</b> câu"
@@ -4389,6 +4521,7 @@ function applyExamChrome(exam){
     "Bắt đầu tính thời gian đã làm (không giới hạn)";
   if(bio && exam.bioCount) syncBioCountUI(exam.bioCount);
   if(eng && exam.engPart) syncEngPartUI(exam.engPart);
+  if(isEng101Exam(exam)) syncEng101PartUI(exam.eng101Part);
 }
 
 /* Chuyển màn trong môn: thiết lập / làm bài / kết quả.
@@ -4438,7 +4571,10 @@ function startExam(exam, screen){
   }catch(e){
     /* Render vỡ (vd dữ liệu cũ còn sót): dựng lại lượt sạch từ ngân
        hàng rồi render lại, không để màn bài trống trơn. */
-    if(isEngExam(exam) && exam.mode !== "retry"){
+    if(isEng101Exam(exam) && exam.mode !== "retry"){
+      state.exam = buildEng101Exam(exam.eng101Part);
+      applyExamChrome(state.exam);
+    } else if(isEngExam(exam) && exam.mode !== "retry"){
       state.exam = buildEngExam(exam.engPart || 1);
       applyExamChrome(state.exam);
     }
@@ -4447,7 +4583,11 @@ function startExam(exam, screen){
   /* Đề có câu mà khu câu hỏi vẫn trống thì render lại một lần nữa. */
   if(totalQuestions(state.exam) > 0 &&
      !document.querySelector("#exam .q")){
-    if(isEngExam(state.exam) && state.exam.mode !== "retry"){
+    if(isEng101Exam(state.exam) && state.exam.mode !== "retry"){
+      state.exam = buildEng101Exam(state.exam.eng101Part);
+      state.remain = state.exam.durationSec;
+      applyExamChrome(state.exam);
+    } else if(isEngExam(state.exam) && state.exam.mode !== "retry"){
       state.exam = buildEngExam(state.exam.engPart || 1);
       state.remain = state.exam.durationSec;
       applyExamChrome(state.exam);
@@ -4465,7 +4605,9 @@ function startExam(exam, screen){
 function newExam(mode, screen){
   mode = mode || currentMode;
   var exam;
-  if(mode === "eng"){
+  if(mode === "eng101"){
+    exam = buildEng101Exam(selectedEng101Part());
+  } else if(mode === "eng"){
     exam = buildEngExam(selectedEngPart());
   } else if(mode === "bio"){
     exam = buildBioExam(selectedBioCount());
@@ -4493,6 +4635,19 @@ function newExam(mode, screen){
    thứ tự câu, vị trí phương án A–D và ý a–d luôn đúng như ảnh đề,
    kể cả làm lại nhiều lượt liên tiếp. */
 function buildRetryExam(prev){
+  if(isEng101Exam(prev)){
+    /* Đề 101225 không xáo ở mọi lượt: dựng lại đúng phần từ dữ liệu gốc
+       theo số câu gốc tăng dần, phương án A–D giữ nguyên vị trí. */
+    var bad101 = prev.mcq.concat(prev.short)
+      .filter(function(q){ return q.status!=="right"; })
+      .map(function(q){ return q.sourceNo; }).sort(function(a,b){ return a-b; });
+    var r101 = buildEng101Exam(prev.eng101Part, bad101);
+    r101.mode = "retry"; r101.originMode = "eng101"; r101.fromCode = prev.codeLabel;
+    r101.label = "Làm lại câu sai · Đề 101225 · " + eng101Def(prev.eng101Part).label;
+    r101.shortLabel = "Làm lại câu sai (" + totalQuestions(r101) + " câu)";
+    r101.durationSec = Math.max(5, Math.ceil(totalQuestions(r101))) * 60;
+    return r101;
+  }
   if(isEngExam(prev)){
     /* Tiếng Anh không xáo ở mọi lượt: dựng lại từ ngân hàng gốc theo số
        câu gốc tăng dần, phương án A-D giữ nguyên vị trí bản Azota. */
@@ -4665,7 +4820,7 @@ function doNewExam(mode){
     window.scrollTo({top:0, behavior:"instant"});
 }
 function requestNewExam(mode){
-  if(mode === "eng" && document.getElementById("engSetup").hidden){
+  if((mode === "eng" || mode === "eng101") && document.getElementById("engSetup").hidden){
     document.getElementById("examSec").scrollIntoView({behavior:"smooth"});
     return;
   }
@@ -4682,7 +4837,7 @@ function requestNewExam(mode){
   var c = state ? answeredCounts() : {total:0};
   if(state && !state.submitted && c.total > 0){
     var total = totalQuestions(state.exam);
-    showModal(mode === "eng" && mode === currentMode ? "Làm lại phần này từ đầu?"
+    showModal((mode === "eng" || mode === "eng101") && mode === currentMode ? "Làm lại phần này từ đầu?"
         : mode === "fixed3" && mode === currentMode ? "Làm lại đề này từ đầu?"
         : isGapMode(mode) && mode === currentMode ? "Làm lại bộ này từ đầu?"
         : mode === currentMode ? "Xáo lượt mới luôn?" : "Chuyển mục luôn?",
@@ -4692,9 +4847,10 @@ function requestNewExam(mode){
           : mode==="fixed3" ? "Làm đề cố định (3)"
           : isGapMode(mode) ? "Làm " + gapSetLabel(mode)
           : mode==="formula" ? "Làm bộ công thức"
+          : mode==="eng101" ? "Làm " + eng101Def(selectedEng101Part()).label
           : mode==="eng" ? "Làm Phần " + selectedEngPart()
           : mode==="bio" ? "Xáo đề Sinh mới" : "Chạy luyện",
-        cls: mode==="practice" || mode==="fixed3" || mode==="formula" || mode==="eng" || isGapMode(mode)
+        cls: mode==="practice" || mode==="fixed3" || mode==="formula" || mode==="eng" || mode==="eng101" || isGapMode(mode)
           ? "btn-submit" : "btn-shuffle",
         fn:function(){ doNewExam(mode); }}]);
   } else {
@@ -4714,14 +4870,21 @@ function renderExam(){
     var eng = isEngExam(ex);
     var perMcq = ex.mcqPoints || 0.25;
     html += '<div class="part-head" data-part-head="i"><h3>' +
-      (eng ? 'Trắc nghiệm Tiếng Anh · Phần ' + (ex.engPart || 1) : bio ? 'Trắc nghiệm Môn ẩn 2' : 'Phần I · Trắc nghiệm') +
+      (isEng101Exam(ex) ? 'Đề mã 101225 · ' + eng101Def(ex.eng101Part).label
+        : eng ? 'Trắc nghiệm Tiếng Anh · Phần ' + (ex.engPart || 1) : bio ? 'Trắc nghiệm Môn ẩn 2' : 'Phần I · Trắc nghiệm') +
       '<span class="part-count">' + ex.mcq.length + ' câu · ' +
       fmt(ex.mcq.length*perMcq) + ' điểm</span></h3>' +
       '<p>' + ex.mcq.length + ' câu · chọn 1 đáp án · đúng ' +
       fmt(perMcq) + ' điểm.</p>' +
-      (eng ? '<p class="author-credit author-credit-exam">' + IC("pen") +
+      (eng && !isEng101Exam(ex) ? '<p class="author-credit author-credit-exam">' + IC("pen") +
         'Nguồn / Tác giả: <b>Trần Phan Phi Long — 12B8</b></p>' : '') +
       '</div>';
+    if(ex.passage && ex.passage.length){
+      html += '<div class="eng101-passage"><h3>Đoạn văn đọc hiểu</h3>' +
+        ex.passage.map(function(par, pi){
+          return '<p><span class="pn">Paragraph ' + (pi+1) + '.</span> ' + esc(par) + '</p>';
+        }).join("") + '</div>';
+    }
     ex.mcq.forEach(function(q,i){
       html += '<article class="q" data-part="i" id="'+qid("i",i)+'"><div class="qtop">' +
         '<span class="qnum">Câu '+(startI+i)+'</span>' +
@@ -4774,19 +4937,31 @@ function renderExam(){
   }
 
   if(ex.short.length){
-    html += '<div class="part-head" data-part-head="iii"><h3>Phần III · Trả lời ngắn' +
-      '<span class="part-count">' + ex.short.length + ' câu · ' + fmt(ex.short.length*0.25) + ' điểm</span></h3>' +
-      '<p>' + ex.short.length + ' câu · ghi một số · đúng 0,25đ.</p></div>';
+    var writing101 = isEng101Exam(ex);
+    var perShort = ex.shortPoints || 0.25;
+    html += '<div class="part-head" data-part-head="iii"><h3>' +
+      (writing101 ? 'Đề mã 101225 · Tự luận viết lại câu' : 'Phần III · Trả lời ngắn') +
+      '<span class="part-count">' + ex.short.length + ' câu · ' + fmt(ex.short.length*perShort) + ' điểm</span></h3>' +
+      '<p>' + (writing101
+        ? ex.short.length + ' câu · nhập cả câu viết lại · đúng ' + fmt(perShort) + ' điểm · chấm so khớp đáp án mẫu + biến thể.'
+        : ex.short.length + ' câu · ghi một số · đúng 0,25đ.') + '</p></div>';
     ex.short.forEach(function(q,i){
       html += '<article class="q" data-part="iii" id="'+qid("iii",i)+'"><div class="qtop">' +
         '<span class="qnum">Câu '+(startIII+i)+'</span>'+(q.level ? levelBadge(q.level) : '')+
         '<span class="topic">'+esc(topicLabel(q.topic))+'</span>' +
+        (q.sourceNo ? '<span class="topic">Câu gốc ' + q.sourceNo + '</span>' : '') +
         '<span class="status-badge" id="status-iii-'+i+'"></span>' +
         '<span class="qscore" id="score-iii-'+i+'"></span></div>' +
         '<p class="stem">'+highlight(q.stem)+'</p>' +
-        '<div class="shortrow"><label for="in-iii-'+i+'">Đáp án:</label>' +
-        '<input id="in-iii-'+i+'" data-q="'+i+'" inputmode="decimal" autocomplete="off" placeholder="Chỉ ghi số">' +
-        '</div><div class="answer-line" id="ans-iii-'+i+'"></div></article>';
+        (q.hint ? '<p class="writing-hint">→ ' + esc(q.hint) + '</p>' : '') +
+        (writing101
+          ? '<div class="shortrow writing-row"><label for="in-iii-'+i+'">Câu viết lại:</label>' +
+            '<input class="writing-input" id="in-iii-'+i+'" data-q="'+i+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập câu viết lại của bạn…" aria-label="Câu trả lời câu ' + (startIII+i) + '">' +
+            '</div>'
+          : '<div class="shortrow"><label for="in-iii-'+i+'">Đáp án:</label>' +
+            '<input id="in-iii-'+i+'" data-q="'+i+'" inputmode="decimal" autocomplete="off" placeholder="Chỉ ghi số">' +
+            '</div>') +
+        '<div class="answer-line" id="ans-iii-'+i+'"></div></article>';
     });
   }
 
@@ -4804,9 +4979,10 @@ function renderNav(){
   var ex = state.exam, html = "";
   var groups = [
     {key:"i",   n:ex.mcq.length,
-     label:isEngExam(ex) ? "TIẾNG ANH · PHẦN " + (ex.engPart || 1) + " · TRẮC NGHIỆM" : isBioExam(ex) ? "MÔN ẨN 2 · TRẮC NGHIỆM" : "PHẦN I · TRẮC NGHIỆM"},
+     label:isEng101Exam(ex) ? "ĐỀ 101225 · " + eng101Def(ex.eng101Part).label.toUpperCase()
+       : isEngExam(ex) ? "TIẾNG ANH · PHẦN " + (ex.engPart || 1) + " · TRẮC NGHIỆM" : isBioExam(ex) ? "MÔN ẨN 2 · TRẮC NGHIỆM" : "PHẦN I · TRẮC NGHIỆM"},
     {key:"ii",  n:ex.tf.length,    label:"PHẦN II · ĐÚNG / SAI"},
-    {key:"iii", n:ex.short.length, label:"PHẦN III · TRẢ LỜI NGẮN"}
+    {key:"iii", n:ex.short.length, label:isEng101Exam(ex) ? "ĐỀ 101225 · TỰ LUẬN VIẾT LẠI CÂU" : "PHẦN III · TRẢ LỜI NGẮN"}
   ];
   groups.forEach(function(g){
     if(!g.n) return;
@@ -4851,7 +5027,8 @@ function logShortAnswer(qi){
   if(prev === value) return;
   state.shortLogged[qi] = value;
   var num = questionNumber("iii",qi);
-  if(value === "") logEvent("Câu " + num + " xóa đáp án trả lời ngắn", "answer");
+  var shortKind = isEng101Exam(state.exam) ? "câu viết lại" : "đáp án trả lời ngắn";
+  if(value === "") logEvent("Câu " + num + " xóa " + shortKind, "answer");
   else if(prev === undefined || prev === "")
     logEvent("Câu " + num + " nhập đáp án “" + value + "”", "answer");
   else logEvent("Câu " + num + " đổi đáp án từ “" + prev + "” sang “" + value + "”", "answer");
@@ -5006,6 +5183,10 @@ function normNum(s){
   return isNaN(n) ? null : n;
 }
 function shortCorrect(q){
+  if(Array.isArray(q.accept) && q.accept.length){
+    var v = eng101Norm(q.value);
+    return q.accept.some(function(x){ return eng101Norm(x) === v; });
+  }
   var a = normNum(q.value), b = normNum(q.answer);
   if(a!==null && b!==null) return Math.abs(a-b) < 0.000001;
   return q.value.trim().toLowerCase().replace(/\s+/g,"") ===
@@ -5069,6 +5250,7 @@ function bindScoreButtons(){
   if(againBtn) againBtn.addEventListener("click",function(){
     if(isBioExam(ex) && ex.mode!=="retry" && ex.bioCount) syncBioCountUI(ex.bioCount);
     if(isEngExam(ex) && ex.engPart) syncEngPartUI(ex.engPart);
+    if(isEng101Exam(ex)) syncEng101PartUI(ex.eng101Part);
     doNewExam(ex.mode==="retry" ? (ex.originMode||"demo") : ex.mode);
   });
   var changeBtn = document.getElementById("changePickBtn");
@@ -5229,7 +5411,8 @@ function submitExam(auto){
     var blank = q.value.trim()==="";
     var ok = !blank && shortCorrect(q);
     var status = blank ? "blank" : ok ? "right" : "wrong";
-    if(ok){ p3 += 0.25; rightIII++; }
+    var perShortPts = ex.shortPoints || 0.25;
+    if(ok){ p3 += perShortPts; rightIII++; }
     topicStat[q.topic].total++; if(ok) topicStat[q.topic].right++;
     if(q.level && levelStat[q.level]){
       levelStat[q.level].total++; if(ok) levelStat[q.level].right++;
@@ -5239,7 +5422,7 @@ function submitExam(auto){
     inp.classList.add(status==="right" ? "ok" : status==="wrong" ? "no" : "blank");
     if(blank) inp.placeholder = "Chưa ghi đáp án";
     var sc = document.getElementById("score-iii-"+i);
-    sc.textContent = ok ? "+0,25đ ✓" : "0đ ✗";
+    sc.textContent = ok ? "+" + fmt(perShortPts) + "đ ✓" : "0đ ✗";
     sc.className = "qscore " + (ok?"ok":"no");
     var line = document.getElementById("ans-iii-"+i);
     line.className = "answer-line " + (status==="right"?"ok":status==="wrong"?"no":"blank");
@@ -5247,8 +5430,11 @@ function submitExam(auto){
       (blank ? '<span class="v-ic blank">○</span> <b>Chưa làm.</b> '
         : ok ? '<span class="v-ic ok">✓</span> <b>Đúng.</b> Bạn nhập: <b>'+esc(q.value.trim())+"</b>. "
         : '<span class="v-ic no">✗</span> <b>Sai.</b> Bạn nhập: <b>'+esc(q.value.trim())+"</b>. ") +
-      "Đáp án đúng: <b>"+esc(q.answer)+"</b>" +
-      shortExplainHtml(q.stem, "answer-explain");
+      (isEng101Exam(ex)
+        ? "Đáp án mẫu: <b>"+esc(q.answer)+"</b>" +
+          (q.explain ? '<span class="answer-explain"><b>Cấu trúc:</b> ' + esc(q.explain) + '</span>' : "")
+        : "Đáp án đúng: <b>"+esc(q.answer)+"</b>" +
+          shortExplainHtml(q.stem, "answer-explain"));
     markStatus("iii", i, q, status,
       status==="right" ? "✓ Đúng" : status==="wrong" ? "✗ Sai" : "○ Chưa làm");
   });
@@ -5290,6 +5476,7 @@ function submitExam(auto){
   renderHistory();
   var cardName = (ex.subjectName || "Môn ẩn 1") + " · " +
     (ex.mode === "retry" ? "Làm lại câu sai"
+      : isEng101Exam(ex) ? "Đề mã 101225 · " + eng101Def(ex.eng101Part).label + " · " + totalQuestions(ex) + " câu"
       : eng ? "Phần " + (ex.engPart || 1) + " · " + ex.mcq.length + " câu"
       : bio ? "Trắc nghiệm " + (ex.bioCount || ex.mcq.length) + " câu"
       : ex.mode === "fixed3" ? "Ôn tập cuối học kì 1 (3)"
@@ -5324,7 +5511,8 @@ function submitExam(auto){
           : IC("check") + "Đã đúng hết") +
       '</button>' +
       '<button type="button" class="btn btn-shuffle" id="againBtn">' +
-        (eng ? IC("redo") + "Làm lại Phần " + (ex.engPart || 1)
+        (isEng101Exam(ex) ? IC("redo") + "Làm lại " + eng101Def(ex.eng101Part).label
+          : eng ? IC("redo") + "Làm lại Phần " + (ex.engPart || 1)
           : bio ? IC("shuffle") + "Xáo đề Sinh mới"
           : isFixedExam(ex) ? IC("redo") + "Làm lại đề này"
           : isGapExam(ex) ? IC("redo") + "Làm lại bộ này"
@@ -5477,6 +5665,11 @@ function saveHistory(){
   }
 }
 function modeLabelOf(ex){
+  if(isEng101Exam(ex))
+    return ex.mode==="retry"
+      ? "Làm lại câu sai · Đề 101225 · " + eng101Def(ex.eng101Part).label
+      : "Tiếng Anh · Đề mã 101225 · " + eng101Def(ex.eng101Part).label +
+        " · " + totalQuestions(ex) + " câu";
   if(isEngExam(ex))
     return ex.mode==="retry"
       ? "Làm lại câu sai · Tiếng Anh Phần " + (ex.engPart || 1)
@@ -5521,14 +5714,18 @@ function buildHistoryRecord(d){
   });
   ex.short.forEach(function(q,i){
     questions.push({part:"iii", number:questionNumber("iii",i), topic:q.topic,
+      sourceNo:q.sourceNo || null, hint:q.hint || null,
       level:q.level, stem:q.stem, status:q.status,
-      points:q.status==="right" ? 0.25 : 0, maxPoints:0.25,
+      explain:q.explain || null,
+      points:q.status==="right" ? (ex.shortPoints || 0.25) : 0,
+      maxPoints:(ex.shortPoints || 0.25),
       value:q.value, answer:q.answer});
   });
   return {
     id:"h" + Date.now().toString(36) + Math.random().toString(36).slice(2,8),
     subjectId:subjectIdOfExam(ex), subject:ex.subjectName || "Môn ẩn 1",
     mode:ex.mode, originMode:ex.originMode || null,
+    eng101Part:ex.eng101Part || null,
     modeLabel:modeLabelOf(ex), label:ex.label, shortLabel:ex.shortLabel,
     code:ex.code, codeLabel:ex.codeLabel,
     topics:(ex.topics || []).slice(), parts:(ex.parts || []).slice(),
@@ -5589,7 +5786,8 @@ function historyRowHtml(h, attemptNo, subjectFilter){
     '<span class="hist-meta" style="display:block">' + esc(h.codeLabel || h.code || "") +
       ' · Nộp lúc ' + fmtDateTime(h.submittedAt) + ' · Làm trong ' + usedLabel(h) +
       (h.max && h.max!==10 ? ' · Điểm gốc ' + fmt(h.raw) + '/' + fmt(h.max) : '') +
-      (bio ? ' · Trắc nghiệm ' + fmt(h.p1||0) + ' điểm'
+      (h.eng101Part === "writing" ? ' · Tự luận ' + fmt(h.p3||0) + ' điểm'
+       : bio ? ' · Trắc nghiệm ' + fmt(h.p1||0) + ' điểm'
            : ' · Phần I ' + fmt(h.p1||0) + ' · Phần II ' + fmt(h.p2||0) +
              ' · Phần III ' + fmt(h.p3||0)) +
     '</span><span class="hist-counts">' + countsHtml(h) + '</span></span>' +
@@ -5681,7 +5879,9 @@ function historyQuestionHtml(q){
       ? (q.topic === "Môn ẩn 2 12" ? "Trắc nghiệm Môn ẩn 2"
         : String(q.topic || "").indexOf("Tiếng Anh") === 0 ? "Trắc nghiệm " + q.topic
         : "Phần I · Trắc nghiệm")
-    : q.part==="ii" ? "Phần II · Đúng / Sai" : "Phần III · Trả lời ngắn";
+    : q.part==="ii" ? "Phần II · Đúng / Sai"
+    : String(q.topic || "").indexOf("101225") >= 0 ? "Tự luận viết lại câu · Đề 101225"
+    : "Phần III · Trả lời ngắn";
   var html = '<article class="hist-q st-' + q.status + '" data-part="' + q.part + '" data-status="' + q.status + '">' +
     '<div class="qtop"><span class="qnum">Câu ' + q.number + '</span>' +
     '<span class="topic">' + esc(topicLabel(q.topic)) + '</span>' +
@@ -5733,8 +5933,12 @@ function historyQuestionHtml(q){
     html += '<div class="hist-short">' +
       '<div><div class="k">ĐÁP ÁN BẠN NHẬP</div><div class="v">' +
         (blank ? "— chưa ghi đáp án" : esc(String(q.value).trim())) + '</div></div>' +
-      '<div><div class="k">ĐÁP ÁN ĐÚNG</div><div class="v">' + esc(q.answer) + '</div></div></div>' +
-      shortExplainHtml(q.stem, "hist-explain");
+      '<div><div class="k">' + (q.explain ? "ĐÁP ÁN MẪU" : "ĐÁP ÁN ĐÚNG") +
+        '</div><div class="v">' + esc(q.answer) + '</div></div></div>' +
+      (q.hint ? '<p class="writing-hint">→ ' + esc(q.hint) + '</p>' : '') +
+      (q.explain
+        ? '<span class="hist-explain"><b>Cấu trúc:</b> ' + esc(q.explain) + '</span>'
+        : shortExplainHtml(q.stem, "hist-explain"));
   }
   return html + '</article>';
 }
@@ -6036,6 +6240,14 @@ Array.prototype.forEach.call(document.querySelectorAll(".eng-part-btn"),function
 document.getElementById("runEngBtn").addEventListener("click",function(){
   requestNewExam("eng");
 });
+Array.prototype.forEach.call(document.querySelectorAll(".eng101-part-btn"),function(b){
+  b.addEventListener("click",function(){
+    syncEng101PartUI(b.getAttribute("data-eng101-part"));
+  });
+});
+document.getElementById("runEng101Btn").addEventListener("click",function(){
+  requestNewExam("eng101");
+});
 document.getElementById("topicPicks").addEventListener("change",updatePickSummary);
 document.getElementById("partPicks").addEventListener("change",updatePickSummary);
 document.getElementById("pickAllTopics").addEventListener("click",function(){
@@ -6178,13 +6390,15 @@ function syncTopBar(){
     crumbSubject = "Chọn môn học"; crumbCurrent = "";
   } else if(view === "subject" && eng){
     titleFull = "Tiếng Anh 12 · HKI"; titleShort = "Tiếng Anh 12";
-    sub = "94 câu · 3 phần · thang 10";
+    sub = "94 câu + Đề 101225 · thang 10";
     backLbl = "Chọn môn"; backTitle = "Quay lại trang chọn môn";
     crumbSubject = "Tiếng Anh";
     crumbCurrent = subjectScreen === "result" ? "Kết quả"
       : subjectScreen === "review" ? "Xem đáp án"
       : subjectScreen === "exam" ? (retrying ? "Làm lại câu sai"
-          : "Phần " + ((state && state.exam && state.exam.engPart) || selectedEngPart()))
+          : (state && state.exam && isEng101Exam(state.exam))
+            ? "Đề 101225 · " + eng101Def(state.exam.eng101Part).label
+            : "Phần " + ((state && state.exam && state.exam.engPart) || selectedEngPart()))
       : "Chọn phần";
   } else if(view === "subject" && bio){
     titleFull = "Môn ẩn 2 12 · Cuối kì I"; titleShort = "Môn ẩn 2 12";
@@ -6326,10 +6540,10 @@ var SUBJECTS = [
    statsList:["Chưa thi", "Chờ đề / đề cương", "Chấm thang 10"],
    notice:"<b>Vật lí chưa có đề trong không gian.</b> Gửi file hoặc ảnh đề/đề cương Vật lí, mình dựng thành bài luyện chấm thang 10 ngay trong thẻ này."},
 {id:"tieng-anh", name:"Tiếng Anh", icon:"globe", status:"open",
-   meta:"HKI · Lớp 12 · chưa thi", tint:"#ede9fe", ink:"#6d28d9", glow:"#a78bfa", coverA:"#7c3aed", coverB:"#2563eb", coverC:"#1e1b4b", coverKicker:"LỚP 12 · CHƯA THI", coverSub:"Ôn Tập HKI · 94 câu", glyphs:["Aa","Bb","?","!"],
-   desc:"94 câu trắc nghiệm chia 3 phần (31/32/31), giữ nguyên thứ tự gốc. Thiếu câu 12 trong bản Azota.",
+   meta:"HKI · Lớp 12 · chưa thi", tint:"#ede9fe", ink:"#6d28d9", glow:"#a78bfa", coverA:"#7c3aed", coverB:"#2563eb", coverC:"#1e1b4b", coverKicker:"LỚP 12 · CHƯA THI", coverSub:"Ôn Tập HKI · 94 câu + Đề 101225", glyphs:["Aa","Bb","?","!"],
+   desc:"94 câu trắc nghiệm chia 3 phần (31/32/31) + Đề 101225 tách 4 phần: trắc nghiệm, tự luận viết lại câu, đọc hiểu. Giữ nguyên thứ tự gốc. Thiếu câu 12 trong bản Azota.",
    stats:function(){
-     return ["94 câu", "3 phần 31/32/31", "Không giới hạn thời gian", "Thang 10"];
+     return ["94 câu + Đề 101225", "Trắc nghiệm · Tự luận · Đọc hiểu", "Không giới hạn thời gian", "Thang 10"];
    }}
 ];
 var currentSubject = null;
@@ -6338,7 +6552,7 @@ function subjectCard(sub){
   var open = sub.status === "open";
   var stats = open ? sub.stats() : (sub.statsList || ["Chưa có đề"]);
   var glyphs = sub.glyphs || [];
-  var searchText = [sub.name, sub.meta, sub.desc].concat(stats).join(" ");
+  var searchText = [sub.name, sub.meta, sub.desc, sub.coverSub || ""].concat(stats).join(" ");
   return '<article class="subject-card' + (open ? " is-open" : " is-soon") +
     '" data-subject="' + sub.id + '" data-search="' + esc(searchText) +
     '" style="--tint:' + sub.tint + ';--tint-ink:' + sub.ink +
@@ -6908,6 +7122,7 @@ try{ renderTopicPicks(); }catch(e){}
 try{ updatePickSummary(); }catch(e){}
 try{ syncBioCountUI(40); }catch(e){}
 try{ syncEngPartUI(1); }catch(e){}
+try{ syncEng101PartUI("p1"); }catch(e){}
 newExam("demo", "setup");
 </script>
 <!-- ===== MÔN ẨN 3 TX3 (riêng tư): Đề 5 + Đề số 7 từ 12-HK1-TX3-TN.pdf ===== -->
@@ -7073,11 +7288,15 @@ newExam("demo", "setup");
     var current = currentEl && !currentEl.hidden
       ? currentEl.textContent.replace(/\s+/g, " ").trim() : "";
     if(subject === "Tiếng Anh"){
-      if(screen === "setup") return "Tiếng Anh · Đang chọn Phần " + engPart();
+      var examCode = textOf("examCode");
+      var is101 = examCode.indexOf("101225") >= 0;
+      if(screen === "setup") return "Tiếng Anh · Đang chọn phần (94 câu + Đề 101225)";
       if(screen === "result")
-        return "Tiếng Anh · Phần " + engPart() + " · Kết quả";
+        return is101 ? examCode + " · Kết quả"
+                     : "Tiếng Anh · Phần " + engPart() + " · Kết quả";
       if(screen === "review")
-        return "Tiếng Anh · Phần " + engPart() + " · Xem đáp án";
+        return is101 ? examCode + " · Xem đáp án"
+                     : "Tiếng Anh · Phần " + engPart() + " · Xem đáp án";
       return "Tiếng Anh · " + (current || ("Phần " + engPart()));
     }
     if(!subject) return "Trang chủ";
@@ -7379,328 +7598,6 @@ newExam("demo", "setup");
   setInterval(check,4000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
   window.addEventListener('focus',check);
-})();
-</script>
-
-<!-- ===== Đề Tiếng Anh 101225 (AV12-101225) — module thêm 23/12/2026, không sửa logic cũ ===== -->
-<style>
-.e101-card{margin-top:16px;background:linear-gradient(135deg,#312e81,#6d28d9 55%,#2563eb);color:#fff;border-radius:20px;padding:20px;box-shadow:0 14px 34px rgba(76,29,149,.35);position:relative;overflow:hidden}
-.e101-card::after{content:"101225";position:absolute;right:10px;top:-14px;font-size:74px;font-weight:900;opacity:.14;letter-spacing:-.02em;pointer-events:none}
-.e101-k{font-size:12.5px;font-weight:800;letter-spacing:.08em;opacity:.85}
-.e101-card h3{font-size:23px;font-weight:900;margin:6px 0 6px}
-.e101-card p{opacity:.94;font-size:15px;max-width:70ch}
-.e101-parts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;position:relative;z-index:1}
-@media(max-width:560px){.e101-parts{grid-template-columns:1fr}}
-.e101-part-btn{text-align:left;background:rgba(255,255,255,.96);color:#1c2f42;border:0;border-radius:15px;padding:14px 16px;font-weight:800;min-height:64px;box-shadow:0 6px 16px rgba(15,23,42,.25)}
-.e101-part-btn .t{display:block;font-size:17px}
-.e101-part-btn .s{display:block;font-size:13.5px;font-weight:600;color:#5b7288;margin-top:2px}
-.e101-part-btn .h{display:block;font-size:13px;font-weight:700;color:#6d28d9;margin-top:3px}
-.e101-part-btn:hover{transform:translateY(-2px)}
-.e101-notes{margin-top:14px;font-size:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:13px;padding:10px 14px;position:relative;z-index:1}
-.e101-notes summary{cursor:pointer;font-weight:800}
-.e101-notes ul{margin:8px 0 2px;padding-left:19px}
-.e101-wrap{max-width:1020px;margin:0 auto;padding:18px 16px 64px}
-.e101-head{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
-.e101-head h2{font-size:clamp(22px,4vw,30px);font-weight:900}
-.e101-head .sub{color:var(--muted);margin-top:6px}
-.e101-bar{position:sticky;top:0;z-index:40;margin:14px -16px 0;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.e101-timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:23px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:4px 14px;text-align:center}
-.e101-timer small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.05em}
-.e101-prog{flex:1 1 160px;font-weight:700;color:var(--muted);font-size:14.5px}
-.e101-q{background:var(--surface);border:1.5px solid var(--line);border-radius:17px;padding:17px 18px;margin-top:13px;box-shadow:var(--shadow)}
-.e101-q .qn{font-size:13px;font-weight:900;letter-spacing:.05em;color:#6d28d9}
-.e101-q .qt{font-size:17.5px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
-.e101-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-@media(max-width:640px){.e101-opts{grid-template-columns:1fr}}
-.e101-opt{text-align:left;background:var(--surface2);border:2px solid var(--line);color:var(--ink);border-radius:13px;padding:12px 14px;font-size:16px;font-weight:600;min-height:52px;overflow-wrap:anywhere}
-.e101-opt .L{font-weight:900;color:#6d28d9;margin-right:7px}
-.e101-opt.sel{border-color:#7c3aed;background:#ede9fe}
-.e101-opt.right{border-color:var(--green);background:var(--green-bg)}
-.e101-opt.wrong{border-color:var(--red);background:var(--red-bg)}
-.e101-why{display:none;margin-top:12px;background:var(--green-bg);border:1px solid #b7e2c6;border-radius:12px;padding:11px 14px;font-size:15px}
-.e101-q.reviewed .e101-why{display:block}
-.e101-q .verdict{font-weight:900;margin-top:10px;display:none}
-.e101-q.reviewed .verdict{display:block}
-.e101-q .verdict.ok{color:var(--green)} .e101-q .verdict.no{color:var(--red)}
-.e101-score{display:none;margin-top:16px;background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff;border-radius:18px;padding:20px;text-align:center}
-.e101-score.show{display:block}
-.e101-score .big{font-size:44px;font-weight:900;line-height:1.1}
-.e101-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.e101-actions .btn{flex:1 1 180px}
-.e101-passage{background:#fffbeb;border:1.5px solid #f2dfae;border-radius:17px;padding:18px 20px;margin-top:14px}
-.e101-passage h3{font-size:18px;font-weight:900;margin-bottom:8px}
-.e101-passage p{margin-top:10px;font-size:16.5px}
-.e101-passage .pn{font-weight:900;color:#92580a}
-.e101-input{width:100%;margin-top:11px;border:2px solid var(--line);border-radius:13px;padding:13px 15px;font:inherit;font-size:16.5px;background:var(--surface2);color:var(--ink)}
-.e101-input:focus{outline:3px solid #c4b5fd;border-color:#7c3aed}
-.e101-hint{color:var(--muted);font-weight:700;margin-top:6px}
-.e101-model{display:none;margin-top:11px;background:var(--green-bg);border:1px solid #b7e2c6;border-radius:12px;padding:11px 14px;font-size:15.5px}
-.e101-q.show-model .e101-model{display:block}
-html.anim-on .e101-card,html.anim-on .e101-q,html.anim-on .e101-head{animation:e101In .55s cubic-bezier(.22,1.2,.36,1) backwards}
-html.anim-on .e101-part-btn{transition:transform .18s ease}
-@keyframes e101In{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-</style>
-<section id="e101Screen" hidden aria-label="Đề Tiếng Anh 101225">
-  <div class="e101-wrap">
-    <nav class="exam-nav-row" aria-label="Thoát đề 101225">
-      <button class="btn btn-ghost" id="e101BackBtn" type="button">← Quay lại chọn phần</button>
-      <button class="btn btn-ghost" id="e101HomeBtn" type="button">Trang chủ</button>
-    </nav>
-    <header class="e101-head">
-      <span class="mode-tag">ĐỀ 101225 · AV12-101225 · TIẾNG ANH 12</span>
-      <h2 id="e101Title">Đề 101225</h2>
-      <p class="sub" id="e101Sub"></p>
-      <p class="sub"><b>Không giới hạn thời gian</b> — đồng hồ chỉ đếm lên thời gian đã làm, không tự nộp bài. Không xáo câu, không xáo phương án, đúng thứ tự đề gốc. Chấm thang 10.</p>
-      <p class="sub" id="e101Hist"></p>
-    </header>
-    <div class="e101-bar">
-      <span class="e101-timer"><small>ĐÃ LÀM · KHÔNG GIỚI HẠN</small><span id="e101Clock">00:00</span></span>
-      <span class="e101-prog" id="e101Prog"></span>
-      <button class="btn btn-submit" id="e101SubmitBtn" type="button">Nộp bài · chấm thang 10</button>
-    </div>
-    <div class="e101-score" id="e101Score" aria-live="polite"></div>
-    <div id="e101Body"></div>
-    <div class="e101-actions">
-      <button class="btn btn-submit" id="e101SubmitBtn2" type="button">Nộp bài · chấm thang 10</button>
-      <button class="btn btn-ghost" id="e101AnswersBtn" type="button">Xem đáp án + giải thích</button>
-      <button class="btn btn-ghost" id="e101RetryBtn" type="button">Làm lại từ đầu</button>
-    </div>
-  </div>
-</section>
-<script>
-/* ===== Đề Tiếng Anh 101225: 4 phần riêng, lịch sử riêng khóa e101225-history-v1 ===== */
-(function(){
-"use strict";
-var DATA = {"p1": [{"n": 1, "q": "The city's struggled to keep up with the growing population.", "opts": ["leisure", "convenience", "infrastructure", "unemployment"], "ans": 2, "why": "C. infrastructure — infrastructure (cơ sở hạ tầng theo kịp dân số)"}, {"n": 2, "q": "Urbanization is occurring so that it's hard for public services to maintain pace.", "opts": ["reliably", "affordably", "conveniently", "rapidly"], "ans": 3, "why": "D. rapidly — rapidly (xảy ra nhanh)"}, {"n": 3, "q": "Environmental are increasing as urban areas continue to expand.", "opts": ["concerns", "residents", "unemployment", "Infrastructure"], "ans": 0, "why": "A. concerns — concerns (mối lo môi trường tăng)"}, {"n": 4, "q": "The urban has led to the loss of green spaces in many cities.", "opts": ["unemployment", "housing", "leisure", "sprawl"], "ans": 3, "why": "D. sprawl — sprawl (urban sprawl = đô thị lan rộng)"}, {"n": 5, "q": "Urbanization often attracts _____looking for better employment opportunities and improved living conditions.", "opts": ["housings", "displays", "stores", "residents"], "ans": 3, "why": "D. residents — residents (cư dân tìm việc)"}, {"n": 6, "q": "The rapid growth of cities can lead to _____, with wealthier areas receiving more resources than poorer ones.", "opts": ["migrant", "sanitation", "inequality", "slum"], "ans": 2, "why": "C. inequality — inequality (bất bình đẳng giàu/nghèo)"}, {"n": 7, "q": "Environmental is growing as urban areas struggle to manage waste and pollution effectively.", "opts": ["unemployment", "concern", "trend", "grid"], "ans": 1, "why": "B. concern — concern (mối lo môi trường)"}, {"n": 8, "q": "Living in the city is often more, with easy access to shops, services, and entertainment.", "opts": ["high-rise", "sharp", "steady", "convenient"], "ans": 3, "why": "D. convenient — convenient (tiện lợi)"}, {"n": 9, "q": "A is essential in urban areas, where the cost of living is typically higher than in rural regions.", "opts": ["population density", "living wage", "convenience store", "urban sprawl"], "ans": 1, "why": "B. living wage — living wage (lương đủ sống)"}, {"n": 10, "q": "Despite the prosperity of cities, remains a significant challenge, affecting millions of urban dwellers.", "opts": ["fine", "poverty", "density", "leisure"], "ans": 1, "why": "B. poverty — poverty (nghèo đói)"}, {"n": 11, "q": "Many -move to cities in search of a better life, but they can face challenges such as discrimination and social isolation.", "opts": ["migrants", "slums", "stores", "concerns"], "ans": 0, "why": "A. migrants — migrants (người di cư)"}, {"n": 12, "q": "rates can soar in cities when there is a mismatch between the skills of workers and the jobs available.", "opts": ["Infrastructure", "Resident", "Unemployment", "Sanitation"], "ans": 2, "why": "C. Unemployment — Unemployment (tỉ lệ thất nghiệp)"}, {"n": 13, "q": "The city 's ofpublic transportation systems has made commuting much easier for its growing population.", "opts": ["fluctuate", "upgrade", "seek", "afford"], "ans": 1, "why": "B. upgrade — upgrade (nâng cấp hệ thống giao thông)"}, {"n": 14, "q": "As urbanization continues, the skyline is increasingly dominated by apartment buildings to accommodate more residents.", "opts": ["urban", "convenient", "high-rise", "colonial"], "ans": 2, "why": "C. high-rise — high-rise (nhà cao tầng)"}, {"n": 15, "q": "One of the challenges of urbanization is ensuring that housing remains for all income levels.", "opts": ["gradual", "affordable", "crowded", "sharp"], "ans": 1, "why": "B. affordable — affordable (giá phải chăng)"}, {"n": 16, "q": "A network of services, including electricity and water supply, is essential for the functioning of densely populated urban areas.", "opts": ["colonial", "crowded", "urban", "reliable"], "ans": 3, "why": "D. reliable — reliable (mạng lưới đáng tin cậy)"}, {"n": 17, "q": "Traffic in the is a nightmare for commuters.", "opts": ["resident", "Rush hour", "urbanisation", "concern"], "ans": 1, "why": "B. Rush hour — Rush hour (giờ cao điểm)"}, {"n": 18, "q": "There's a(n) store on every corner, making it easy to buy essentials.", "opts": ["convenient", "convenience", "inconvenient", "inconveniently"], "ans": 1, "why": "B. convenience — convenience (convenience store)"}, {"n": 19, "q": "has rapidly transformed those small towns into bustling cities.", "opts": ["Urbanizing", "Urban", "Urbanisation", "Urbanize"], "ans": 2, "why": "C. Urbanisation — Urbanisation (đô thị hoá biến thị trấn)"}, {"n": 20, "q": "The city has many beautiful constructions that attract tourists.", "opts": ["colonization", "colonize", "colony", "colonial"], "ans": 3, "why": "D. colonial — colonial (kiến trúc thuộc địa)"}, {"n": 21, "q": "I realise that a rigid schedule isn’t suitable for me.", "opts": ["responsible", "enthusiastic", "nine-to-five", "hard-working"], "ans": 2, "why": "C. nine-to-five — nine-to-five (lịch giờ hành chính)"}, {"n": 22, "q": "The company hopes to fill a for the head of the development team.", "opts": ["bonus", "vacancy", "wage", "review"], "ans": 1, "why": "B. vacancy — vacancy (vị trí trống)"}, {"n": 23, "q": "Teaching young minds, though low-paid, can be a very career for some.", "opts": ["stressful", "challenging", "responsible", "rewarding"], "ans": 3, "why": "D. rewarding — rewarding (nghề ý nghĩa)"}, {"n": 24, "q": "The store owner decided to increase the minimum_____for workers to address concerns about living expenses.", "opts": ["fare", "pension", "wage", "fine"], "ans": 2, "why": "C. wage — wage (minimum wage)"}, {"n": 25, "q": "As a leader, Sam is responsible for his team’s progress and ensuring that project deadlines are met.", "opts": ["attending", "shifting", "employing", "supervising"], "ans": 3, "why": "D. supervising — supervising (giám sát đội)"}, {"n": 26, "q": "The ability to actually hinders your progress and overall performance.", "opts": ["interfere", "multitask", "endure", "demand"], "ans": 1, "why": "B. multitask — multitask (làm nhiều việc cùng lúc)"}, {"n": 27, "q": "Staff members were given a_____ for finishing the project on schedule.", "opts": ["wage", "bonus", "money", "salary"], "ans": 1, "why": "B. bonus — bonus (tiền thưởng)"}, {"n": 28, "q": "If you are interested in the job, please write your letter and send it to me.", "opts": ["application", "apply", "applicant", "applied"], "ans": 0, "why": "A. application — application (application letter = thư xin việc)"}, {"n": 29, "q": "My father's company currently 50 workers in total.", "opts": ["employee", "employer", "employs", "employment"], "ans": 2, "why": "C. employs — employs (công ty thuê 50 người, động từ)"}, {"n": 30, "q": "You don't need to have qualifications for this job, but you need to have work experience.", "opts": ["academy", "academically", "academician", "academic"], "ans": 3, "why": "D. academic — academic (academic qualifications)"}], "p2": [{"n": 1, "q": "An influx of move to the capital city in the hope of getting a better job.", "opts": ["migrants", "slums", "stores", "concerns"], "ans": 0, "why": "A. migrants — migrants"}, {"n": 2, "q": "The government has been trying to address the problem of youth.", "opts": ["infrastructure", "resident", "unemployment", "sanitation"], "ans": 2, "why": "C. unemployment — unemployment"}, {"n": 3, "q": "There is an urgent need to _____ the city’s leisure and sport facilities.", "opts": ["fluctuate", "upgrade", "seek", "afford"], "ans": 1, "why": "B. upgrade — upgrade (nâng cấp cơ sở)"}, {"n": 4, "q": "office buildings have mushroomed in recent years as a result of urbanisation.", "opts": ["Urban", "Convenient", "High-rise", "Colonial"], "ans": 2, "why": "C. High-rise — High-rise"}, {"n": 5, "q": "Residents on low incomes struggle to find housing in urban areas.", "opts": ["gradual", "affordable", "crowded", "sharp"], "ans": 1, "why": "B. affordable — affordable"}, {"n": 6, "q": "City dwellers prefer to travel by bus and train because the public transport system in the cityis.", "opts": ["colonial", "crowded", "urban", "reliable"], "ans": 3, "why": "D. reliable — reliable (giao thông đáng tin cậy)"}, {"n": 7, "q": "During the, the main streets are crowded with commuters trying to get to the officeon time.", "opts": ["rush hour", "convenience store", "urbanisation", "density"], "ans": 0, "why": "A. rush hour — rush hour"}, {"n": 8, "q": "The population of the city is much higher compared to the countryside.", "opts": ["fine", "trend", "grid", "density"], "ans": 3, "why": "D. density — density (population density)"}, {"n": 9, "q": "Traffic congestion since the city built a new overpass.", "opts": ["is reduced", "will be reduced", "has been reduced", "had been reduced"], "ans": 2, "why": "C. has been reduced — has been reduced (since + mốc quá khứ → hiện tại hoàn thành bị động)"}, {"n": 10, "q": "This is the most interesting article about urbanisation that she.", "opts": ["ever reads", "has ever read", "ever read", "had ever read"], "ans": 1, "why": "B. has ever read — has ever read (the most... that she has ever read)"}, {"n": 11, "q": "People believe that urbanisation is likely to exacerbate social.", "opts": ["migrant", "sanitation", "inequality", "slum"], "ans": 2, "why": "C. inequality — inequality"}, {"n": 12, "q": "Fine dust is a growing for city dwellers because it negatively affects their health.", "opts": ["unemployment", "concern", "trend", "grid"], "ans": 1, "why": "B. concern — concern"}, {"n": 13, "q": "Travelling by double-decker is a more way to explore the old town.", "opts": ["high-rise", "sharp", "steady", "convenient"], "ans": 3, "why": "D. convenient — convenient"}, {"n": 14, "q": "Many single parents have to take on two jobs to earn a(n).", "opts": ["population density", "living wage", "convenience store", "urban sprawl"], "ans": 1, "why": "B. living wage — living wage"}, {"n": 15, "q": "The government is implementing a programme to alleviate _____ _____ and improve living standards across the state.", "opts": ["fine", "poverty", "density", "leisure"], "ans": 1, "why": "B. poverty — poverty (alleviate poverty)"}, {"n": 16, "q": "Rural dwellers migrate to big cities to better job opportunities.", "opts": ["seek", "afford", "modernise", "upgrade"], "ans": 0, "why": "A. seek — seek (tìm cơ hội việc)"}, {"n": 17, "q": "Few newlyweds can to buy their own house in big cities.", "opts": ["fluctuate", "upgrade", "expand", "afford"], "ans": 3, "why": "D. afford — afford (đủ tiền mua nhà)"}, {"n": 18, "q": "Property prices are getting _____ expensive.", "opts": ["more and more", "more and most", "most and more", "most and most"], "ans": 0, "why": "A. more and more — more and more (ngày càng đắt)"}, {"n": 19, "q": "The more houses we build, _____ space we have for planting trees.", "opts": ["the least", "the less than", "less", "the less"], "ans": 3, "why": "D. the less — the less (The more..., the less...)"}, {"n": 20, "q": "The city’s needs upgrading to meet the demands from its citizens.", "opts": ["leisure", "convenience", "infrastructure", "unemployment"], "ans": 2, "why": "C. infrastructure — infrastructure"}, {"n": 21, "q": "Youth crime in the inner city has increased _____in recent months, requiring tightened security.", "opts": ["reliably", "affordably", "conveniently", "rapidly"], "ans": 3, "why": "D. rapidly — rapidly"}, {"n": 22, "q": "Air pollution and traffic congestion are two major among city dwellers.", "opts": ["concerns", "residents", "unemployment", "infrastructure"], "ans": 0, "why": "A. concerns — concerns"}, {"n": 23, "q": "The urban can threaten the unique charm of the countryside.", "opts": ["unemployment", "housing", "leisure", "sprawl"], "ans": 3, "why": "D. sprawl — sprawl"}, {"n": 24, "q": "Traffic in the is a nightmare for commuters.", "opts": ["resident", "rush hour", "urbanisation", "concern"], "ans": 1, "why": "B. rush hour — rush hour"}, {"n": 25, "q": "Many fresh graduates are struggling to a nine-to-five job.", "opts": ["expand", "seek", "afford", "modernise"], "ans": 1, "why": "B. seek — seek (tìm việc nine-to-five)"}, {"n": 26, "q": "The municipal authority is implementing new policies to address affordable_____shortages.", "opts": ["housing", "resident", "concern", "infrastructure"], "ans": 0, "why": "A. housing — housing (affordable housing shortages)"}, {"n": 27, "q": "This is the first time Henry Ho Chi Minh’s Mausoleum.", "opts": ["visited", "visits", "has visited", "had visited"], "ans": 2, "why": "C. has visited — has visited (This is the first time + hiện tại hoàn thành)"}, {"n": 28, "q": "The well is getting polluted, forcing villagers to seek alternative clean water sources.", "opts": ["much and more", "much and much", "most and most", "more and more"], "ans": 3, "why": "D. more and more — more and more (getting more and more polluted)"}, {"n": 29, "q": "The higher property prices are, city dwellers can afford.", "opts": ["the fewest", "fewer than", "the fewer", "the fewer than"], "ans": 2, "why": "C. the fewer — the fewer (The higher..., the fewer...)"}, {"n": 30, "q": "During your first week of probation, you will be by one of our experienced managers.", "opts": ["endured", "supervised", "waited", "interfered"], "ans": 1, "why": "B. supervised — supervised (bị giám sát, bị động)"}, {"n": 31, "q": "Voluntary work is often, but it equips you with essential life skills.", "opts": ["adaptable", "patient", "unpaid", "well-paid"], "ans": 2, "why": "C. unpaid — unpaid (việc tình nguyện không lương)"}, {"n": 32, "q": "Henry is a employee; he always tries to finish his tasks before deadlines.", "opts": ["reliable", "demanding", "repetitive", "stressful"], "ans": 0, "why": "A. reliable — reliable (nhân viên đáng tin cậy)"}, {"n": 33, "q": "labourers who work outdoors often expose themselves to unpleasant weatherconditions.", "opts": ["Tiring", "Repetitive", "Organised", "Casual"], "ans": 3, "why": "D. Casual — Casual (casual labourers = lao động thời vụ)"}, {"n": 34, "q": "Not only managers but also employees need to be _____ and able to quickly adjust to new conditions.", "opts": ["unpaid", "organised", "confident", "adaptable"], "ans": 3, "why": "D. adaptable — adaptable (thích nghi nhanh)"}, {"n": 35, "q": "The ability to actually hinders your progress and overall performance.", "opts": ["interfere", "multitask", "endure", "demand"], "ans": 1, "why": "B. multitask — multitask"}, {"n": 36, "q": "One of the of working for this company is free access to the gym.", "opts": ["perks", "responsibilities", "positions", "apprenticeships"], "ans": 0, "why": "A. perks — perks (đặc quyền/phúc lợi)"}, {"n": 37, "q": "you are proficient in Japanese, you will stand a better chance of getting the job.", "opts": ["However", "Although", "While", "Because"], "ans": 3, "why": "D. Because — Because (vì giỏi tiếng Nhật nên cơ hội cao)"}, {"n": 38, "q": "My brother pursued higher education he could get a better job.", "opts": ["not only", "so that", "either", "even though"], "ans": 1, "why": "B. so that — so that (học để có việc tốt)"}, {"n": 39, "q": "I realise that a rigid schedule isn’t suitable for me.", "opts": ["responsible", "enthusiastic", "nine-to-five", "hard-working"], "ans": 2, "why": "C. nine-to-five — nine-to-five"}, {"n": 40, "q": "The company hopes to fill a _____ for the head of the development team.", "opts": ["bonys", "vacancy", "wage", "review"], "ans": 1, "why": "B. vacancy — vacancy"}, {"n": 41, "q": "Apprentices will be provided with valuable training.", "opts": ["on-the-job", "nine-to-five", "stressful", "tiring"], "ans": 0, "why": "A. on-the-job — on-the-job (đào tạo tại chỗ)"}, {"n": 42, "q": "Teaching young minds, though low-paid, can be a very career for some.", "opts": ["stressful", "challenging", "responsible", "rewarding"], "ans": 3, "why": "D. rewarding — rewarding"}, {"n": 43, "q": "The store owner decided to increase the minimum for workers to address concernsabout living expenses.", "opts": ["fare", "pension", "wage", "fine"], "ans": 2, "why": "C. wage — wage"}, {"n": 44, "q": "He left school without formal qualifications, he couldn’t find a good job.", "opts": ["but", "so", "or", "yet"], "ans": 1, "why": "B. so — so (không bằng cấp nên không tìm được việc)"}, {"n": 45, "q": "Henry tried to hone his business English skills he could enhance his employability.", "opts": ["if", "though", "so that", "moreover"], "ans": 2, "why": "C. so that — so that (rèn tiếng Anh để tăng cơ hội việc)"}, {"n": 46, "q": "Working the night at the hospital can be very tiring for some nurses.", "opts": ["overtime", "shift", "bonus", "qualification"], "ans": 1, "why": "B. shift — shift (night shift = ca đêm)"}, {"n": 47, "q": "There’s still a for a customer service representative at the car repair shop.", "opts": ["responsibility", "review", "wage", "vacancy"], "ans": 3, "why": "D. vacancy — vacancy"}, {"n": 48, "q": "Recent recruits will undergo training to acquaint themselves with company procedures.", "opts": ["well-paid", "rewarding", "on-the-job", "challenging"], "ans": 2, "why": "C. on-the-job — on-the-job"}, {"n": 49, "q": "Due to the increased demand, employees had to work to meet the deadlines.", "opts": ["qualification", "vacancy", "overtime", "shift"], "ans": 2, "why": "C. overtime — overtime (làm thêm giờ)"}, {"n": 50, "q": "Automation is likely to the loss of many manual jobs.", "opts": ["give rise to", "wait on", "interfere with", "apply for"], "ans": 0, "why": "A. give rise to — give rise to (gây ra mất việc)"}, {"n": 51, "q": "Sarah prefers to find a(n) job with a stable income.", "opts": ["nine-to-five", "on-the-job", "ill-paid", "tiring"], "ans": 0, "why": "A. nine-to-five — nine-to-five (việc giờ hành chính ổn định)"}, {"n": 52, "q": "Those who have exceptional performance throughout the year will be awarded a year-end……", "opts": ["overtime", "bonus", "duty", "qualification"], "ans": 1, "why": "B. bonus — bonus (thưởng cuối năm)"}, {"n": 53, "q": "Candidates must have necessary and at least two years of experience working as a sales representative.", "opts": ["vacancies", "shifts", "reviews", "qualifications"], "ans": 3, "why": "D. qualifications — qualifications"}, {"n": 54, "q": "He found a well-paid job he had no formal academic qualifications.", "opts": ["though", "because", "unless", "if"], "ans": 0, "why": "A. though — though (dù không bằng cấp vẫn có việc lương cao)"}, {"n": 55, "q": "Lucy was an outstanding employee, she got a promotion.", "opts": ["and", "but", "so", "or"], "ans": 2, "why": "C. so — so (xuất sắc nên được thăng chức)"}, {"n": 56, "q": "As a leader, Sam is responsible for _____his team’s progress and ensuring that project deadlines are met", "opts": ["Employing", "supervising", "shifting", "attending"], "ans": 1, "why": "B. supervising — supervising"}], "writing": [{"n": 1, "q": "I last saw him when I was a student.", "hint": "I _____", "model": "I haven't seen him since I was a student.", "why": "last saw...when → haven't seen...since", "accept": ["I haven't seen him since I was a student."]}, {"n": 2, "q": "Mary started to chat with her friends five minutes ago.", "hint": "Mary _____", "model": "Mary has been chatting with her friends for five minutes.", "why": "started...ago → has been V-ing for + khoảng thời gian; \"has chatted\" cũng chấp nhận", "accept": ["Mary has been chatting with her friends for five minutes.", "Mary has chatted with her friends for five minutes."]}, {"n": 3, "q": "The last time I talked to Rose was three years ago.", "hint": "I_____", "model": "I haven't talked to Rose for three years.", "why": "The last time...was...ago → haven't V3 for...", "accept": ["I haven't talked to Rose for three years."]}, {"n": 4, "q": "They canceled all flights because of fog.", "hint": "All flights _____", "model": "All flights were canceled because of fog.", "why": "bị động quá khứ đơn; cancelled cũng đúng", "accept": ["All flights were canceled because of fog.", "All flights were cancelled because of fog."]}, {"n": 5, "q": "They are building a new highway around the city.", "hint": "A new _____", "model": "A new highway is being built around the city.", "why": "bị động hiện tại tiếp diễn: is being + V3", "accept": ["A new highway is being built around the city."]}, {"n": 6, "q": "They have just built a new primary school in my village.", "hint": "A new primary _____", "model": "A new primary school has just been built in my village.", "why": "bị động hiện tại hoàn thành: has been + V3", "accept": ["A new primary school has just been built in my village."]}, {"n": 7, "q": "I do my homework every evening.", "hint": "My homework _____", "model": "My homework is done every evening.", "why": "bị động hiện tại đơn; thêm \"by me\" cũng được", "accept": ["My homework is done every evening.", "My homework is done by me every evening."]}, {"n": 8, "q": "I would rather watch TV at home than go to the cinema.", "hint": "I prefer _____", "model": "I prefer watching TV at home to going to the cinema.", "why": "prefer V-ing to V-ing", "accept": ["I prefer watching TV at home to going to the cinema."]}, {"n": 9, "q": "It takes Thanh 3 hours a day to do her homework.", "hint": "Thanh spends _____", "model": "Thanh spends 3 hours a day doing her homework.", "why": "It takes sb time to V → sb spends time V-ing", "accept": ["Thanh spends 3 hours a day doing her homework."]}, {"n": 10, "q": "I wish I hadn’t told him the truth.", "hint": "I regret_____.", "model": "I regret telling him the truth.", "why": "regret V-ing = hối hận đã làm; \"regret having told\" cũng đúng", "accept": ["I regret telling him the truth.", "I regret having told him the truth."]}], "passage": ["Since 2014, Milan has had a really interesting system: for every day that residents leave their car at home, they get a voucher for the value of a ticket on the train or bus! And in Copenhagen, around half of all workers commute by bike on a huge, safe network of bike lanes. Perhaps London should try to do the same. Traffic there moves more slowly than the average bike rider, but the streets are far more dangerous on two wheels!", "In some countries, town planners working on new towns and cities are trying to reduce the use of cars to a bare minimum before they’ve even been built. For example, one new town in China, with a planned population of 80,000, is being designed so that all its stores, entertainment venues, work places, etc. are within a fifteen-minute walk from where residents live. And there’ll be fast public transportation connections to the nearest big city of Chengdu.", "In Helsinki, local authorities are using phone apps to reduce car numbers. The city has several schemes for people to share the use of bikes and cars. The app enables anyone to quickly find the nearest shared bike, car, or taxi, or tells them the best and fastest bus or train route. Planners there hope that within ten years no one will need to drive in the city at all.", "Sadly, not all cities are encouraging car-free trips. It’s true that 60% of people living in Paris don’t own a car, but many U.S. towns and cities are designed specifically for the use of cars. And there aren’t any alternatives yet. And in car-loving Sydney, things seem to be going backwards. There are plans to get rid of pedestrian space to make room for even more cars!"], "reading": [{"n": 23, "q": "Which of the following is NOT mentioned as a city that tries to reduce cars?", "opts": ["Chengdu", "Helsinki", "Milan", "Copenhagen"], "ans": 0, "why": "A. Chengdu — Chengdu (thị trấn mới GẦN Chengdu giảm xe, không phải chính Chengdu)"}, {"n": 24, "q": "The word “commute” in paragraph 1 can be best replaced by _____.", "opts": ["propose", "accept", "travel", "explore"], "ans": 2, "why": "C. travel — travel (commute = đi lại hằng ngày)"}, {"n": 25, "q": "The word “they” in paragraph 2 refers to _____.", "opts": ["town planners", "residents", "new towns and cities", "cars"], "ans": 2, "why": "C. new towns and cities — “they” chỉ các thị trấn và thành phố mới đang được quy hoạch ở đoạn 2 (chúng được thiết kế để giảm ô tô tới mức tối thiểu trước khi xây)."}, {"n": 26, "q": "The word “enables” in paragraph 3 is opposite in meaning to _____.", "opts": ["requires", "allows", "prevents", "violates"], "ans": 2, "why": "C. prevents — prevents (enables = cho phép, trái nghĩa prevents)"}, {"n": 27, "q": "Which of the following best paraphrases the underlined sentence in paragraph 3? Planners there hope that within ten years no one will need to drive in the city at all.", "opts": ["City planners aim for a future where driving becomes unnecessary within the next decade.", "City planners expect that people will prefer not to drive in the city over the next ten years.", "Officials are sure that cars will become less essential in the city for at least another decade.", "Planners believe that within ten years, fewer city residents will use their cars."], "ans": 0, "why": "A. City planners aim for a future where driving becomes unnecessary within the next decade. — (paraphrase: trong 10 năm lái xe không còn cần thiết)"}, {"n": 28, "q": "Which of the following is TRUE according to the passage?", "opts": ["The city of Chengdu is designed to minimise the necessity of cars from the outset.", "Both Copenhagen and Milan offer vouchers for train or bus tickets to reduce car use.", "In Sydney, cars have been banned to facilitate the expansion of pedestrian space.", "Despite the slow-moving traffic, cycling in London is presented as more dangerous."], "ans": 3, "why": "D. Despite the slow-moving traffic, cycling in London is presented as more dangerous. — (London giao thông chậm hơn xe đạp nhưng đạp xe nguy hiểm hơn)"}, {"n": 29, "q": "In which paragraph does the writer highlight car-dependent urban design?", "opts": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "ans": 3, "why": "D. Paragraph 4 — Paragraph 4 (thiết kế phụ thuộc ô tô ở Mỹ/Sydney)"}, {"n": 30, "q": "In which paragraph does the writer mention carpooling?", "opts": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "ans": 2, "why": "C. Paragraph 3 — Paragraph 3 (Helsinki chia sẻ xe/đi chung)"}]};
-var PARTS = {
-  p1:{title:"Đề 101225 · Trắc nghiệm 1 (Câu 1–30)", short:"Trắc nghiệm 1", sub:"30 câu từ vựng đô thị hoá + việc làm, đúng thứ tự đề gốc.", kind:"mcq", items:DATA.p1},
-  p2:{title:"Đề 101225 · Trắc nghiệm 2 (Câu 1–56)", short:"Trắc nghiệm 2", sub:"56 câu từ vựng + ngữ pháp. Đánh số lại từ 1 như đề gốc, không trộn với Trắc nghiệm 1 dù nhiều câu trùng/gần trùng.", kind:"mcq", items:DATA.p2},
-  writing:{title:"Đề 101225 · Tự luận viết lại câu (1–10)", short:"Tự luận viết lại câu", sub:"Nhập câu viết lại, bấm Nộp bài để đối chiếu gần đúng (bỏ qua hoa/thường và dấu câu cuối), hoặc xem đáp án mẫu + cấu trúc.", kind:"writing", items:DATA.writing},
-  reading:{title:"Đề 101225 · Đọc hiểu (Câu 23–30)", short:"Đọc hiểu", sub:"Đọc đoạn văn 4 đoạn rồi trả lời 8 câu. Số câu giữ nguyên 23–30 như đề gốc (không bắt đầu từ 1).", kind:"mcq", items:DATA.reading, passage:DATA.passage}
-};
-var HIST_KEY = "e101225-history-v1";
-var cur = null, answers = {}, submitted = false, startAt = 0, tick = null, prevView = null;
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function loadHist(){ try{ return JSON.parse(window.localStorage.getItem(HIST_KEY)||"{}")||{}; }catch(e){ return {}; } }
-function saveHist(part, entry){
-  var h = loadHist(); h[part] = h[part]||[]; h[part].push(entry);
-  if(h[part].length>30) h[part] = h[part].slice(-30);
-  try{ window.localStorage.setItem(HIST_KEY, JSON.stringify(h)); }catch(e){}
-}
-function histText(part){
-  var list = loadHist()[part]||[];
-  if(!list.length) return "Chưa làm lần nào";
-  var last = list[list.length-1], best = Math.max.apply(null, list.map(function(x){return x.score;}));
-  return "Đã làm " + list.length + " lần · lần cuối " + fmt(last.score) + "/10 · cao nhất " + fmt(best) + "/10";
-}
-function fmt(x){ return (Math.round(x*100)/100).toString().replace(".", ","); }
-function clockText(sec){
-  var m = Math.floor(sec/60), s = sec%60;
-  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
-}
-function elapsed(){ return Math.max(0, Math.floor((Date.now()-startAt)/1000)); }
-
-var NOTES = "<details class=\"e101-notes\"><summary>Ghi chú lỗi/mập mờ của đề gốc (giữ nguyên nội dung, không tự sửa câu hỏi)</summary><ul>"
- + "<li>Trắc nghiệm 1 câu 3: “Environmental are increasing” thiếu danh từ sau Environmental; câu 5 “attracts __looking” thiếu khoảng trắng rõ; câu 13 đáp án là danh từ “upgrade”; câu 17 “Traffic in the is…” thiếu chỗ trống sau “the”.</li>"
- + "<li>Trắc nghiệm 2 câu 1: “An influx of migrants move” chủ ngữ số ít nhưng động từ “move”; câu 6 chỗ trống không đánh dấu rõ; câu 40 phương án A in “bonys” (lỗi chính tả của bonus); câu 47 thiếu dấu chấm sau số câu.</li>"
- + "<li>Đọc hiểu đánh số Question 23–30 (không bắt đầu từ 1) — giữ nguyên số như đề gốc.</li>"
- + "<li>Nhiều câu Trắc nghiệm 2 trùng/gần trùng Trắc nghiệm 1 (đề gốc như vậy) — giữ cả hai phần riêng.</li>"
- + "</ul></details>";
-
-function cardHTML(idPrefix){
-  var btns = Object.keys(PARTS).map(function(k){
-    var p = PARTS[k];
-    var range = k==="p1"?"Câu 1–30 · 30 câu":k==="p2"?"Câu 1–56 · 56 câu":k==="writing"?"Câu 1–10 · nhập câu":"Câu 23–30 · 8 câu + đoạn văn";
-    return "<button type=\"button\" class=\"e101-part-btn\" data-e101-part=\""+k+"\"><span class=\"t\">"+esc(p.short)+"</span>"
-      + "<span class=\"s\">"+range+" · không giới hạn thời gian · thang 10</span>"
-      + "<span class=\"h\" data-e101-hist=\""+k+"\">"+esc(histText(k))+"</span></button>";
-  }).join("");
-  return "<div class=\"e101-card\" id=\""+idPrefix+"\"><span class=\"e101-k\">ĐỀ MỚI · MÃ ĐỀ 101225 · AV12-101225</span>"
-    + "<h3>Đề Tiếng Anh 101225</h3>"
-    + "<p>4 phần riêng: Trắc nghiệm 1 (30 câu) · Trắc nghiệm 2 (56 câu) · Tự luận viết lại câu (10 câu) · Đọc hiểu (câu 23–30). Không giới hạn thời gian, đồng hồ đếm lên, không xáo, chấm thang 10, nộp xong xem đáp án + giải thích.</p>"
-    + "<div class=\"e101-parts\">"+btns+"</div>" + NOTES + "</div>";
-}
-function refreshHistLabels(){
-  document.querySelectorAll("[data-e101-hist]").forEach(function(el){
-    el.textContent = histText(el.getAttribute("data-e101-hist"));
-  });
-}
-function mountCards(){
-  var eng = $("engSetup");
-  if(eng && !$("e101CardEng")){
-    var d = document.createElement("div"); d.innerHTML = cardHTML("e101CardEng");
-    eng.appendChild(d.firstChild);
-  }
-  var home = $("subjectHome");
-  if(home && !$("e101CardHome")){
-    var d2 = document.createElement("div"); d2.innerHTML = cardHTML("e101CardHome");
-    home.appendChild(d2.firstChild);
-  }
-  document.querySelectorAll("[data-e101-part]").forEach(function(b){
-    b.addEventListener("click", function(){ openPart(b.getAttribute("data-e101-part")); });
-  });
-}
-
-function openPart(key){
-  if(!PARTS[key]) return;
-  var home = $("subjectHome"), view = $("subjectView");
-  prevView = {home: home ? !home.hidden : false, view: view ? !view.hidden : false};
-  if(home) home.hidden = true;
-  if(view) view.hidden = true;
-  $("e101Screen").hidden = false;
-  cur = key; answers = {}; submitted = false; startAt = Date.now();
-  render();
-  window.scrollTo(0,0);
-}
-function closeTo(prev){
-  stopClock();
-  $("e101Screen").hidden = true;
-  var home = $("subjectHome"), view = $("subjectView");
-  if(prev === "home"){
-    if(view) view.hidden = true;
-    if(home) home.hidden = false;
-  } else if(prevView && prevView.view){
-    if(view) view.hidden = false;
-    if(home) home.hidden = true;
-  } else {
-    if(home) home.hidden = false;
-    if(view) view.hidden = true;
-  }
-  refreshHistLabels();
-  window.scrollTo(0,0);
-}
-function startClock(){
-  stopClock();
-  var el = $("e101Clock");
-  function upd(){ el.textContent = clockText(elapsed()); el.setAttribute("data-seconds", String(elapsed())); }
-  upd(); tick = setInterval(upd, 500);
-}
-function stopClock(){ if(tick){ clearInterval(tick); tick = null; } }
-
-function render(){
-  var p = PARTS[cur];
-  $("e101Title").textContent = p.title;
-  $("e101Sub").textContent = p.sub;
-  $("e101Hist").textContent = "Lịch sử riêng phần này trên máy của bạn: " + histText(cur) + ".";
-  var score = $("e101Score"); score.className = "e101-score"; score.innerHTML = "";
-  $("e101AnswersBtn").textContent = p.kind === "writing" ? "Xem đáp án mẫu + cấu trúc" : "Xem đáp án + giải thích";
-  var html = "";
-  if(p.passage){
-    html += "<div class=\"e101-passage\"><h3>Đoạn văn đọc hiểu</h3>" + p.passage.map(function(par, i){
-      return "<p><span class=\"pn\">Paragraph " + (i+1) + ".</span> " + esc(par) + "</p>";
-    }).join("") + "</div>";
-  }
-  html += p.items.map(function(it, i){
-    if(p.kind === "writing"){
-      return "<article class=\"e101-q\" data-e101-q=\"" + i + "\"><div class=\"qn\">CÂU " + it.n + " / 10</div>"
-        + "<div class=\"qt\">" + esc(it.q) + "</div>"
-        + "<div class=\"e101-hint\">→ " + esc(it.hint) + "</div>"
-        + "<input class=\"e101-input\" type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" data-e101-input=\"" + i + "\" placeholder=\"Nhập câu viết lại của bạn…\" aria-label=\"Câu trả lời câu " + it.n + "\">"
-        + "<div class=\"verdict\"></div>"
-        + "<div class=\"e101-model\"><b>Đáp án mẫu:</b> " + esc(it.model) + "<br><b>Cấu trúc:</b> " + esc(it.why) + "</div></article>";
-    }
-    var opts = it.opts.map(function(o, j){
-      return "<button type=\"button\" class=\"e101-opt\" data-e101-opt=\"" + i + ":" + j + "\" aria-pressed=\"false\"><span class=\"L\">" + "ABCD"[j] + ".</span>" + esc(o) + "</button>";
-    }).join("");
-    return "<article class=\"e101-q\" data-e101-q=\"" + i + "\"><div class=\"qn\">QUESTION " + it.n + "</div>"
-      + "<div class=\"qt\">" + esc(it.q) + "</div><div class=\"e101-opts\">" + opts + "</div>"
-      + "<div class=\"verdict\"></div><div class=\"e101-why\"><b>Đáp án + giải thích:</b> " + esc(it.why) + "</div></article>";
-  }).join("");
-  $("e101Body").innerHTML = html;
-  document.querySelectorAll("[data-e101-opt]").forEach(function(b){
-    b.addEventListener("click", function(){
-      if(submitted) return;
-      var parts = b.getAttribute("data-e101-opt").split(":");
-      answers[parts[0]] = Number(parts[1]);
-      var card = b.closest(".e101-q");
-      card.querySelectorAll(".e101-opt").forEach(function(x){
-        var on = x === b; x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      updateProg();
-    });
-  });
-  document.querySelectorAll("[data-e101-input]").forEach(function(inp){
-    inp.addEventListener("input", updateProg);
-  });
-  updateProg();
-  startClock();
-}
-function answeredCount(){
-  var p = PARTS[cur];
-  if(p.kind === "writing"){
-    var n = 0;
-    document.querySelectorAll("[data-e101-input]").forEach(function(inp){ if(inp.value.trim()) n++; });
-    return n;
-  }
-  return Object.keys(answers).length;
-}
-function updateProg(){
-  var total = PARTS[cur].items.length;
-  $("e101Prog").textContent = "Đã làm " + answeredCount() + "/" + total + " câu · không giới hạn thời gian";
-}
-function normalize(s){
-  return String(s||"").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ")
-    .replace(/\s+([.,;:!?])/g, "$1").trim().replace(/[.!?]+$/, "").trim();
-}
-function grade(showOnly){
-  var p = PARTS[cur], correct = 0, total = p.items.length;
-  p.items.forEach(function(it, i){
-    var card = document.querySelector("[data-e101-q=\"" + i + "\"]");
-    var verdict = card.querySelector(".verdict");
-    if(p.kind === "writing"){
-      var inp = card.querySelector("[data-e101-input]");
-      var ok = it.accept.some(function(a){ return normalize(inp.value) === normalize(a); });
-      if(ok) correct++;
-      card.classList.add("show-model");
-      verdict.className = "verdict " + (ok ? "ok" : "no");
-      verdict.textContent = showOnly ? "" : (ok ? "✓ Khớp đáp án mẫu" : (inp.value.trim() ? "✗ Chưa khớp — đối chiếu đáp án mẫu bên dưới" : "✗ Chưa nhập câu trả lời"));
-      verdict.style.display = showOnly ? "none" : "block";
-    } else {
-      var chosen = answers[i], ok2 = chosen === it.ans;
-      if(ok2) correct++;
-      card.classList.add("reviewed");
-      card.querySelectorAll(".e101-opt").forEach(function(x, j){
-        x.classList.toggle("right", j === it.ans);
-        x.classList.toggle("wrong", j === chosen && !ok2);
-      });
-      verdict.className = "verdict " + (ok2 ? "ok" : "no");
-      verdict.textContent = showOnly ? "" : (ok2 ? "✓ Đúng" : (chosen == null ? "✗ Chưa chọn — đáp án đúng là " + "ABCD"[it.ans] : "✗ Sai — đáp án đúng là " + "ABCD"[it.ans]));
-    }
-  });
-  return {correct: correct, total: total, score: total ? correct * 10 / total : 0};
-}
-function submit(){
-  if(submitted) return;
-  submitted = true; stopClock();
-  var r = grade(false), sec = elapsed();
-  var box = $("e101Score");
-  box.innerHTML = "<div class=\"big\">" + fmt(r.score) + " / 10</div>"
-    + "<div>Đúng " + r.correct + "/" + r.total + " câu · thời gian đã làm " + clockText(sec) + " (không giới hạn)</div>"
-    + "<div style=\"margin-top:6px;opacity:.92\">Kéo xuống xem đáp án + giải thích từng câu, hoặc bấm Làm lại từ đầu.</div>";
-  box.className = "e101-score show";
-  saveHist(cur, {score: Math.round(r.score*100)/100, correct: r.correct, total: r.total, seconds: sec, at: new Date().toISOString()});
-  $("e101Hist").textContent = "Lịch sử riêng phần này trên máy của bạn: " + histText(cur) + ".";
-  refreshHistLabels();
-  box.scrollIntoView({behavior:"smooth", block:"center"});
-}
-function showAnswers(){
-  if(submitted){ grade(false); return; }
-  submitted = true; stopClock();
-  grade(true);
-  var box = $("e101Score");
-  box.innerHTML = "<div class=\"big\" style=\"font-size:26px\">Đã mở đáp án + giải thích</div><div>Bấm Làm lại từ đầu để làm và chấm điểm thật.</div>";
-  box.className = "e101-score show";
-  box.scrollIntoView({behavior:"smooth", block:"center"});
-}
-$("e101SubmitBtn").addEventListener("click", submit);
-$("e101SubmitBtn2").addEventListener("click", submit);
-$("e101AnswersBtn").addEventListener("click", showAnswers);
-$("e101RetryBtn").addEventListener("click", function(){ if(cur) openPart(cur); });
-$("e101BackBtn").addEventListener("click", function(){ closeTo("prev"); });
-$("e101HomeBtn").addEventListener("click", function(){ closeTo("home"); });
-mountCards();
-window.E101225 = {open: openPart, parts: PARTS, data: DATA};
 })();
 </script>
 
