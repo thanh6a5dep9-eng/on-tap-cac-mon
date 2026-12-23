@@ -110,9 +110,6 @@ let db={attempts:[]};
 try{db=JSON.parse(fs.readFileSync(DBF,'utf8'))}catch(e){}
 if(!Array.isArray(db.attempts))db.attempts=[];
 const presence=new Map();
-const NOTI_TTL_MS=Math.max(1000,Math.min(10*60*1000,+process.env.NOTI_TTL_MS||2*60*1000));
-const privateNotifications=new Map(); // identity -> [{id,kind,message,at,expiresAt}]
-let broadcastNotifications=[]; // [{id,kind,message,at,expiresAt,seen:Set}]
 let reloadVersion=Date.now().toString(36)+'-'+crypto.randomBytes(6).toString('hex');
 function save(){fs.mkdirSync(path.dirname(DBF),{recursive:true});const t=DBF+'.tmp';fs.writeFileSync(t,JSON.stringify(db,null,2));fs.renameSync(t,DBF)}
 function send(res,code,type,body){res.writeHead(code,{'Content-Type':type,'Cache-Control':'no-store'});res.end(body)}
@@ -134,32 +131,10 @@ function userKeyOf(a){
   const raw=(a.authType==='google'&&a.googleSub)?'google:'+a.googleSub:(a.deviceId||a.userId||('name:'+a.name));
   return crypto.createHash('sha256').update('admin-user|'+raw).digest('hex').slice(0,24);
 }
-function prunePresence(){
-  const now=Date.now();for(const[k,v]of presence)if(now-v.at>30000)presence.delete(k);
-}
-function notiTarget(id){
-  return crypto.createHmac('sha256',SESSION_SECRET).update('noti-target|'+id).digest('hex').slice(0,32);
-}
-function cleanNotiMessage(value){
-  return String(value||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,300);
-}
-function pruneNotifications(){
-  const now=Date.now();
-  for(const[id,list]of privateNotifications){
-    const fresh=list.filter(n=>n.expiresAt>now);
-    if(fresh.length)privateNotifications.set(id,fresh);else privateNotifications.delete(id);
-  }
-  broadcastNotifications=broadcastNotifications.filter(n=>n.expiresAt>now);
-}
-function identityOf(req,b){
-  const sess=readSession(req);
-  if(sess)return 'google:'+sess.sub;
-  return deviceIdOf(req,b);
-}
 function adminOnline(){
-  prunePresence();
+  const now=Date.now();for(const[k,v]of presence)if(now-v.at>30000)presence.delete(k);
   return[...presence.values()].sort((a,b)=>b.at-a.at)
-    .map(v=>({name:v.name,page:v.page,authType:v.authType,picture:v.picture||'',at:v.at,target:notiTarget(v.id)}));
+    .map(v=>({name:v.name,page:v.page,authType:v.authType,picture:v.picture||'',at:v.at}));
 }
 function adminUsers(subject){
   const groups=new Map();
@@ -183,6 +158,12 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const server=http.createServer(async(req,res)=>{
   try{
     const u=new URL(req.url,'http://x'),p=decodeURIComponent(u.pathname);
+    if(p==='/api/presence'||p==='/api/state'||p==='/api/notifications'){
+      res.setHeader('Access-Control-Allow-Origin','*');
+      res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization, X-Device-Id');
+      if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}
+    }
     if(p==='/api/config'&&req.method==='GET')return json(res,200,{googleClientId:GOOGLE_CLIENT_ID,adminConfigured:adminConfigured()});
     if(p==='/api/reload-version'&&req.method==='GET')return json(res,200,{version:reloadVersion});
     if(p==='/api/auth/google'&&req.method==='POST'){const b=await body(req);
@@ -217,30 +198,6 @@ const server=http.createServer(async(req,res)=>{
       try{await requireAdmin(String(b.credential||''));
         return json(res,200,{ok:true,online:adminOnline(),users:adminUsers(String(b.subject||''))});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
-    if(p==='/api/admin/notify'&&req.method==='POST'){const b=await body(req);
-      try{await requireAdmin(String(b.credential||''));
-        const message=cleanNotiMessage(b.message);
-        if(!message)return json(res,400,{error:'Nhập nội dung thông báo trước đã'});
-        prunePresence();pruneNotifications();
-        const target=String(b.target||'');
-        const recipient=[...presence.values()].find(v=>notiTarget(v.id)===target);
-        if(!recipient)return json(res,404,{error:'Người này vừa offline hoặc không còn trong danh sách online'});
-        const queue=privateNotifications.get(recipient.id)||[];
-        if(queue.length>=10)return json(res,429,{error:'Người này đang có quá nhiều thông báo chưa xem, chờ một chút nhé'});
-        const noti={id:crypto.randomUUID(),kind:'private',message,at:Date.now(),expiresAt:Date.now()+NOTI_TTL_MS};
-        queue.push(noti);privateNotifications.set(recipient.id,queue);
-        return json(res,201,{ok:true,id:noti.id,recipient:recipient.name,expiresAt:noti.expiresAt});
-      }catch(e){return json(res,e.code||401,{error:e.message});}}
-    if(p==='/api/admin/notify-all'&&req.method==='POST'){const b=await body(req);
-      try{await requireAdmin(String(b.credential||''));
-        const message=cleanNotiMessage(b.message);
-        if(!message)return json(res,400,{error:'Nhập nội dung thông báo trước đã'});
-        prunePresence();pruneNotifications();
-        if(broadcastNotifications.length>=10)return json(res,429,{error:'Đang có quá nhiều thông báo chung còn hiệu lực, chờ một chút nhé'});
-        const noti={id:crypto.randomUUID(),kind:'broadcast',message,at:Date.now(),expiresAt:Date.now()+NOTI_TTL_MS,seen:new Set()};
-        broadcastNotifications.push(noti);
-        return json(res,201,{ok:true,id:noti.id,online:presence.size,expiresAt:noti.expiresAt});
-      }catch(e){return json(res,e.code||401,{error:e.message});}}
     if(p==='/api/admin/force-reload'&&req.method==='POST'){const b=await body(req);
       try{await requireAdmin(String(b.credential||''));
         const onlineBefore=adminOnline().length;
@@ -257,26 +214,11 @@ const server=http.createServer(async(req,res)=>{
           events:Array.isArray(a.events)?a.events:[],startedAt:a.startedAt||null,finishedAt:a.finishedAt||a.at}});
       }catch(e){return json(res,e.code||401,{error:e.message});}}
     if(p==='/api/presence'&&req.method==='POST'){const b=await body(req);
-      const sess=readSession(req);
-      const guestId=deviceIdOf(req,b)||(/^[A-Za-z0-9_-]{8,128}$/.test(String(b.id||''))?String(b.id):'');
-      const id=sess?'google:'+sess.sub:guestId;
-      const name=String(b.name||'Bạn học').trim().slice(0,40)||'Bạn học';
+      const id=String(b.id||'').slice(0,80),name=String(b.name||'Bạn học').trim().slice(0,40)||'Bạn học';
       if(!id)return json(res,400,{error:'Thiếu mã người dùng'});
+      const sess=readSession(req);
       presence.set(id,{id,name:sess?sess.name:name,page:String(b.page||'Trang chủ').slice(0,80),at:Date.now(),authType:sess?'google':'guest',picture:sess?sess.picture:''});
       return json(res,200,{online:online(id)});}
-    if(p==='/api/notifications'&&req.method==='GET'){
-      const id=identityOf(req,null);
-      if(!id)return json(res,200,{notifications:[]});
-      pruneNotifications();
-      const mine=privateNotifications.get(id)||[];
-      privateNotifications.delete(id);
-      const common=[];
-      for(const n of broadcastNotifications){
-        if(!n.seen.has(id)){n.seen.add(id);common.push(n);}
-      }
-      const notifications=[...mine,...common].sort((a,b)=>a.at-b.at)
-        .map(n=>({id:n.id,kind:n.kind,message:n.message,at:n.at}));
-      return json(res,200,{notifications});}
     if(p==='/api/state'&&req.method==='GET'){
       const q={subject:u.searchParams.get('subject')||'',mode:u.searchParams.get('mode')||''};
       return json(res,200,{online:online(),leaderboard:leaderboard(q),totalAttempts:db.attempts.length});}
