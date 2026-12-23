@@ -5306,5 +5306,116 @@ newExam("eng", "setup");
   window.addEventListener('focus',check);
 })();
 </script>
+
+<style>
+#onlineWidget{position:fixed;left:14px;z-index:71;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body:has(.action-dock.show) #onlineWidget{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#onlineBtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:999px;
+  border:1.5px solid #86efac;background:rgba(255,255,255,.94);color:#166534;font-weight:800;font-size:14.5px;
+  box-shadow:0 12px 30px rgba(22,101,52,.20);backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#onlineBtn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(22,101,52,.28)}
+#onlineBtn:active{transform:scale(.96)}
+#onlineBtn .odot{width:11px;height:11px;border-radius:50%;background:#22c55e;flex:none;animation:onlinePulse 1.6s ease-in-out infinite}
+@keyframes onlinePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+html.anim-off #onlineBtn .odot{animation:none}
+#onlinePanel{position:absolute;left:0;bottom:calc(100% + 10px);width:min(300px,86vw);background:rgba(255,255,255,.97);
+  border:1.5px solid #bbf7d0;border-radius:18px;box-shadow:0 22px 50px rgba(8,42,94,.28);padding:14px;color:#10233f;
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#onlinePanel.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#onlinePanel h4{margin:0 0 4px;font-size:16px}
+#onlinePanel .osub{font-size:13px;color:#5b6b82;margin-bottom:10px}
+#onlineList{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}
+#onlineList li{display:flex;gap:9px;align-items:flex-start;padding:8px 6px;border-radius:12px}
+#onlineList li:hover{background:#f0fdf4}
+#onlineList .odot{width:9px;height:9px;border-radius:50%;background:#22c55e;margin-top:6px;flex:none}
+#onlineList .oname{font-weight:800;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+#onlineList .opage{font-size:12.5px;color:#5b6b82;line-height:1.35}
+#onlineRename{margin-top:10px;width:100%;min-height:42px;border:1.5px solid #86efac;border-radius:12px;background:#f0fdf4;
+  color:#166534;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s ease,background .15s ease}
+#onlineRename:hover{background:#dcfce7}#onlineRename:active{transform:scale(.97)}
+@media(max-width:480px){#onlineWidget{left:10px}#onlineBtn{padding:8px 12px;font-size:13px;min-height:42px}}
+@media print{#onlineWidget{display:none!important}}
+</style>
+<div id="onlineWidget">
+  <div id="onlinePanel" role="dialog" aria-label="Danh sách người đang online">
+    <h4>Người đang online</h4>
+    <div class="osub">Cập nhật mỗi 10 giây · tên hiển thị do mỗi người tự đặt</div>
+    <ul id="onlineList"><li><span class="odot"></span><div><div class="oname">Đang tải…</div></div></li></ul>
+    <button type="button" id="onlineRename">Đổi tên hiển thị</button>
+  </div>
+  <button type="button" id="onlineBtn" aria-expanded="false" title="Xem ai đang online">
+    <span class="odot" aria-hidden="true"></span><span id="onlineLbl">Đang online: … người</span>
+  </button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var API=(location.hostname==="on-tap-cac-mon.onrender.com"||location.hostname==="localhost"||location.hostname==="127.0.0.1")
+    ?"":"https://on-tap-cac-mon.onrender.com";
+  function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var id=lsGet("onlineId")||lsGet("uid");
+  if(!id){id="u-"+Math.random().toString(36).slice(2)+Date.now().toString(36)}
+  lsSet("onlineId",id);
+  var name=lsGet("onlineName")||"Khách";
+  var btn=document.getElementById("onlineBtn"),lbl=document.getElementById("onlineLbl"),
+      panel=document.getElementById("onlinePanel"),list=document.getElementById("onlineList");
+  function pageName(){
+    var bar=document.querySelector(".bar.topbar"),scr=bar?bar.getAttribute("data-screen"):"";
+    var map={home:"Trang chủ",subject:"Chọn môn / bộ đề",setup:"Thiết lập bài làm",exam:"Đang làm bài",
+      result:"Kết quả",review:"Xem lại đáp án",history:"Lịch sử làm bài"};
+    var t=document.getElementById("examTitle");
+    if((scr==="exam"||scr==="result"||scr==="review")&&t&&t.textContent.trim())
+      return (map[scr]||scr)+" · "+t.textContent.trim().slice(0,50);
+    return map[scr]||document.title||"Trang chủ";
+  }
+  function render(online){
+    online=Array.isArray(online)?online:[];
+    lbl.textContent="Đang online: "+online.length+" người";
+    list.innerHTML="";
+    if(!online.length){
+      list.innerHTML='<li><span class="odot"></span><div><div class="oname">Chưa thấy ai khác</div><div class="opage">Đang kết nối…</div></div></li>';
+      return;
+    }
+    online.forEach(function(u){
+      var li=document.createElement("li"),dot=document.createElement("span"),box=document.createElement("div"),
+          nm=document.createElement("div"),pg=document.createElement("div");
+      dot.className="odot";nm.className="oname";pg.className="opage";
+      nm.textContent=(u.name||"Khách")+(u.mine?" (bạn)":"");
+      pg.textContent=u.page||"Trang chủ";
+      box.appendChild(nm);box.appendChild(pg);li.appendChild(dot);li.appendChild(box);list.appendChild(li);
+    });
+  }
+  function ping(){
+    fetch(API+"/api/presence",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",
+      body:JSON.stringify({id:id,name:name,page:pageName()})})
+      .then(function(r){if(!r.ok)throw new Error("presence");return r.json()})
+      .then(function(d){render(d.online)})
+      .catch(function(){lbl.textContent="Đang online: … người"});
+  }
+  btn.addEventListener("click",function(){
+    var open=panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    if(open)ping();
+  });
+  document.addEventListener("click",function(e){
+    if(panel.classList.contains("open")&&!document.getElementById("onlineWidget").contains(e.target)){
+      panel.classList.remove("open");btn.setAttribute("aria-expanded","false");
+    }
+  });
+  function askName(first){
+    var v=window.prompt(first?"Tên hiển thị khi online (để trống thì là Khách):":"Đổi tên hiển thị khi online:",name==="Khách"?"":name);
+    if(v===null)return;
+    name=String(v).trim().slice(0,40)||"Khách";
+    lsSet("onlineName",name);ping();
+  }
+  document.getElementById("onlineRename").addEventListener("click",function(){askName(false)});
+  ping();setInterval(ping,10000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)ping()});
+  /* Không tự bật panel/hỏi tên khi vào trang (che màn hình, chặn làm trắc nghiệm).
+     Tên mặc định "Khách"; chỉ bấm nút online -> "Đổi tên hiển thị" mới hỏi tên. */
+})();
+</script>
 </body>
 </html>
